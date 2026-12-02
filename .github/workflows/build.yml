@@ -127,12 +127,15 @@ jobs:
           set -o pipefail
           {
             flutter --version
+            # permission_handler اجازه‌ها را با تنظیمات Podfile روشن می‌کند؛ پس CocoaPods به‌جای Swift Package Manager
+            flutter config --no-enable-swift-package-manager
             flutter create --org ir.goldoon --project-name goldoon --platforms ios .
             echo "----- AppDelegate.swift (template)"; cat ios/Runner/AppDelegate.swift
             flutter pub get
             python3 tools/setup_ios.py
             flutter build ios --config-only --release --no-codesign
             python3 tools/setup_ios.py
+            test -f ios/Podfile && grep -q PERMISSION_CAMERA ios/Podfile
           } 2>&1 | tee setup_ios.txt
 
       - name: کلیدها
@@ -149,7 +152,6 @@ jobs:
           set -o pipefail
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          (cd ios && pod install) 2>&1 | tail -20
           flutter build ios --release --no-codesign --dart-define-from-file=keys.json 2>&1 | tee build_ios.txt
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/

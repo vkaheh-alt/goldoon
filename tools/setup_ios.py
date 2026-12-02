@@ -20,7 +20,7 @@ if not os.path.isdir(RUNNER):
     sys.exit("✗ پوشه‌ی ios/Runner نیست؛ اول `flutter create --platforms ios .` را اجرا کن.")
 
 BUNDLE = "ir.goldoon.app"
-MIN_IOS = "13.0"
+MIN_IOS = "15.0"
 
 # ---------------------------------------------------------------- Info.plist
 pl_path = os.path.join(RUNNER, "Info.plist")
