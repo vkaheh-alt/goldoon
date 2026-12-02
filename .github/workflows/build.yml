@@ -110,7 +110,7 @@ jobs:
     # بعد از اندروید، تا هر دو در یک Release بدون تداخل آپلود شوند
     needs: apk
     if: always()
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
