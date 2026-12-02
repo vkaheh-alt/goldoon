@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../data/app.dart';
 import '../data/db.dart';
@@ -8,6 +7,9 @@ import '../ui/leaf.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../data/season_tips.dart';
+import 'care_sheets.dart';
+import 'check_all.dart';
 import 'my_plants.dart';
 import 'shell.dart';
 
@@ -16,7 +18,7 @@ class HomeScreen extends StatelessWidget {
 
   /// سهم باقی‌مانده تا آب بعدی (۱ = تازه آب خورده، ۰ = موعدش رسیده)
   static double waterLeft(MyPlant m) {
-    final span = (m.waterEveryDays * dayMs).toDouble();
+    final span = (m.interval * dayMs).toDouble();
     if (span <= 0) return 0;
     return ((m.nextWaterAt - DateTime.now().millisecondsSinceEpoch) / span).clamp(0, 1).toDouble();
   }
@@ -40,21 +42,24 @@ class HomeScreen extends StatelessWidget {
         final measured = mine.where((m) => m.lastLux != null).toList()
           ..sort((a, b) => (b.lastLuxAt ?? 0).compareTo(a.lastLuxAt ?? 0));
         final lastLuxPlant = measured.isEmpty ? null : measured.first;
+        final tip = app.prefs.seasonTips
+            ? activeTip(now: DateTime.now(), mine: mine, species: app.plants.byId, isDone: app.prefs.tipDone)
+            : null;
 
         final others = <Widget>[
           for (final m in due.skip(1))
             ListRow(
               title: m.nickname,
               subtitle: 'امروز آب · ${m.room}',
-              leading: LeafPhoto(m.speciesId, width: 48, height: 48, big: 22, small: 8),
+              leading: LeafPhoto(m.speciesId, width: 48, height: 48, big: 22, small: 8, file: m.photoPath),
               onTap: () => openMyPlant(context, m.id),
-              trailing: RowCapsule('آب دادم', () => _water(context, m)),
+              trailing: RowCapsule(app.prefs.askSoil ? 'چک کن' : 'آب دادم', () => waterTap(context, m)),
             ),
           for (final m in noLight)
             ListRow(
               title: m.nickname,
               subtitle: 'نور جای گلدان ثبت نشده',
-              leading: LeafPhoto(m.speciesId, width: 48, height: 48, big: 22, small: 8),
+              leading: LeafPhoto(m.speciesId, width: 48, height: 48, big: 22, small: 8, file: m.photoPath),
               onTap: () => openMyPlant(context, m.id),
               trailing: RowCapsule('بسنج', () => openLux(context, plantId: m.id)),
             ),
@@ -110,8 +115,26 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 16),
               StaggerIn(
                 index: i++,
-                child: hero != null ? _HeroPlantCard(hero, onWater: () => _water(context, hero)) : _EmptyHero(featured?.id),
+                child: hero != null
+                    ? _HeroPlantCard(hero, onWater: () {
+                        if (app.prefs.askSoil && due.length >= 2) {
+                          Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CheckAllScreen()));
+                        } else {
+                          waterTap(context, hero);
+                        }
+                      })
+                    : _EmptyHero(featured?.id),
               ),
+              if (app.prefs.askSoil && due.length >= 2) ...[
+                const SizedBox(height: 12),
+                SecondaryButton('خاک ${fa(due.length)} گیاه رو پشت سر هم چک کن',
+                    () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CheckAllScreen())),
+                    icon: Icons.touch_app_rounded),
+              ],
+              if (tip != null) ...[
+                const SizedBox(height: 12),
+                StaggerIn(index: i++, child: _TipCard(tip.$1, tip.$2)),
+              ],
               const SizedBox(height: 12),
               StaggerIn(
                 index: i++,
@@ -158,14 +181,6 @@ class HomeScreen extends StatelessWidget {
       },
     );
   }
-
-  static Future<void> _water(BuildContext context, MyPlant m) async {
-    HapticFeedback.mediumImpact();
-    final prev = await App.I.water(m);
-    if (!context.mounted) return;
-    showToast(context, 'آب دادی! نوبت بعد: ${fa(m.waterEveryDays)} روز دیگه',
-        action: 'برگرداندن', onAction: () => App.I.restore(prev), bottom: 84);
-  }
 }
 
 /// کارت برگ‌شکل گیاهی که امروز (یا زودتر از بقیه) آب می‌خواهد
@@ -187,7 +202,7 @@ class _HeroPlantCard extends StatelessWidget {
       child: SizedBox(
         height: 268,
         child: Stack(fit: StackFit.expand, children: [
-          Hero(tag: 'plant-${m.id}', child: LeafPhoto(m.speciesId, big: 120, small: 32)),
+          Hero(tag: 'plant-${m.id}', child: LeafPhoto(m.speciesId, big: 120, small: 32, file: m.photoPath)),
           IgnorePointer(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -236,7 +251,7 @@ class _HeroPlantCard extends StatelessWidget {
               const SizedBox(width: 12),
               PulseButton(
                 icon: Icons.water_drop_rounded,
-                label: 'آب دادم',
+                label: App.I.prefs.askSoil ? 'خاک رو چک کن' : 'آب دادم',
                 pulsing: due,
                 color: due ? null : g.ink,
                 onTap: onWater,
@@ -365,4 +380,67 @@ class FinderEntryCard extends StatelessWidget {
         decoration: BoxDecoration(color: G.of(context).card, shape: BoxShape.circle),
         child: PlantBubble(id, 46),
       );
+}
+
+/// کارت نکته‌ی فصل (فقط وقتی به گیاه‌های کاربر ربط دارد)
+class _TipCard extends StatelessWidget {
+  final SeasonTip tip;
+  final List<MyPlant> plants;
+  const _TipCard(this.tip, this.plants);
+
+  @override
+  Widget build(BuildContext context) {
+    final g = G.of(context);
+    return Pressable(
+      label: tip.title,
+      scale: 0.98,
+      onTap: () => showTipSheet(context, tip, plants),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(32),
+            topRight: Radius.circular(32),
+            bottomRight: Radius.circular(32),
+            bottomLeft: Radius.circular(56),
+          ),
+          border: Border.all(color: g.warnFg.withOpacity(0.28)),
+          gradient: LinearGradient(
+            begin: Alignment.topRight,
+            end: Alignment.bottomLeft,
+            stops: const [0, 0.6],
+            colors: [g.warnFg.withOpacity(0.12), g.card],
+          ),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(tip.id == 'summer_sun' ? Icons.wb_sunny_rounded : Icons.ac_unit_rounded, size: 16, color: g.warnFg),
+            const SizedBox(width: 6),
+            Text(tip.badge, style: T.caption.copyWith(color: g.warnFg, fontWeight: FontWeight.w800)),
+          ]),
+          const SizedBox(height: 6),
+          Text(tip.title, style: T.title2.copyWith(fontSize: 19, height: 1.5)),
+          const SizedBox(height: 2),
+          Text('${fa(plants.length)} تا از گیاه‌هات درگیرن. ${tip.summary}', style: T.footnote.copyWith(color: const Color(0xFFC7D2CB))),
+          const SizedBox(height: 10),
+          Row(children: [
+            for (var k = 0; k < plants.length && k < 3; k++)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 4),
+                child: PlantBubble(plants[k].speciesId, 30),
+              ),
+            if (plants.length > 3) Text('+${fa(plants.length - 3)}', style: T.caption.copyWith(color: g.muted)),
+            const Spacer(),
+            Container(
+              height: 36,
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: g.warnFg.withOpacity(0.16), borderRadius: BorderRadius.circular(18)),
+              child: Text('چی کار کنم؟', style: T.footnote.copyWith(color: g.warnFg, fontWeight: FontWeight.w800)),
+            ),
+          ]),
+        ]),
+      ),
+    );
+  }
 }

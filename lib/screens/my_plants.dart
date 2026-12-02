@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../account.dart';
 import '../data/app.dart';
@@ -10,6 +9,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import '../util/lux_math.dart';
+import 'care_sheets.dart';
 import 'shell.dart';
 
 /// متن و وضعیت نور ثبت‌شده‌ی یک گیاه
@@ -191,7 +191,7 @@ class _LeafCard extends StatelessWidget {
         SizedBox(
           height: 180,
           child: Stack(fit: StackFit.expand, children: [
-            LeafPhoto(m.speciesId, big: 64, small: 18, flip: flip),
+            LeafPhoto(m.speciesId, big: 64, small: 18, flip: flip, file: m.photoPath),
             Positioned(
               // نشان در گوشه‌ی کم‌انحنای برگ می‌نشیند تا بریده نشود
               bottom: 12,
@@ -199,22 +199,17 @@ class _LeafCard extends StatelessWidget {
               right: flip ? 12 : null,
               child: m.isDueToday
                   ? Pressable(
-                      label: 'آب دادم',
+                      label: App.I.prefs.askSoil ? 'خاک رو چک کن' : 'آب دادم',
                       scale: 0.9,
-                      onTap: () async {
-                        HapticFeedback.mediumImpact();
-                        final prev = await App.I.water(m);
-                        if (!context.mounted) return;
-                        showToast(context, 'آب دادی! نوبت بعد: ${fa(m.waterEveryDays)} روز دیگه',
-                            action: 'برگرداندن', onAction: () => App.I.restore(prev), bottom: 84);
-                      },
+                      onTap: () => waterTap(context, m),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        constraints: const BoxConstraints(minHeight: 40),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         decoration: BoxDecoration(color: g.tint, borderRadius: BorderRadius.circular(999)),
                         child: Row(mainAxisSize: MainAxisSize.min, children: [
                           Icon(Icons.water_drop_rounded, size: 14, color: g.onTint),
                           const SizedBox(width: 4),
-                          Text('آب دادم', style: T.caption.copyWith(color: g.onTint, fontWeight: FontWeight.w800)),
+                          Text(App.I.prefs.askSoil ? 'چک کن' : 'آب دادم', style: T.caption.copyWith(color: g.onTint, fontWeight: FontWeight.w800)),
                         ]),
                       ),
                     )

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -251,7 +252,10 @@ class PlantPhoto extends StatelessWidget {
   final String? speciesId;
   final BorderRadius radius;
   final double? width, height;
-  const PlantPhoto(this.speciesId, {super.key, this.radius = BorderRadius.zero, this.width, this.height});
+
+  /// عکس شخصی کاربر از گیاه خودش (اگر باشد و فایلش هنوز موجود باشد، به‌جای عکس دانشنامه)
+  final String? file;
+  const PlantPhoto(this.speciesId, {super.key, this.radius = BorderRadius.zero, this.width, this.height, this.file});
 
   @override
   Widget build(BuildContext context) {
@@ -267,6 +271,13 @@ class PlantPhoto extends StatelessWidget {
         return Icon(Icons.local_florist_rounded, size: s.clamp(16, 120).toDouble(), color: g.tint.withOpacity(0.55));
       }),
     );
+    if (file != null && File(file!).existsSync()) {
+      return ClipRRect(
+        borderRadius: radius,
+        child: Image.file(File(file!), width: width, height: height, fit: BoxFit.cover, cacheWidth: 720,
+            errorBuilder: (_, __, ___) => fallback),
+      );
+    }
     return ClipRRect(
       borderRadius: radius,
       child: has

@@ -16,7 +16,7 @@ class PlantProblem {
 
 class PlantSource {
   final String title, url;
-  PlantSource(this.title, this.url);
+  const PlantSource(this.title, this.url);
 }
 
 class Plant {

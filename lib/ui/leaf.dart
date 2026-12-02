@@ -16,11 +16,12 @@ class LeafPhoto extends StatelessWidget {
   final double? width, height;
   final double big, small;
   final bool flip;
-  const LeafPhoto(this.speciesId, {super.key, this.width, this.height, this.big = 64, this.small = 18, this.flip = false});
+  final String? file;
+  const LeafPhoto(this.speciesId, {super.key, this.width, this.height, this.big = 64, this.small = 18, this.flip = false, this.file});
 
   @override
   Widget build(BuildContext context) =>
-      PlantPhoto(speciesId, width: width, height: height, radius: leafRadius(big, small, flip: flip));
+      PlantPhoto(speciesId, width: width, height: height, radius: leafRadius(big, small, flip: flip), file: file);
 }
 
 /// حلقه‌های رویش (تزئینی، پشت تیترها)

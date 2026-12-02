@@ -12,6 +12,7 @@ import '../util/fa.dart';
 import 'db.dart';
 import 'diseases.dart';
 import 'plant.dart';
+import 'watering.dart';
 
 /// تنظیمات کوچک محلی (بدون حساب کاربری).
 class Prefs {
@@ -27,6 +28,20 @@ class Prefs {
 
   int get reminderHour => sp.getInt('reminder_hour') ?? 9;
   set reminderHour(int v) => sp.setInt('reminder_hour', v);
+
+  int get reminderMinute => sp.getInt('reminder_minute') ?? 0;
+  set reminderMinute(int v) => sp.setInt('reminder_minute', v);
+
+  /// قبل از «آب دادم» اول خاک رو بپرسیم (آبیاری هوشمند)
+  bool get askSoil => sp.getBool('ask_soil') ?? true;
+  set askSoil(bool v) => sp.setBool('ask_soil', v);
+
+  /// کارت نکته‌ی فصل در صفحه‌ی امروز
+  bool get seasonTips => sp.getBool('season_tips') ?? true;
+  set seasonTips(bool v) => sp.setBool('season_tips', v);
+
+  bool tipDone(String key) => sp.getBool('tip_done_$key') ?? false;
+  void markTipDone(String key) => sp.setBool('tip_done_$key', true);
 
   bool get hasPets => sp.getBool('has_pets') ?? false;
   set hasPets(bool v) => sp.setBool('has_pets', v);
@@ -103,10 +118,11 @@ class App extends ChangeNotifier {
     Account.I.importData = _import;
     await db.open();
     myPlants = await db.all();
+    await syncSeason();
     final info = await NativeBridge.lightInfo();
     lightSensorAvailable = info.$1;
     lightSensorMax = info.$2;
-    unawaited(NativeBridge.scheduleReminders(prefs.reminderHour));
+    unawaited(scheduleReminders());
   }
 
   Future<void> _reload({bool backup = true}) async {
@@ -121,6 +137,8 @@ class App extends ChangeNotifier {
         'prefs': {
           'hasPets': prefs.hasPets,
           'reminderHour': prefs.reminderHour,
+          'reminderMinute': prefs.reminderMinute,
+          'askSoil': prefs.askSoil,
           'calibration': prefs.calibration,
         },
       };
@@ -132,12 +150,23 @@ class App extends ChangeNotifier {
     final p = (d['prefs'] as Map?) ?? const {};
     if (p['hasPets'] is bool) prefs.hasPets = p['hasPets'] as bool;
     if (p['reminderHour'] is num) prefs.reminderHour = (p['reminderHour'] as num).toInt();
+    if (p['reminderMinute'] is num) prefs.reminderMinute = (p['reminderMinute'] as num).toInt();
+    if (p['askSoil'] is bool) prefs.askSoil = p['askSoil'] as bool;
     if (p['calibration'] is num) prefs.calibration = (p['calibration'] as num).toDouble();
+    myPlants = await db.all();
+    await syncSeason();
     await _reload(backup: false);
-    unawaited(NativeBridge.scheduleReminders(prefs.reminderHour));
+    unawaited(scheduleReminders());
   }
 
   void touch() => notifyListeners();
+
+  /// بعد از برگشتن به اپ: داده‌ای که یادآور بومی عوض کرده («فردا» از اعلان) و تغییر فصل
+  Future<void> reloadFromDisk() async {
+    myPlants = await db.all();
+    await syncSeason();
+    notifyListeners();
+  }
 
   MyPlant? myPlant(int id) {
     for (final m in myPlants) {
@@ -162,34 +191,164 @@ class App extends ChangeNotifier {
     await _reload();
   }
 
-  /// «آب دادم» — نسخه‌ی قبلی را برمی‌گرداند تا «برگرداندن» ممکن باشد.
-  Future<MyPlant> water(MyPlant m) async {
-    await db.update(m.copyWith(lastWateredAt: nowMs(), snoozedUntil: 0));
-    await db.log(m.id, 'WATER');
+  /// حذف گیاه با امکان برگرداندن (عکس شخصی هم دست نمی‌خورد تا برگرداندن کار کند)
+  Future<Undo?> deletePlantUndoable(int id) async {
+    final snap = await db.snapshot(id);
+    if (snap == null) return null;
+    await db.delete(id);
     await _reload();
-    return m;
+    return Undo._snapshot(snap);
+  }
+
+  // ───────────── آبیاری ─────────────
+
+  /// گیاه از داده‌ی منبع‌دار راهنمای فصلی دارد و یادگیری برایش معنی دارد؟
+  bool canLearn(MyPlant m) {
+    final p = plants.byId(m.speciesId);
+    return p != null && p.waterClass != 'CUSTOM' && p.waterDaysSummer > 0 && p.waterDaysWinter > 0;
+  }
+
+  /// فاصله‌ی شخصی تابستان/زمستان را از روی ضریب پر می‌کند (گیاه تازه یا قدیمی)
+  MyPlant withPersonalDays(MyPlant m, {double? factor}) {
+    final p = plants.byId(m.speciesId);
+    if (p == null || !canLearn(m)) return m.copyWith(daysSummer: 0, daysWinter: 0);
+    final f = clampFactor(factor ?? m.learnFactor);
+    final (s, w) = personalDays(p.waterDaysSummer, p.waterDaysWinter, f);
+    return m.copyWith(learnFactor: f, daysSummer: s, daysWinter: w);
+  }
+
+  /// گیاه‌های نسخه‌های قبل: فاصله‌ی فعلی‌شان به ضریب تبدیل می‌شود تا چیزی عوض نشود.
+  /// هر بار باز شدن اپ هم waterEveryDays با فصل هم‌سو می‌شود (برای یادآور بومی).
+  Future<void> syncSeason() async {
+    var changed = false;
+    final winter = isWinterMonth(DateTime.now().month);
+    for (final m in myPlants) {
+      var n = m;
+      if (m.autoWater && m.daysSummer == 0 && canLearn(m)) {
+        final p = plants.byId(m.speciesId)!;
+        final guide = winter ? p.waterDaysWinter : p.waterDaysSummer;
+        n = withPersonalDays(m, factor: factorFromInterval(m.waterEveryDays, guide));
+      }
+      if (n != m || n.interval != m.waterEveryDays) {
+        await db.update(n);
+        changed = true;
+      }
+    }
+    if (changed) myPlants = await db.all();
+  }
+
+  /// «آب دادم» (امروز یا یک روز گذشته). برای برگرداندن، Undo برمی‌گرداند.
+  Future<Undo> water(MyPlant m, {int? at}) async {
+    final t = at ?? nowMs();
+    final next = m.copyWith(
+      lastWateredAt: t > m.lastWateredAt ? t : m.lastWateredAt,
+      snoozedUntil: t >= startOfDay(nowMs()) ? 0 : m.snoozedUntil,
+    );
+    await db.update(next);
+    final logId = await db.log(m.id, 'WATER', at: t);
+    await _reload();
+    return Undo._(m, [logId]);
+  }
+
+  /// نتیجه‌ی «خاک رو لمس کن»
+  Future<(Undo, SoilResult)> soilCheck(MyPlant m, Soil soil) async {
+    final p = plants.byId(m.speciesId);
+    final winter = isWinterMonth(DateTime.now().month);
+    final guide = p == null ? 0 : (winter ? p.waterDaysWinter : p.waterDaysSummer);
+    final learning = m.autoWater && canLearn(m);
+    final r = learnFromSoil(
+      soil: soil,
+      factor: m.learnFactor,
+      guideNow: guide,
+      currentInterval: m.interval,
+      daysSinceWater: (nowMs() - m.lastWateredAt) / dayMs,
+      waterClass: p?.waterClass ?? 'CUSTOM',
+      learning: learning,
+    );
+    var next = learning ? withPersonalDays(m, factor: r.factor) : m;
+    final logIds = <int>[];
+    logIds.add(await db.log(m.id, 'SOIL', value: soil.index.toDouble()));
+    if (r.watered) {
+      next = next.copyWith(lastWateredAt: nowMs(), snoozedUntil: 0);
+      logIds.add(await db.log(m.id, 'WATER'));
+    } else {
+      next = next.copyWith(snoozedUntil: startOfDay(nowMs()) + r.askAgainInDays * dayMs);
+    }
+    await db.update(next);
+    await _reload();
+    return (Undo._(m, logIds), r);
   }
 
   /// «فردا»
-  Future<MyPlant> snoozeOneDay(MyPlant m) async {
+  Future<Undo> snoozeOneDay(MyPlant m) async {
     await db.update(m.copyWith(snoozedUntil: startOfDay(nowMs()) + dayMs));
-    await db.log(m.id, 'SNOOZE');
+    final id = await db.log(m.id, 'SNOOZE');
     await _reload();
-    return m;
+    return Undo._(m, [id]);
   }
 
-  /// «خاکش هنوز خیسه» — دو روز عقب می‌افتد و فاصله یک روز بیشتر می‌شود.
-  Future<MyPlant> stillWet(MyPlant m) async {
-    await db.update(m.copyWith(
-      snoozedUntil: startOfDay(nowMs()) + 2 * dayMs,
-      waterEveryDays: (m.waterEveryDays + 1).clamp(1, 60),
-    ));
-    await db.log(m.id, 'STILL_WET');
+  /// برگرداندن آخرین کار: ردیف گیاه به حالت قبل و ثبت‌های تاریخچه‌اش پاک می‌شوند.
+  Future<void> undo(Undo u) async {
+    if (u.snapshot != null) {
+      await db.restoreSnapshot(u.snapshot!);
+    } else {
+      for (final id in u.logIds) {
+        await db.deleteLog(id);
+      }
+      await db.update(u.plant!);
+    }
     await _reload();
-    return m;
   }
 
-  Future<void> restore(MyPlant previous) => updatePlant(previous);
+  /// حذف یک ثبت اشتباه از تاریخچه. اگر آب‌دهی بود، «آخرین آب» از روی بقیه‌ی ثبت‌ها دوباره حساب می‌شود.
+  Future<void> deleteLog(MyPlant m, CareLog l) async {
+    await db.deleteLog(l.id);
+    if (l.type == 'WATER') {
+      final last = await db.lastWaterAt(m.id);
+      await db.update(m.copyWith(lastWateredAt: last ?? m.createdAt));
+    } else if (l.type == 'LUX') {
+      // آخرین نور ثبت‌شده‌ی گیاه دست نمی‌خورد مگر همین ثبت آخرین بوده باشد
+      if (m.lastLuxAt == l.at) await db.update(_withoutLux(m));
+    }
+    await _reload();
+  }
+
+  MyPlant _withoutLux(MyPlant m) => MyPlant(
+        id: m.id,
+        speciesId: m.speciesId,
+        nickname: m.nickname,
+        room: m.room,
+        photoPath: m.photoPath,
+        createdAt: m.createdAt,
+        waterEveryDays: m.waterEveryDays,
+        lastWateredAt: m.lastWateredAt,
+        daysSummer: m.daysSummer,
+        daysWinter: m.daysWinter,
+        learnFactor: m.learnFactor,
+        autoWater: m.autoWater,
+        snoozedUntil: m.snoozedUntil,
+      );
+
+  /// جابه‌جا کردن روز یک آب‌دهی ثبت‌شده
+  Future<void> moveWaterLog(MyPlant m, CareLog l, int newAt) async {
+    await db.deleteLog(l.id);
+    await db.log(m.id, 'WATER', at: newAt);
+    final last = await db.lastWaterAt(m.id);
+    await db.update(m.copyWith(lastWateredAt: last ?? m.createdAt));
+    await _reload();
+  }
+
+  /// روشن/خاموش کردن یادگیری؛ در حالت دستی فاصله ثابت می‌ماند.
+  Future<void> setWatering(MyPlant m, {required bool auto, int? manualDays}) async {
+    if (auto && canLearn(m)) {
+      await updatePlant(withPersonalDays(m.copyWith(autoWater: true)));
+    } else {
+      await updatePlant(m.copyWith(autoWater: false, waterEveryDays: manualDays ?? m.interval));
+    }
+  }
+
+  Future<void> scheduleReminders() => NativeBridge.scheduleReminders(prefs.reminderHour, prefs.reminderMinute, prefs.askSoil);
+
 
   Future<void> saveLux(int plantId, double lux, bool estimated) async {
     final m = myPlant(plantId);
@@ -198,4 +357,15 @@ class App extends ChangeNotifier {
     await db.log(plantId, 'LUX', value: lux);
     await _reload();
   }
+}
+
+/// اطلاعات لازم برای «برگرداندن»
+class Undo {
+  final MyPlant? plant;
+  final List<int> logIds;
+  final (Map<String, Object?>, List<Map<String, Object?>>)? snapshot;
+  Undo._(this.plant, this.logIds) : snapshot = null;
+  Undo._snapshot(this.snapshot)
+      : plant = null,
+        logIds = const [];
 }

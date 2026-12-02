@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import 'theme.dart';
-import 'widgets.dart' show Pressable, Seed, Tactile;
+import 'widgets.dart' show Seed, Tactile;
 
 /*
  * Liquid Glass روی فلاتر
@@ -167,7 +167,6 @@ class TintedCapsule extends StatelessWidget {
   Widget build(BuildContext context) {
     final g = G.of(context);
     final enabled = onTap != null;
-    final bg = enabled ? (color ?? g.tint) : g.skeleton;
     final fg = enabled ? (textColor ?? g.onTint) : g.muted;
     final row = Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,

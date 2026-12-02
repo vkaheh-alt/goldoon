@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../data/app.dart';
-import '../native.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'shell.dart';
@@ -28,7 +27,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final app = App.I;
     app.prefs.hasPets = pets ?? false;
     await Permission.notification.request();
-    await NativeBridge.scheduleReminders(app.prefs.reminderHour);
+    await app.scheduleReminders();
     app.prefs.onboarded = true;
     if (!mounted) return;
     Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const Shell()));
