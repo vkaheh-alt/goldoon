@@ -121,13 +121,19 @@ jobs:
           cache: true
 
       - name: ساخت پوشه‌ی آیفون
+        id: setup
+        continue-on-error: true
         run: |
-          flutter --version
-          flutter create --org ir.goldoon --project-name goldoon --platforms ios .
-          flutter pub get
-          python3 tools/setup_ios.py
-          flutter build ios --config-only --release --no-codesign
-          python3 tools/setup_ios.py
+          set -o pipefail
+          {
+            flutter --version
+            flutter create --org ir.goldoon --project-name goldoon --platforms ios .
+            echo "----- AppDelegate.swift (template)"; cat ios/Runner/AppDelegate.swift
+            flutter pub get
+            python3 tools/setup_ios.py
+            flutter build ios --config-only --release --no-codesign
+            python3 tools/setup_ios.py
+          } 2>&1 | tee setup_ios.txt
 
       - name: کلیدها
         env:
@@ -137,6 +143,7 @@ jobs:
 
       - name: ساخت ipa بدون امضا
         id: build
+        if: steps.setup.outcome == 'success'
         continue-on-error: true
         run: |
           set -o pipefail
@@ -153,12 +160,15 @@ jobs:
         if: always()
         uses: actions/github-script@v7
         env:
+          SETUP: ${{ steps.setup.outcome }}
           BUILD: ${{ steps.build.outcome }}
         with:
           script: |
             const fs = require('fs');
-            const log = fs.existsSync('build_ios.txt') ? fs.readFileSync('build_ios.txt', 'utf8').slice(-25000) : '(لاگ نیست)';
-            const body = [`ios build: ${process.env.BUILD}`, '```', log, '```'].join('\n');
+            const read = (f, n) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').slice(-n) : '(لاگ نیست)';
+            const body = [`ios setup: ${process.env.SETUP} · ios build: ${process.env.BUILD}`,
+              '### setup', '```', read('setup_ios.txt', 15000), '```',
+              '### build', '```', read('build_ios.txt', 25000), '```'].join('\n');
             await github.rest.repos.createCommitComment({ ...context.repo, commit_sha: context.sha, body });
 
       - name: آپلود در Releases
@@ -171,5 +181,5 @@ jobs:
           files: Goldoon-*-ios-unsigned.ipa
 
       - name: شکست اگر ساخت خراب بود
-        if: steps.build.outcome == 'failure'
+        if: steps.setup.outcome == 'failure' || steps.build.outcome != 'success'
         run: exit 1
