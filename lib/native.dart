@@ -31,7 +31,14 @@ class NativeBridge {
     } catch (_) {}
   }
 
-  /// اگر اپ از دکمه‌ی «چک می‌کنم» اعلان باز شده باشد، 'check' برمی‌گرداند (و پاکش می‌کند).
+  /// آیفون: برنامه‌ی اعلان‌های چند روز آینده که خود فلاتر حساب کرده (at: میلی‌ثانیه)
+  static Future<void> scheduleIosReminders(List<Map<String, Object>> items) async {
+    try {
+      await _m.invokeMethod('scheduleIosReminders', items);
+    } catch (_) {}
+  }
+
+  /// اگر اپ از دکمه‌ی «چک می‌کنم» اعلان باز شده باشد 'check'، و اگر در آیفون «فردا» زده شده باشد 'snooze' (و پاکش می‌کند).
   static Future<String?> takeLaunchAction() async {
     try {
       return await _m.invokeMethod<String>('takeLaunchAction');

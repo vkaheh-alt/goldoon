@@ -1,4 +1,6 @@
 # ساخت خودکار نسخه‌ی تست: با هر push روی main یا شاخه‌های v*
+# - اندروید: APK امضاشده با کلید ثابت تست
+# - آیفون: ipa بدون امضا برای تحویل به سیبچه، اناردونی و استورهای داخلی (خودشان امضا می‌کنند)
 # - تحلیل کد و تست‌ها اجرا می‌شوند و خلاصه‌شان زیر همان commit به‌صورت کامنت می‌آید
 # - فایل نصبی در Releases با برچسب test-latest قرار می‌گیرد (از گوشی هم قابل دانلود است)
 name: build
@@ -102,4 +104,84 @@ jobs:
 
       - name: شکست اگر چیزی خراب بود
         if: steps.analyze.outcome == 'failure' || steps.test.outcome == 'failure' || steps.build.outcome == 'failure'
+        run: exit 1
+
+  ipa:
+    # بعد از اندروید، تا هر دو در یک Release بدون تداخل آپلود شوند
+    needs: apk
+    if: always()
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: ساخت پوشه‌ی آیفون
+        id: setup
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+            flutter --version
+            # permission_handler اجازه‌ها را با تنظیمات Podfile روشن می‌کند؛ پس CocoaPods به‌جای Swift Package Manager
+            flutter config --no-enable-swift-package-manager
+            flutter create --org ir.goldoon --project-name goldoon --platforms ios .
+            echo "----- AppDelegate.swift (template)"; cat ios/Runner/AppDelegate.swift
+            flutter pub get
+            python3 tools/setup_ios.py
+            flutter build ios --config-only --release --no-codesign
+            python3 tools/setup_ios.py
+            test -f ios/Podfile && grep -q PERMISSION_CAMERA ios/Podfile
+          } 2>&1 | tee setup_ios.txt
+
+      - name: کلیدها
+        env:
+          PLANTNET_KEY: ${{ secrets.PLANTNET_KEY }}
+          PLANTID_KEY: ${{ secrets.PLANTID_KEY }}
+        run: printf '{"PLANTNET_KEY":"%s","PLANTID_KEY":"%s"}' "$PLANTNET_KEY" "$PLANTID_KEY" > keys.json
+
+      - name: ساخت ipa بدون امضا
+        id: build
+        if: steps.setup.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          flutter build ios --release --no-codesign --dart-define-from-file=keys.json 2>&1 | tee build_ios.txt
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry "Goldoon-$VERSION-ios-unsigned.ipa" Payload
+          ls -la *.ipa
+
+      - name: گزارش زیر commit
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          SETUP: ${{ steps.setup.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+        with:
+          script: |
+            const fs = require('fs');
+            const read = (f, n) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').slice(-n) : '(لاگ نیست)';
+            const body = [`ios setup: ${process.env.SETUP} · ios build: ${process.env.BUILD}`,
+              '### setup', '```', read('setup_ios.txt', 15000), '```',
+              '### build', '```', read('build_ios.txt', 25000), '```'].join('\n');
+            await github.rest.repos.createCommitComment({ ...context.repo, commit_sha: context.sha, body });
+
+      - name: آپلود در Releases
+        if: steps.build.outcome == 'success'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-latest
+          prerelease: true
+          make_latest: false
+          files: Goldoon-*-ios-unsigned.ipa
+
+      - name: شکست اگر ساخت خراب بود
+        if: steps.setup.outcome == 'failure' || steps.build.outcome != 'success'
         run: exit 1
