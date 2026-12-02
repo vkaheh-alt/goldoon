@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -129,7 +130,13 @@ class App extends ChangeNotifier {
     myPlants = await db.all();
     notifyListeners();
     if (backup) Account.I.scheduleBackup();
+    if (Platform.isIOS) {
+      _iosTimer?.cancel();
+      _iosTimer = Timer(const Duration(seconds: 2), _scheduleIos);
+    }
   }
+
+  Timer? _iosTimer;
 
   Future<Map<String, Object?>> _export() async => {
         'v': 1,
@@ -347,7 +354,33 @@ class App extends ChangeNotifier {
     }
   }
 
-  Future<void> scheduleReminders() => NativeBridge.scheduleReminders(prefs.reminderHour, prefs.reminderMinute, prefs.askSoil);
+  Future<void> scheduleReminders() async {
+    if (Platform.isIOS) return _scheduleIos();
+    await NativeBridge.scheduleReminders(prefs.reminderHour, prefs.reminderMinute, prefs.askSoil);
+  }
+
+  /// آیفون کد پس‌زمینه‌ی روزانه ندارد؛ پس اعلان‌های ۱۴ روز آینده از همین‌جا حساب و یک‌جا ثبت می‌شوند
+  /// و با هر تغییر (آب دادن، چک خاک، تنظیمات) دوباره ساخته می‌شوند.
+  Future<void> _scheduleIos() async {
+    final items = iosReminderPlan(
+      plants: myPlants,
+      now: DateTime.now(),
+      hour: prefs.reminderHour,
+      minute: prefs.reminderMinute,
+      askSoil: prefs.askSoil,
+    );
+    await NativeBridge.scheduleIosReminders(items);
+  }
+
+  /// «فردا» از اعلان آیفون: همه‌ی گیاه‌های امروز یک روز عقب می‌افتند (مثل اندروید)
+  Future<void> snoozeAllDue() async {
+    final tomorrow = startOfDay(nowMs()) + dayMs;
+    for (final m in myPlants.where((m) => m.isDueToday)) {
+      await db.update(m.copyWith(snoozedUntil: tomorrow));
+      await db.log(m.id, 'SNOOZE');
+    }
+    await _reload();
+  }
 
 
   Future<void> saveLux(int plantId, double lux, bool estimated) async {
@@ -368,4 +401,32 @@ class Undo {
   Undo._snapshot(this.snapshot)
       : plant = null,
         logIds = const [];
+}
+
+/// برنامه‌ی اعلان‌های آیفون برای ۱۴ روز آینده: هر روز در ساعت انتخابی، فقط اگر گیاهی نوبتش باشد.
+/// گیاهی که امروز آب نخورد فردا هم در فهرست می‌ماند (مثل اندروید که هر روز دوباره یادآوری می‌کند).
+List<Map<String, Object>> iosReminderPlan({
+  required List<MyPlant> plants,
+  required DateTime now,
+  required int hour,
+  required int minute,
+  required bool askSoil,
+  int days = 14,
+}) {
+  final out = <Map<String, Object>>[];
+  for (var d = 0; d < days; d++) {
+    final day = DateTime(now.year, now.month, now.day + d);
+    final at = DateTime(day.year, day.month, day.day, hour, minute);
+    if (!at.isAfter(now)) continue;
+    final end = DateTime(day.year, day.month, day.day, 23, 59, 59).millisecondsSinceEpoch;
+    final due = [for (final m in plants) if (m.nextWaterAt <= end) m.nickname];
+    if (due.isEmpty) continue;
+    final n = toFa('${due.length}');
+    out.add({
+      'at': at.millisecondsSinceEpoch,
+      'title': askSoil ? 'امروز خاک $n گیاه رو چک کن' : 'امروز $n گیاه تشنه‌ان',
+      'body': due.take(3).join('، ') + (due.length > 3 ? ' و ${toFa('${due.length - 3}')} تای دیگه' : ''),
+    });
+  }
+  return out;
 }

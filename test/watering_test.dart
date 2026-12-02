@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:goldoon/data/app.dart';
+import 'package:goldoon/data/db.dart';
 import 'package:goldoon/data/watering.dart';
 
 void main() {
@@ -65,6 +67,48 @@ void main() {
       final r = run(Soil.wet, learning: false);
       expect(r.after, 28);
       expect(r.changed, isFalse);
+    });
+  });
+
+  group('اعلان‌های آیفون', () {
+    MyPlant plant(String name, DateTime lastWater, int every) => MyPlant(
+          id: name.length,
+          speciesId: 'x',
+          nickname: name,
+          room: 'پذیرایی',
+          createdAt: lastWater.millisecondsSinceEpoch,
+          waterEveryDays: every,
+          lastWateredAt: lastWater.millisecondsSinceEpoch,
+          autoWater: false,
+        );
+
+    test('فقط روزهایی که گیاهی نوبتش است، در ساعت انتخابی', () {
+      final now = DateTime(2026, 12, 2, 8, 0);
+      final plan = iosReminderPlan(
+        plants: [plant('مونی', DateTime(2026, 11, 30, 10), 5)],
+        now: now,
+        hour: 9,
+        minute: 30,
+        askSoil: true,
+      );
+      final first = DateTime.fromMillisecondsSinceEpoch(plan.first['at'] as int);
+      expect(first, DateTime(2026, 12, 5, 9, 30));
+      expect(plan.length, 14 - 3);
+      expect(plan.first['title'], 'امروز خاک ۱ گیاه رو چک کن');
+      expect(plan.first['body'], 'مونی');
+    });
+
+    test('ساعت امروز گذشته باشد، امروز اعلان ندارد', () {
+      final now = DateTime(2026, 12, 2, 10, 0);
+      final plan = iosReminderPlan(
+        plants: [plant('سانسوریا', DateTime(2026, 11, 1), 7)],
+        now: now,
+        hour: 9,
+        minute: 0,
+        askSoil: false,
+      );
+      expect(DateTime.fromMillisecondsSinceEpoch(plan.first['at'] as int), DateTime(2026, 12, 3, 9, 0));
+      expect(plan.first['title'], 'امروز ۱ گیاه تشنه‌ان');
     });
   });
 }

@@ -46,6 +46,11 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   /// دکمه‌ی «چک می‌کنم» اعلان: مستقیم برو سراغ چک خاک گیاه‌های امروز
   Future<void> _handleLaunch() async {
     final a = await NativeBridge.takeLaunchAction();
+    if (a == 'snooze') {
+      await App.I.reloadFromDisk();
+      await App.I.snoozeAllDue();
+      return;
+    }
     if (a != 'check' || !mounted) return;
     await App.I.reloadFromDisk();
     if (!mounted) return;
