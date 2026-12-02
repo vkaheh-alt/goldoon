@@ -16,7 +16,8 @@ const plantIdApiKey = String.fromEnvironment('PLANTID_KEY');
 /// سقف‌های نسخه‌ی رایگان
 // دوره‌ی تست: سقف بالاتر تا تست‌ها گیر نکنند؛ برای انتشار به ۳ برگردان
 const freeDailyScans = 30;
-const freeMaxPlants = 5;
+/// ۰ = بدون سقف. فعلاً نامحدود؛ بعد از جذب کاربر دوباره سقف گذاشته می‌شود.
+const freeMaxPlants = 0;
 
 /// سؤال‌های رایگان روزانه از گیاه‌پزشک
 const freeDailyQuestions = 10;
@@ -25,7 +26,7 @@ const freeDailyQuestions = 10;
 /// خالی = ورود غیرفعال؛ اپ فقط روی گوشی کار می‌کند.
 const accountServerUrl = '';
 
-const appVersion = '0.7.0';
+const appVersion = '0.8.0';
 
 /// آدرس صفحه‌ی حریم خصوصی (برای ورود و انتشار در کافه‌بازار لازم است)
 const privacyPolicyUrl = '';

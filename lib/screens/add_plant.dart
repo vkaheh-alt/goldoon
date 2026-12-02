@@ -39,21 +39,25 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
 
   Future<void> _save() async {
     final app = App.I;
-    if (!app.prefs.subscribed && app.myPlants.length >= freeMaxPlants) {
+    // freeMaxPlants = 0 یعنی بدون سقف (فعلاً برای جذب کاربر نامحدود است)
+    if (freeMaxPlants > 0 && !app.prefs.subscribed && app.myPlants.length >= freeMaxPlants) {
       await openPaywall(context, 'plants');
       return;
     }
     final name = _name.text.trim();
     if (name.isEmpty) return;
     setState(() => saving = true);
-    final id = await app.addPlant(MyPlant(
+    final base = MyPlant(
       speciesId: widget.speciesId,
       nickname: name,
       room: room,
       createdAt: nowMs(),
       waterEveryDays: days,
       lastWateredAt: nowMs(),
-    ));
+    );
+    // اگر کاربر فاصله‌ی پیشنهادی را عوض کرده باشد، همان نسبت برای فصل‌های دیگر هم حفظ می‌شود
+    final suggested = app.plants.byId(widget.speciesId)?.suggestedInterval() ?? days;
+    final id = await app.addPlant(app.withPersonalDays(base, factor: suggested <= 0 ? 1.0 : days / suggested));
     if (!mounted) return;
     showToast(context, '$name به گیاه‌های من اضافه شد', bottom: 84);
     Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => MyPlantScreen(id: id)));

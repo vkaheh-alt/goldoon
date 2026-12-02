@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../data/app.dart';
+import '../native.dart';
 import '../routes.dart';
 import '../ui/glass.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
+import 'check_all.dart';
 import 'home.dart';
 import 'library.dart';
 import 'lux.dart';
@@ -12,8 +15,44 @@ import 'my_plants.dart';
 /// تب فعلی؛ صفحه‌ها می‌توانند تب را عوض کنند (مثلاً «همه‌ی گیاه‌ها» در خانه)
 final tabIndex = ValueNotifier<int>(0);
 
-class Shell extends StatelessWidget {
+class Shell extends StatefulWidget {
   const Shell({super.key});
+  @override
+  State<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<Shell> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _handleLaunch());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    // ممکن است «فردا» از اعلان زده شده یا فصل عوض شده باشد
+    App.I.reloadFromDisk();
+    _handleLaunch();
+  }
+
+  /// دکمه‌ی «چک می‌کنم» اعلان: مستقیم برو سراغ چک خاک گیاه‌های امروز
+  Future<void> _handleLaunch() async {
+    final a = await NativeBridge.takeLaunchAction();
+    if (a != 'check' || !mounted) return;
+    await App.I.reloadFromDisk();
+    if (!mounted) return;
+    tabIndex.value = 0;
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CheckAllScreen()));
+  }
 
   @override
   Widget build(BuildContext context) {

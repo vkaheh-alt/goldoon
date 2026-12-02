@@ -49,7 +49,7 @@ class DoctorService {
           'myPlant': {
             'nickname': m.nickname,
             'room': m.room,
-            'waterEveryDays': m.waterEveryDays,
+            'waterEveryDays': m.interval,
             'lastWatered': relativeDayFa(m.lastWateredAt),
             'nextWater': relativeDayFa(m.nextWaterAt),
             if (m.lastLux != null) 'measuredLux': '${m.lastLux!.round()}${m.lastLuxEstimated ? ' (تخمین با دوربین)' : ''}',

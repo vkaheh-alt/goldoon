@@ -184,10 +184,14 @@ class CameraLuxHandler(private val context: Context) : EventChannel.StreamHandle
 /** یادآور روزانه‌ی آب‌دهی (AlarmManager؛ بدون کتابخانه‌ی اضافه) */
 object Reminders {
     const val CHANNEL = "reminders"
+    const val ACTION_SNOOZE_ALL = "goldoon.SNOOZE_ALL"
+    const val EXTRA_LAUNCH = "goldoon_action"
     private const val PREFS = "goldoon_native"
+    private const val NOTIF_ID = 1001
 
-    fun schedule(context: Context, hour: Int) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt("hour", hour).apply()
+    fun schedule(context: Context, hour: Int, minute: Int, askSoil: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putInt("hour", hour).putInt("minute", minute).putBoolean("askSoil", askSoil).apply()
         val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pi = PendingIntent.getBroadcast(
             context, 0, Intent(context, ReminderReceiver::class.java),
@@ -195,35 +199,88 @@ object Reminders {
         )
         val now = Calendar.getInstance()
         val next = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+            set(Calendar.HOUR_OF_DAY, hour); set(Calendar.MINUTE, minute); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
             if (before(now)) add(Calendar.DAY_OF_YEAR, 1)
         }
         am.cancel(pi)
         am.setInexactRepeating(AlarmManager.RTC_WAKEUP, next.timeInMillis, AlarmManager.INTERVAL_DAY, pi)
     }
 
-    fun storedHour(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt("hour", 9)
+    fun reschedule(context: Context) {
+        val sp = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        schedule(context, sp.getInt("hour", 9), sp.getInt("minute", 0), sp.getBoolean("askSoil", true))
+    }
 
-    /** گیاه‌هایی که امروز آب می‌خواهند را از پایگاه داده‌ی sqflite می‌خواند (همان جدول my_plants). */
-    fun duePlants(context: Context): List<String> {
+    private fun isWinter(): Boolean {
+        val m = Calendar.getInstance().get(Calendar.MONTH) + 1
+        return m == 11 || m == 12 || m == 1 || m == 2
+    }
+
+    private fun endOfToday(): Long = Calendar.getInstance().apply {
+        set(Calendar.HOUR_OF_DAY, 23); set(Calendar.MINUTE, 59); set(Calendar.SECOND, 59)
+    }.timeInMillis
+
+    /** گیاه‌هایی که امروز نوبتشان است: (شناسه، اسم). همان حساب سمت فلاتر: فاصله‌ی فصل اگر یادگیری روشن باشد. */
+    fun duePlants(context: Context): List<Pair<Long, String>> {
         val file = context.getDatabasePath("goldoon.db")
         if (!file.exists()) return emptyList()
-        val end = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 23); set(Calendar.MINUTE, 59); set(Calendar.SECOND, 59)
-        }.timeInMillis
-        val names = mutableListOf<String>()
+        val end = endOfToday()
+        val winter = isWinter()
+        val out = mutableListOf<Pair<Long, String>>()
         try {
             SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
-                db.rawQuery("SELECT nickname, lastWateredAt, waterEveryDays, snoozedUntil FROM my_plants", null).use { c ->
+                val hasV2 = db.rawQuery("PRAGMA table_info(my_plants)", null).use { c ->
+                    var found = false
+                    while (c.moveToNext()) if (c.getString(1) == "daysWinter") found = true
+                    found
+                }
+                val sql = if (hasV2)
+                    "SELECT id, nickname, lastWateredAt, waterEveryDays, snoozedUntil, autoWater, daysSummer, daysWinter FROM my_plants"
+                else "SELECT id, nickname, lastWateredAt, waterEveryDays, snoozedUntil FROM my_plants"
+                db.rawQuery(sql, null).use { c ->
                     while (c.moveToNext()) {
-                        val next = maxOf(c.getLong(1) + c.getInt(2) * DAY_MS, c.getLong(3))
-                        if (next <= end) names.add(c.getString(0))
+                        var interval = c.getInt(3)
+                        if (hasV2 && c.getInt(5) == 1 && c.getInt(6) > 0 && c.getInt(7) > 0) {
+                            interval = if (winter) c.getInt(7) else c.getInt(6)
+                        }
+                        val next = maxOf(c.getLong(2) + interval * DAY_MS, c.getLong(4))
+                        if (next <= end) out.add(c.getLong(0) to c.getString(1))
                     }
                 }
             }
         } catch (_: Exception) {
         }
-        return names
+        return out
+    }
+
+    /** «فردا» از خود اعلان: همه‌ی گیاه‌های امروز یک روز عقب می‌افتند. */
+    fun snoozeAllDue(context: Context) {
+        val due = duePlants(context)
+        val file = context.getDatabasePath("goldoon.db")
+        if (due.isEmpty() || !file.exists()) return
+        val tomorrow = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+            add(Calendar.DAY_OF_YEAR, 1)
+        }.timeInMillis
+        try {
+            SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
+                db.beginTransaction()
+                try {
+                    for ((id, _) in due) {
+                        db.execSQL("UPDATE my_plants SET snoozedUntil = ? WHERE id = ?", arrayOf<Any>(tomorrow, id))
+                        db.execSQL(
+                            "INSERT INTO care_logs (plantId, type, at) VALUES (?, 'SNOOZE', ?)",
+                            arrayOf<Any>(id, System.currentTimeMillis()),
+                        )
+                    }
+                    db.setTransactionSuccessful()
+                } finally {
+                    db.endTransaction()
+                }
+            }
+        } catch (_: Exception) {
+        }
+        (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIF_ID)
     }
 
     fun notifyDue(context: Context) {
@@ -232,25 +289,38 @@ object Reminders {
         if (Build.VERSION.SDK_INT >= 33 &&
             context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
+        val askSoil = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean("askSoil", true)
         val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= 26) {
             nm.createNotificationChannel(NotificationChannel(CHANNEL, "یادآور آب‌دهی", NotificationManager.IMPORTANCE_DEFAULT))
         }
-        val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
-        val pi = PendingIntent.getActivity(context, 1, launch ?: Intent(), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        val launch = (context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent())
+        val openPi = PendingIntent.getActivity(context, 1, Intent(launch), flags)
+        val checkIntent = Intent(launch).putExtra(EXTRA_LAUNCH, "check")
+            .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        val checkPi = PendingIntent.getActivity(context, 2, checkIntent, flags)
+        val snoozePi = PendingIntent.getBroadcast(
+            context, 3, Intent(context, ReminderReceiver::class.java).setAction(ACTION_SNOOZE_ALL), flags,
+        )
         val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(context, CHANNEL)
         else @Suppress("DEPRECATION") Notification.Builder(context)
+        val icon = context.resources.getIdentifier("ic_notification", "drawable", context.packageName)
+            .takeIf { it != 0 } ?: context.applicationInfo.icon
+        val title = if (askSoil) "امروز خاک ${toFa(due.size)} گیاه رو چک کن" else "امروز ${toFa(due.size)} گیاه تشنه‌ان"
+        val names = due.map { it.second }
+        val text = names.take(3).joinToString("، ") + if (names.size > 3) " و ${toFa(names.size - 3)} تای دیگه" else ""
+        @Suppress("DEPRECATION")
         val n = builder
-            .setSmallIcon(
-                context.resources.getIdentifier("ic_notification", "drawable", context.packageName)
-                    .takeIf { it != 0 } ?: context.applicationInfo.icon
-            )
-            .setContentTitle("امروز ${toFa(due.size)} گیاه تشنه‌ان")
-            .setContentText(due.take(3).joinToString("، "))
-            .setContentIntent(pi)
+            .setSmallIcon(icon)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setContentIntent(openPi)
             .setAutoCancel(true)
+            .addAction(Notification.Action.Builder(0, if (askSoil) "چک می‌کنم" else "باز کن", checkPi).build())
+            .addAction(Notification.Action.Builder(0, "فردا", snoozePi).build())
             .build()
-        nm.notify(1001, n)
+        nm.notify(NOTIF_ID, n)
     }
 
     private fun toFa(n: Int) = n.toString().map { if (it in '0'..'9') "۰۱۲۳۴۵۶۷۸۹"[it - '0'] else it }.joinToString("")
@@ -258,13 +328,13 @@ object Reminders {
 
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        Reminders.notifyDue(context)
+        if (intent.action == Reminders.ACTION_SNOOZE_ALL) Reminders.snoozeAllDue(context) else Reminders.notifyDue(context)
     }
 }
 
 /** بعد از روشن شدن دوباره‌ی گوشی، یادآور را دوباره تنظیم می‌کند. */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED) Reminders.schedule(context, Reminders.storedHour(context))
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED) Reminders.reschedule(context)
     }
 }

@@ -23,7 +23,8 @@ class PaywallScreen extends StatelessWidget {
     final sub = switch (reason) {
       'scan' => 'فردا دوباره ${fa(freeDailyScans)} تا داری، یا با اشتراک گلدون بدون محدودیت ادامه بده.',
       'doctor' => 'فردا دوباره ${fa(freeDailyQuestions)} سؤال داری، یا با اشتراک گلدون بیشتر بپرس.',
-      _ => 'با اشتراک گلدون هر تعداد گیاه که بخوای اضافه کن.',
+      'plants' => 'با اشتراک گلدون هر تعداد گیاه که بخوای اضافه کن.',
+      _ => 'شناسایی و گیاه‌پزشک بدون سقف روزانه.',
     };
     return Scaffold(
       backgroundColor: g.ground,
@@ -43,7 +44,7 @@ class PaywallScreen extends StatelessWidget {
         Text(sub, style: T.callout.copyWith(color: g.muted), textAlign: TextAlign.center),
         const SizedBox(height: 20),
         GroupedSection(dividerInset: 16, rows: [
-          for (final t in ['شناسایی نامحدود', 'گیاه‌های من بدون سقف', 'گیاه‌پزشک بدون سقف روزانه', 'یادآور کوددهی و تعویض گلدان (به‌زودی)'])
+          for (final t in ['شناسایی نامحدود', if (freeMaxPlants > 0) 'گیاه‌های من بدون سقف', 'گیاه‌پزشک بدون سقف روزانه', 'یادآور کوددهی و تعویض گلدان (به‌زودی)'])
             ListRow(title: t, leading: Icon(Icons.check_rounded, color: g.tint)),
         ]),
         const SizedBox(height: 20),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../data/app.dart';
 import '../data/db.dart';
@@ -9,6 +8,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import '../util/lux_math.dart';
+import 'care_sheets.dart';
 import 'my_plants.dart';
 
 class MyPlantScreen extends StatefulWidget {
@@ -25,6 +25,13 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
   void initState() {
     super.initState();
     _loadLogs();
+    App.I.addListener(_loadLogs);
+  }
+
+  @override
+  void dispose() {
+    App.I.removeListener(_loadLogs);
+    super.dispose();
   }
 
   Future<void> _loadLogs() async {
@@ -32,11 +39,15 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
     if (mounted) setState(() => logs = l);
   }
 
-  Future<void> _act(Future<MyPlant> Function(MyPlant) action, MyPlant m, String msg) async {
-    final prev = await action(m);
-    await _loadLogs();
+  Future<void> _snooze(MyPlant m) async {
+    final u = await App.I.snoozeOneDay(m);
     if (!mounted) return;
-    showToast(context, msg, action: 'برگرداندن', onAction: () => App.I.restore(prev), bottom: 84);
+    showToast(context, 'فردا یادت می‌ندازیم', action: 'برگرداندن', onAction: () => App.I.undo(u), bottom: 84);
+  }
+
+  Future<void> _edit(MyPlant m) async {
+    final deleted = await showEditPlantSheet(context, m);
+    if (deleted && mounted) Navigator.of(context).pop();
   }
 
   @override
@@ -68,7 +79,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                   child: Stack(fit: StackFit.expand, children: [
                     Hero(
                       tag: 'plant-${m.id}',
-                      child: PlantPhoto(m.speciesId, radius: const BorderRadius.only(bottomLeft: Radius.circular(140))),
+                      child: PlantPhoto(m.speciesId, file: m.photoPath, radius: const BorderRadius.only(bottomLeft: Radius.circular(140))),
                     ),
                     const IgnorePointer(
                       child: DecoratedBox(
@@ -106,8 +117,8 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                           icon: Icons.water_drop_rounded,
                           color: g.waterFg,
                           value: due ? 'امروز' : relativeDayFa(m.nextWaterAt),
-                          label: 'هر ${fa(m.waterEveryDays)} روز',
-                          onTap: () => _editInterval(m),
+                          label: 'هر ${fa(m.interval)} روز${m.autoWater && App.I.canLearn(m) ? ' · خودکار' : ''}',
+                          onTap: () => _edit(m),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -132,14 +143,14 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                         ),
                       ),
                     ]),
-                    if (due) ...[
-                      const SizedBox(height: 12),
-                      Row(children: [
-                        Expanded(child: SecondaryButton('فردا', () => _act(App.I.snoozeOneDay, m, 'فردا یادت می‌ندازیم'))),
+                    const SizedBox(height: 12),
+                    Row(children: [
+                      Expanded(child: SecondaryButton('خاک رو چک کن', () => showSoilSheet(context, m), icon: Icons.touch_app_rounded)),
+                      if (due) ...[
                         const SizedBox(width: 10),
-                        Expanded(child: SecondaryButton('خاکش هنوز خیسه', () => _act(App.I.stillWet, m, 'دو روز دیگه دوباره می‌پرسیم'))),
-                      ]),
-                    ],
+                        SizedBox(width: 110, child: SecondaryButton('فردا', () => _snooze(m))),
+                      ],
+                    ]),
                     const SizedBox(height: 14),
                     GroupedSection(dividerInset: 68, rows: [
                       ListRow(
@@ -164,56 +175,47 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                     ]),
                     const SizedBox(height: 22),
                     const SectionTitle('تاریخچه'),
-                    const SizedBox(height: 8),
+                    if (logs.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
+                        child: Text('روی هر ردیف بزن تا روزش رو عوض کنی یا حذفش کنی', style: T.caption.copyWith(color: g.muted)),
+                      ),
+                    const SizedBox(height: 4),
                     if (logs.isEmpty)
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: Text('هنوز کاری ثبت نشده', style: T.callout.copyWith(color: g.muted)),
                       )
                     else
-                      for (final l in logs.take(10))
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-                          child: Row(children: [
-                            Container(
-                              width: 10,
-                              height: 10,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: switch (l.type) {
-                                  'WATER' => g.waterFg,
-                                  'LUX' => g.warnFg,
-                                  _ => g.muted,
-                                },
-                              ),
+                      for (final l in logs.take(12))
+                        InkWell(
+                          borderRadius: BorderRadius.circular(14),
+                          onTap: () => showLogSheet(context, m, l),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 48),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                              child: Row(children: [
+                                Container(
+                                  width: 10,
+                                  height: 10,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: switch (l.type) {
+                                      'WATER' => g.waterFg,
+                                      'LUX' => g.warnFg,
+                                      'SOIL' => g.tint,
+                                      _ => g.muted,
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(child: Text(logTitle(l), style: T.callout.copyWith(color: const Color(0xFFC7D2CB)))),
+                                Text(relativeDayFa(l.at), style: T.footnote.copyWith(color: g.muted)),
+                              ]),
                             ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                switch (l.type) {
-                                  'WATER' => 'آب داده شد',
-                                  'LUX' => 'نور سنجیده شد: ${fa(l.value ?? 0)} لوکس',
-                                  'SNOOZE' => 'به فردا موکول شد',
-                                  'STILL_WET' => 'خاک هنوز خیس بود',
-                                  _ => l.type,
-                                },
-                                style: T.callout.copyWith(color: const Color(0xFFC7D2CB)),
-                              ),
-                            ),
-                            Text(relativeDayFa(l.at), style: T.footnote.copyWith(color: g.muted)),
-                          ]),
+                          ),
                         ),
-                    const SizedBox(height: 18),
-                    TextButton(
-                      onPressed: () async {
-                        final ok = await confirmDialog(context, 'حذف ${m.nickname}؟', 'یادآورها و تاریخچه‌ی این گیاه پاک می‌شه.', 'حذف',
-                            destructive: true);
-                        if (!ok) return;
-                        await App.I.deletePlant(m.id);
-                        if (context.mounted) Navigator.of(context).pop();
-                      },
-                      child: Text('حذف از گیاه‌های من', style: T.callout.copyWith(color: g.dangerFg)),
-                    ),
                   ]),
                 ),
               ],
@@ -224,6 +226,11 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
               child: GlassIconButton(icon: Icons.arrow_back_rounded, label: 'بازگشت', size: 46, onTap: () => Navigator.of(context).pop()),
             ),
             Positioned(
+              top: top + 12,
+              left: 16,
+              child: GlassIconButton(icon: Icons.edit_rounded, label: 'ویرایش گیاه', size: 46, onTap: () => _edit(m)),
+            ),
+            Positioned(
               left: 0,
               right: 0,
               bottom: 0,
@@ -232,14 +239,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                 minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 child: Row(children: [
                   Expanded(
-                    child: PrimaryButton(
-                      due ? 'آب دادم' : 'الان آب دادم',
-                      () {
-                        HapticFeedback.mediumImpact();
-                        _act(App.I.water, m, 'آب دادی! نوبت بعد: ${fa(m.waterEveryDays)} روز دیگه');
-                      },
-                      icon: Icons.water_drop_rounded,
-                    ),
+                    child: PrimaryButton('آب دادم', () => showWhenSheet(context, m), icon: Icons.water_drop_rounded),
                   ),
                   const SizedBox(width: 10),
                   Pressable(
@@ -267,38 +267,6 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
     if (h.contains('زیاد') || h.contains('بالا')) return 'زیاد';
     if (h.contains('کم') || h.contains('خشک')) return 'کم';
     return 'متوسط';
-  }
-
-  Future<void> _editInterval(MyPlant m) async {
-    var days = m.waterEveryDays;
-    final g = G.of(context);
-    final r = await showModalBottomSheet<int>(
-      context: context,
-      showDragHandle: true,
-      backgroundColor: g.card,
-      builder: (c) => Directionality(
-        textDirection: TextDirection.rtl,
-        child: StatefulBuilder(
-          builder: (c, set) => SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const Text('هر چند روز یادآوری کنیم؟', style: T.headline),
-                const SizedBox(height: 12),
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  IconButton.filledTonal(onPressed: days > 1 ? () => set(() => days--) : null, icon: const Icon(Icons.remove_rounded)),
-                  SizedBox(width: 120, child: Text('${fa(days)} روز', style: T.title2, textAlign: TextAlign.center)),
-                  IconButton.filledTonal(onPressed: days < 60 ? () => set(() => days++) : null, icon: const Icon(Icons.add_rounded)),
-                ]),
-                const SizedBox(height: 16),
-                PrimaryButton('ذخیره', () => Navigator.pop(c, days)),
-              ]),
-            ),
-          ),
-        ),
-      ),
-    );
-    if (r != null) await App.I.updatePlant(m.copyWith(waterEveryDays: r));
   }
 }
 

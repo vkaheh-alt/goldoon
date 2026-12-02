@@ -1,0 +1,105 @@
+# ساخت خودکار نسخه‌ی تست: با هر push روی main یا شاخه‌های v*
+# - تحلیل کد و تست‌ها اجرا می‌شوند و خلاصه‌شان زیر همان commit به‌صورت کامنت می‌آید
+# - فایل نصبی در Releases با برچسب test-latest قرار می‌گیرد (از گوشی هم قابل دانلود است)
+name: build
+
+on:
+  push:
+    branches: [main, "v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: ساخت پوشه‌ی اندروید
+        run: |
+          flutter --version
+          flutter create --org ir.goldoon --project-name goldoon --platforms android .
+          python3 tools/setup_android.py
+
+      - name: کتابخانه‌ها
+        run: flutter pub get
+
+      - name: تحلیل کد
+        id: analyze
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          flutter analyze --no-fatal-infos lib test 2>&1 | tee analyze.txt
+
+      - name: تست‌ها
+        id: test
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          flutter test 2>&1 | tee test.txt
+
+      - name: کلیدها و امضای ثابت نسخه‌ی تست
+        env:
+          PLANTNET_KEY: ${{ secrets.PLANTNET_KEY }}
+          PLANTID_KEY: ${{ secrets.PLANTID_KEY }}
+        run: |
+          printf '{"PLANTNET_KEY":"%s","PLANTID_KEY":"%s"}' "$PLANTNET_KEY" "$PLANTID_KEY" > keys.json
+          mkdir -p ~/.android
+          cp ci/test-debug.keystore ~/.android/debug.keystore
+
+      - name: ساخت APK
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          flutter build apk --debug --target-platform android-arm64 --dart-define-from-file=keys.json 2>&1 | tee build.txt
+          cp build/app/outputs/flutter-apk/app-debug.apk "Goldoon-$VERSION-test.apk"
+
+      - name: گزارش زیر commit
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          ANALYZE: ${{ steps.analyze.outcome }}
+          TEST: ${{ steps.test.outcome }}
+          BUILD: ${{ steps.build.outcome }}
+        with:
+          script: |
+            const fs = require('fs');
+            const read = (f, n) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').slice(-n) : '(فایل نیست)';
+            const body = [
+              `analyze: ${process.env.ANALYZE} · test: ${process.env.TEST} · build: ${process.env.BUILD}`,
+              '### analyze', '```', read('analyze.txt', 20000), '```',
+              '### test', '```', read('test.txt', 12000), '```',
+              '### build (آخرش)', '```', read('build.txt', 12000), '```',
+            ].join('\n');
+            await github.rest.repos.createCommitComment({ ...context.repo, commit_sha: context.sha, body });
+
+      - name: آپلود نسخه‌ی تست در Releases
+        if: steps.build.outcome == 'success'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test-latest
+          name: "نسخه‌ی تست ${{ steps.build.outputs.version }}"
+          prerelease: true
+          make_latest: false
+          body: "ساخته‌شده از commit ${{ github.sha }}. فقط برای تست؛ منتشر نکنید."
+          files: Goldoon-*-test.apk
+
+      - name: شکست اگر چیزی خراب بود
+        if: steps.analyze.outcome == 'failure' || steps.test.outcome == 'failure' || steps.build.outcome == 'failure'
+        run: exit 1

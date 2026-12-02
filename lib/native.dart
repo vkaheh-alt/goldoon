@@ -24,9 +24,19 @@ class NativeBridge {
   /// لوکس تخمینی از دوربین پشت (مجوز دوربین باید از قبل گرفته شده باشد)
   static Stream<double> cameraReadings() => _camera.receiveBroadcastStream().map((e) => (e as num).toDouble());
 
-  static Future<void> scheduleReminders(int hour) async {
+  /// یادآور روزانه در ساعت و دقیقه‌ی انتخابی. askSoil متن اعلان را عوض می‌کند.
+  static Future<void> scheduleReminders(int hour, int minute, bool askSoil) async {
     try {
-      await _m.invokeMethod('scheduleReminders', {'hour': hour});
+      await _m.invokeMethod('scheduleReminders', {'hour': hour, 'minute': minute, 'askSoil': askSoil});
     } catch (_) {}
+  }
+
+  /// اگر اپ از دکمه‌ی «چک می‌کنم» اعلان باز شده باشد، 'check' برمی‌گرداند (و پاکش می‌کند).
+  static Future<String?> takeLaunchAction() async {
+    try {
+      return await _m.invokeMethod<String>('takeLaunchAction');
+    } catch (_) {
+      return null;
+    }
   }
 }

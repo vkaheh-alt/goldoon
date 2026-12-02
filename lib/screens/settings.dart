@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../account.dart';
+import '../config.dart';
 import '../data/app.dart';
 import '../health.dart';
-import '../native.dart';
 import '../routes.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
@@ -132,8 +132,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         GroupedSection(rows: [
           ListRow(
             title: 'اعلان یادآور',
+            subtitle: notifOk ? null : 'خاموشه؛ بدون اجازه‌ی اعلان، یادآور آب نمیاد',
             leading: const RowIcon(Icons.notifications_rounded, Color(0xFFFF3B30)),
-            value: notifOk ? 'روشن' : 'خاموش',
+            value: notifOk ? 'روشن' : 'روشن کن',
             valueColor: notifOk ? null : g.dangerFg,
             onTap: () async {
               final s = await Permission.notification.request();
@@ -143,16 +144,46 @@ class _SettingsScreenState extends State<SettingsScreen> {
             },
           ),
           ListRow(
-            title: 'ساعت یادآوری',
+            title: 'ساعت اعلان',
+            subtitle: 'روزی یک بار، فقط روزهایی که گیاهی نوبتشه',
             leading: const RowIcon(Icons.schedule_rounded, Color(0xFF5E5CE6)),
-            value: 'هر روز ساعت ${fa(prefs.reminderHour)}',
+            value: toFa('${prefs.reminderHour}:${prefs.reminderMinute.toString().padLeft(2, '0')}'),
             onTap: () async {
-              final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: prefs.reminderHour, minute: 0));
+              final t = await showTimePicker(
+                context: context,
+                initialTime: TimeOfDay(hour: prefs.reminderHour, minute: prefs.reminderMinute),
+              );
               if (t == null) return;
               prefs.reminderHour = t.hour;
-              await NativeBridge.scheduleReminders(t.hour);
-              setState(() {});
+              prefs.reminderMinute = t.minute;
+              await App.I.scheduleReminders();
+              if (mounted) setState(() {});
             },
+          ),
+          ListRow(
+            title: 'اول خاک رو بپرس',
+            subtitle: prefs.askSoil ? 'قبل از آب دادن خاک رو چک می‌کنی و فاصله‌ی آب یاد گرفته می‌شه' : 'خاموش: مثل قبل، مستقیم «آب دادم»',
+            leading: const RowIcon(Icons.touch_app_rounded, Color(0xFF3CF58C)),
+            trailing: Switch(
+              value: prefs.askSoil,
+              onChanged: (v) async {
+                setState(() => prefs.askSoil = v);
+                App.I.touch();
+                await App.I.scheduleReminders();
+              },
+            ),
+          ),
+          ListRow(
+            title: 'نکته‌های فصل',
+            subtitle: 'کارت روی صفحه‌ی امروز، فقط وقتی به گیاه‌هات ربط داره',
+            leading: const RowIcon(Icons.wb_twilight_rounded, Color(0xFFFFB547)),
+            trailing: Switch(
+              value: prefs.seasonTips,
+              onChanged: (v) {
+                setState(() => prefs.seasonTips = v);
+                App.I.touch();
+              },
+            ),
           ),
           ListRow(
             title: 'گربه یا سگ دارم',
@@ -201,7 +232,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const ListRow(title: 'فونت', subtitle: 'وزیرمتن — SIL Open Font License'),
         ]),
         const SizedBox(height: 16),
-        Text('گلدون · نسخه‌ی ۰٫۳', style: T.caption.copyWith(color: g.muted), textAlign: TextAlign.center),
+        Text('گلدون · نسخه‌ی ${toFa(appVersion)}', style: T.caption.copyWith(color: g.muted), textAlign: TextAlign.center),
       ]),
     );
   }

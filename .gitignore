@@ -12,3 +12,5 @@ keys.json
 *.keystore
 android/key.properties
 .DS_Store
+
+!ci/test-debug.keystore
