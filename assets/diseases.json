@@ -1,0 +1,2018 @@
+{
+ "version": 1,
+ "areas": [
+  {
+   "id": "leaf",
+   "fa": "برگ‌ها",
+   "icon": "leaf"
+  },
+  {
+   "id": "bugs",
+   "fa": "حشره یا تار دیدم",
+   "icon": "bug"
+  },
+  {
+   "id": "stem",
+   "fa": "ساقه",
+   "icon": "stem"
+  },
+  {
+   "id": "soil",
+   "fa": "خاک و ریشه",
+   "icon": "soil"
+  },
+  {
+   "id": "wilt",
+   "fa": "کل گیاه پژمرده یا بی‌حال است",
+   "icon": "wilt"
+  }
+ ],
+ "signs": [
+  {
+   "id": "L_yellow_old",
+   "area": "leaf",
+   "fa": "برگ‌های پایینی و قدیمی زرد شده‌اند"
+  },
+  {
+   "id": "L_yellow_new",
+   "area": "leaf",
+   "fa": "برگ‌های جوان و بالایی زرد شده‌اند"
+  },
+  {
+   "id": "L_yellow_all",
+   "area": "leaf",
+   "fa": "تقریباً همه‌ی برگ‌ها زرد شده‌اند"
+  },
+  {
+   "id": "L_yellow_veins",
+   "area": "leaf",
+   "fa": "برگ زرد شده ولی رگبرگ‌ها سبز مانده‌اند"
+  },
+  {
+   "id": "L_brown_tips",
+   "area": "leaf",
+   "fa": "نوک یا لبه‌ی برگ‌ها قهوه‌ای و خشک شده"
+  },
+  {
+   "id": "L_spots_dark",
+   "area": "leaf",
+   "fa": "لکه‌های گرد قهوه‌ای یا سیاه روی برگ"
+  },
+  {
+   "id": "L_spots_water",
+   "area": "leaf",
+   "fa": "لکه‌های آب‌سوخته یا روغنی، گاهی با حاشیه‌ی زرد"
+  },
+  {
+   "id": "L_bleached",
+   "area": "leaf",
+   "fa": "لکه‌ی رنگ‌پریده یا سوخته روی برگ‌های رو به آفتاب"
+  },
+  {
+   "id": "L_white_powder",
+   "area": "leaf",
+   "fa": "پودر سفید یا خاکستری روی سطح برگ"
+  },
+  {
+   "id": "L_gray_fuzz",
+   "area": "leaf",
+   "fa": "کپک کرکی خاکستری روی گل یا برگ‌های کهنه"
+  },
+  {
+   "id": "L_sticky",
+   "area": "leaf",
+   "fa": "برگ‌ها چسبناک‌اند یا رویشان لایه‌ی سیاه دوده‌ای هست"
+  },
+  {
+   "id": "L_stipple",
+   "area": "leaf",
+   "fa": "نقطه‌های ریز روشن و خال‌خالی روی برگ"
+  },
+  {
+   "id": "L_silver",
+   "area": "leaf",
+   "fa": "رگه یا لکه‌ی نقره‌ای همراه نقطه‌های سیاه براق"
+  },
+  {
+   "id": "L_curl_new",
+   "area": "leaf",
+   "fa": "برگ‌های تازه کوچک، سفت، پیچ‌خورده یا بدشکل‌اند"
+  },
+  {
+   "id": "L_drop",
+   "area": "leaf",
+   "fa": "برگ‌ها می‌ریزند"
+  },
+  {
+   "id": "B_cotton",
+   "area": "bugs",
+   "fa": "حشره‌های سفید پنبه‌ای در محل اتصال برگ و ساقه"
+  },
+  {
+   "id": "B_bumps",
+   "area": "bugs",
+   "fa": "برجستگی‌های ثابت قهوه‌ای یا خاکستری روی ساقه و رگبرگ"
+  },
+  {
+   "id": "B_web",
+   "area": "bugs",
+   "fa": "تار خیلی ظریف زیر برگ یا بین ساقه‌ها"
+  },
+  {
+   "id": "B_whitefly",
+   "area": "bugs",
+   "fa": "حشره‌های سفید ریز که با تکان دادن گیاه پرواز می‌کنند"
+  },
+  {
+   "id": "B_clusters",
+   "area": "bugs",
+   "fa": "حشره‌های ریز سبز یا سیاه که روی جوانه‌ها و زیر برگ جمع شده‌اند"
+  },
+  {
+   "id": "B_slender",
+   "area": "bugs",
+   "fa": "حشره‌های خیلی ریز و باریک که سریع می‌دوند"
+  },
+  {
+   "id": "B_gnats",
+   "area": "bugs",
+   "fa": "مگس‌های ریز تیره که دور خاک و گلدان پرواز می‌کنند"
+  },
+  {
+   "id": "B_jumpers",
+   "area": "bugs",
+   "fa": "حشره‌های ریز سفید یا خاکستری روی خاک که می‌پرند"
+  },
+  {
+   "id": "S_soft_base",
+   "area": "stem",
+   "fa": "پای ساقه نرم، آبکی یا سیاه شده"
+  },
+  {
+   "id": "S_smell",
+   "area": "stem",
+   "fa": "بوی بد از ساقه یا خاک می‌آید"
+  },
+  {
+   "id": "S_leggy",
+   "area": "stem",
+   "fa": "ساقه‌ها دراز و کشیده‌اند و بین برگ‌ها فاصله‌ی زیادی است"
+  },
+  {
+   "id": "R_wet_long",
+   "area": "soil",
+   "fa": "خاک چند روز بعد از آبیاری هنوز خیس است"
+  },
+  {
+   "id": "R_dry_hard",
+   "area": "soil",
+   "fa": "خاک خیلی خشک و سفت شده یا از دیواره‌ی گلدان جدا شده"
+  },
+  {
+   "id": "R_crust",
+   "area": "soil",
+   "fa": "لایه‌ی سفید نمکی روی خاک یا لبه‌ی گلدان"
+  },
+  {
+   "id": "R_roots_brown",
+   "area": "soil",
+   "fa": "ریشه‌ها قهوه‌ای، نرم و له‌اند (ریشه‌ی سالم سفید و سفت است)"
+  },
+  {
+   "id": "R_roots_circling",
+   "area": "soil",
+   "fa": "ریشه از سوراخ ته گلدان بیرون زده یا دور گلدان پیچیده"
+  },
+  {
+   "id": "W_wet",
+   "area": "wilt",
+   "fa": "پژمرده است با این‌که خاک خیس است"
+  },
+  {
+   "id": "W_dry",
+   "area": "wilt",
+   "fa": "پژمرده است و خاک خشک است"
+  },
+  {
+   "id": "W_sudden",
+   "area": "wilt",
+   "fa": "بعد از جابه‌جایی یا تغییر ناگهانی جا، پژمرد یا برگ ریخت"
+  },
+  {
+   "id": "W_stunted",
+   "area": "wilt",
+   "fa": "رشدش متوقف شده و برگ تازه نمی‌دهد"
+  }
+ ],
+ "conditions": [
+  {
+   "id": "C_overwater",
+   "fa": "زیاد آب می‌دهم یا زیر گلدان آب می‌ماند"
+  },
+  {
+   "id": "C_underwater",
+   "fa": "گاهی آب دادن یادم می‌رود"
+  },
+  {
+   "id": "C_lowlight",
+   "fa": "جایش کم‌نور است (دور از پنجره)"
+  },
+  {
+   "id": "C_sun_new",
+   "fa": "تازه زیر آفتاب مستقیم گذاشتمش"
+  },
+  {
+   "id": "C_cold",
+   "fa": "کنار پنجره‌ی سرد یا جلوی کولر و باد بوده"
+  },
+  {
+   "id": "C_dry_air",
+   "fa": "کنار بخاری یا شوفاژ است / هوای خانه خشک است"
+  },
+  {
+   "id": "C_humid",
+   "fa": "هوای اطرافش مرطوب است و برگ‌ها دیر خشک می‌شوند"
+  },
+  {
+   "id": "C_fert_much",
+   "fa": "زیاد یا غلیظ کود داده‌ام"
+  },
+  {
+   "id": "C_fert_none",
+   "fa": "خیلی وقت است کود نداده‌ام"
+  },
+  {
+   "id": "C_old_pot",
+   "fa": "چند سال است گلدان و خاکش عوض نشده"
+  },
+  {
+   "id": "C_new_plant",
+   "fa": "تازه خریدمش یا کنار گیاه تازه‌خرید بوده"
+  }
+ ],
+ "remedies": [
+  {
+   "id": "wash",
+   "nameFa": "شستن با آب",
+   "kind": "method",
+   "what": "ساده‌ترین و اولین قدم برای بیشتر آفت‌ها؛ بخش زیادی از حشره‌ها و تخم‌ها را می‌شوید.",
+   "how": [
+    "گیاه را زیر دوش ملایم یا شیر آب ببر.",
+    "زیر برگ‌ها، محل اتصال برگ به ساقه و جوانه‌ها را هم بشوی.",
+    "بگذار برگ‌ها زود خشک شوند (جای روشن و پرهوا).",
+    "اگر آفت برگشت، شستن را هر چند روز تکرار کن."
+   ],
+   "dose": null,
+   "cautions": [],
+   "sources": [
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/",
+    "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+   ]
+  },
+  {
+   "id": "isolate",
+   "nameFa": "جدا کردن گیاه (قرنطینه)",
+   "kind": "method",
+   "what": "جلوی پخش شدن آفت یا بیماری به گیاه‌های دیگر را می‌گیرد.",
+   "how": [
+    "گیاه آلوده را از بقیه دور کن.",
+    "بعد از دست زدن به آن دست‌هایت را بشوی.",
+    "گیاه تازه‌خرید را هم چند هفته جدا نگه دار و هر هفته نگاهش کن."
+   ],
+   "dose": null,
+   "cautions": [],
+   "sources": [
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+   ]
+  },
+  {
+   "id": "prune",
+   "nameFa": "جدا کردن بخش‌های آلوده",
+   "kind": "method",
+   "what": "برگ یا شاخه‌ی خیلی آلوده را درمان نکن؛ حذفش کن.",
+   "how": [
+    "بخش‌های آلوده را با قیچی تمیز جدا کن.",
+    "در کیسه‌ی دربسته بینداز، نه کنار گلدان.",
+    "قیچی را بعد از کار با الکل ۷۰٪ ضدعفونی کن."
+   ],
+   "dose": null,
+   "cautions": [],
+   "sources": [
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+   ]
+  },
+  {
+   "id": "alcohol",
+   "nameFa": "الکل ایزوپروپیل ۷۰٪ با گوش‌پاک‌کن",
+   "kind": "product",
+   "what": "برای آلودگی کم شپشک آردی (و شته)؛ حشره‌ها را یکی‌یکی از بین می‌برد.",
+   "how": [
+    "سر گوش‌پاک‌کن را به الکل ایزوپروپیل ۷۰٪ (یا رقیق‌تر) آغشته کن.",
+    "مستقیم روی هر حشره بزن تا از بین برود و برش دار.",
+    "اول روی یک برگ امتحان کن و ۱ تا ۲ روز صبر کن تا مطمئن شوی برگ نمی‌سوزد.",
+    "چند روز بعد دوباره نگاه کن؛ حشره‌های تازه را هم بزن."
+   ],
+   "dose": "الکل ۷۰٪ یا کمتر، بدون رقیق کردن بیشتر",
+   "cautions": [
+    "الکل آتش‌گیر است؛ دور از شعله و بخاری.",
+    "ممکن است برگ را بسوزاند؛ حتماً اول آزمایش کن.",
+    "این روش فقط حشره‌های روی گیاه را می‌گیرد، نه آن‌هایی که روی ریشه‌اند."
+   ],
+   "sources": [
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/",
+    "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants",
+    "https://extension.colostate.edu/resource/managing-houseplant-pests"
+   ]
+  },
+  {
+   "id": "soap",
+   "nameFa": "صابون حشره‌کش (Insecticidal soap)",
+   "kind": "product",
+   "what": "صابون مخصوص گیاه از نمک پتاسیم اسیدهای چرب. تماسی است: فقط حشره‌ای را می‌کشد که محلول مستقیم به آن بخورد.",
+   "how": [
+    "آماده‌ی مصرف بخر یا طبق برچسب رقیق کن.",
+    "همه‌جای گیاه را خوب خیس کن، مخصوصاً زیر برگ‌ها و ساقه‌ها.",
+    "چون اثر ماندگار ندارد، معمولاً باید چند بار تکرار شود (فاصله طبق برچسب).",
+    "اگر می‌شود بیرون از خانه (بالکن) سم‌پاشی کن؛ اگر نه، جای پرهوا.",
+    "گیاه تشنه را سم‌پاشی نکن؛ یکی دو روز قبل آبش بده.",
+    "تا وقتی خشک نشده زیر آفتاب مستقیم نگذارش.",
+    "فقط به اندازه‌ی مصرف همان روز محلول درست کن."
+   ],
+   "dose": "غلظت ۱ تا ۳ درصد (طبق برچسب محصول)",
+   "cautions": [
+    "مایع ظرف‌شویی و صابون خانگی را جایش استفاده نکن؛ برگ را می‌سوزاند.",
+    "روی بعضی گیاهان ممکن است آسیب بزند؛ اول روی چند برگ امتحان کن.",
+    "فقط محصولی بخر که روی برچسبش «گیاهان آپارتمانی» یا نام گیاه تو آمده باشد و همه‌ی دستورهای برچسب را رعایت کن.",
+    "تا وقتی محلول روی گیاه خشک نشده، حیوان خانگی و بچه را از گیاه دور نگه دار."
+   ],
+   "sources": [
+    "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants",
+    "https://extension.colostate.edu/resource/managing-houseplant-pests",
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+   ]
+  },
+  {
+   "id": "hort_oil",
+   "nameFa": "روغن باغبانی (Horticultural oil)",
+   "kind": "product",
+   "what": "روغن سبک معدنی یا گیاهی (مثل کانولا) که حشره را خفه می‌کند. برای کنه‌ی تارتن، شپشک‌های سپردار و نرم از مؤثرترین گزینه‌هاست.",
+   "how": [
+    "طبق برچسب رقیق کن یا آماده‌ی مصرف بخر.",
+    "همه‌ی سطح برگ و ساقه را بپوشان؛ روغن فقط روی حشره‌ای اثر دارد که به آن برسد.",
+    "اثر ماندگار ندارد؛ تکرار طبق برچسب.",
+    "اگر می‌شود بیرون از خانه (بالکن) سم‌پاشی کن؛ اگر نه، جای پرهوا.",
+    "گیاه تشنه را سم‌پاشی نکن؛ یکی دو روز قبل آبش بده.",
+    "تا وقتی خشک نشده زیر آفتاب مستقیم نگذارش.",
+    "فقط به اندازه‌ی مصرف همان روز محلول درست کن."
+   ],
+   "dose": "محلول رقیق ۱ تا ۵ درصد بسته به برچسب محصول",
+   "cautions": [
+    "غلیظ‌تر از برچسب درست نکن؛ برگ می‌سوزد.",
+    "فقط محصولی بخر که روی برچسبش «گیاهان آپارتمانی» یا نام گیاه تو آمده باشد و همه‌ی دستورهای برچسب را رعایت کن.",
+    "تا وقتی محلول روی گیاه خشک نشده، حیوان خانگی و بچه را از گیاه دور نگه دار."
+   ],
+   "sources": [
+    "https://extension.colostate.edu/resource/managing-houseplant-pests",
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/",
+    "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+   ]
+  },
+  {
+   "id": "neem",
+   "nameFa": "روغن چریش (Neem oil)",
+   "kind": "product",
+   "what": "روغن گیاهی که رشد حشره را مختل می‌کند و مثل روغن باغبانی هم عمل می‌کند. بیشتر برای سفیدبالک، شته و تریپس.",
+   "how": [
+    "طبق برچسب رقیق کن.",
+    "سطح و زیر برگ‌ها را کامل بپوشان.",
+    "اثرش چند روز تا چند هفته می‌ماند ولی معمولاً تکرار لازم است.",
+    "اگر می‌شود بیرون از خانه (بالکن) سم‌پاشی کن؛ اگر نه، جای پرهوا.",
+    "گیاه تشنه را سم‌پاشی نکن؛ یکی دو روز قبل آبش بده.",
+    "تا وقتی خشک نشده زیر آفتاب مستقیم نگذارش.",
+    "فقط به اندازه‌ی مصرف همان روز محلول درست کن."
+   ],
+   "dose": "طبق برچسب محصول",
+   "cautions": [
+    "روی شپشک‌های سپردار و شپشک آردی اثر کمی دارد.",
+    "فقط محصولی بخر که روی برچسبش «گیاهان آپارتمانی» یا نام گیاه تو آمده باشد و همه‌ی دستورهای برچسب را رعایت کن.",
+    "تا وقتی محلول روی گیاه خشک نشده، حیوان خانگی و بچه را از گیاه دور نگه دار."
+   ],
+   "sources": [
+    "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants",
+    "https://extension.colostate.edu/resource/managing-houseplant-pests"
+   ]
+  },
+  {
+   "id": "pyrethrin",
+   "nameFa": "پیرترین (Pyrethrins)",
+   "kind": "product",
+   "what": "حشره‌کش تماسی گیاهی با اثر خیلی کوتاه (چند ساعت).",
+   "how": [
+    "طبق برچسب مصرف کن.",
+    "باید مستقیم به حشره بخورد.",
+    "برای شپشک نرم حداقل هفته‌ای یک بار تکرار لازم است.",
+    "اگر می‌شود بیرون از خانه (بالکن) سم‌پاشی کن؛ اگر نه، جای پرهوا.",
+    "گیاه تشنه را سم‌پاشی نکن؛ یکی دو روز قبل آبش بده.",
+    "تا وقتی خشک نشده زیر آفتاب مستقیم نگذارش.",
+    "فقط به اندازه‌ی مصرف همان روز محلول درست کن."
+   ],
+   "dose": "طبق برچسب محصول",
+   "cautions": [
+    "فقط محصولی بخر که روی برچسبش «گیاهان آپارتمانی» یا نام گیاه تو آمده باشد و همه‌ی دستورهای برچسب را رعایت کن.",
+    "تا وقتی محلول روی گیاه خشک نشده، حیوان خانگی و بچه را از گیاه دور نگه دار."
+   ],
+   "sources": [
+    "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants",
+    "https://extension.colostate.edu/resource/managing-houseplant-pests"
+   ]
+  },
+  {
+   "id": "sticky",
+   "nameFa": "کارت چسبی زرد",
+   "kind": "product",
+   "what": "حشره‌های بالغ پرنده (سفیدبالک، پشه‌ی قارچ، تریپس) را به دام می‌اندازد. برای فهمیدن شدت آلودگی هم مفید است.",
+   "how": [
+    "کارت را کنار یا داخل گلدان، کمی بالاتر از خاک بگذار.",
+    "هر هفته نگاهش کن؛ وقتی پر شد عوضش کن."
+   ],
+   "dose": null,
+   "cautions": [
+    "فقط بالغ‌ها را می‌گیرد؛ به‌تنهایی آفت را تمام نمی‌کند.",
+    "جایی بگذار که موی حیوان خانگی به آن نچسبد."
+   ],
+   "sources": [
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/",
+    "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants",
+    "https://extension.colostate.edu/resource/managing-houseplant-pests"
+   ]
+  },
+  {
+   "id": "bti",
+   "nameFa": "باکتری Bti برای لارو پشه‌ی قارچ",
+   "kind": "product",
+   "what": "باکتری Bacillus thuringiensis زیرگونه‌ی israelensis که فقط لارو پشه‌ها را در خاک می‌کشد و برای انسان و حیوان خانگی بی‌خطر شناخته می‌شود.",
+   "how": [
+    "طبق برچسب در آب حل کن و خاک گلدان را با آن آبیاری کن.",
+    "روی پشه‌های بالغ اثری ندارد؛ با کارت چسبی همراهش کن.",
+    "چند بار تکرار لازم است (فاصله طبق برچسب)."
+   ],
+   "dose": "طبق برچسب محصول",
+   "cautions": [
+    "فقط محصولی بخر که روی برچسبش «گیاهان آپارتمانی» یا نام گیاه تو آمده باشد و همه‌ی دستورهای برچسب را رعایت کن."
+   ],
+   "sources": [
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/",
+    "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants",
+    "https://extension.colostate.edu/resource/managing-houseplant-pests"
+   ]
+  },
+  {
+   "id": "systemic",
+   "nameFa": "حشره‌کش سیستمیک خاکی (ایمیداکلوپرید)",
+   "kind": "product",
+   "what": "آخرین راه برای شپشک‌های نرم، شپشک آردی، شته و سفیدبالک وقتی روش‌های دیگر جواب نداده. از خاک جذب گیاه می‌شود و ماه‌ها اثر دارد.",
+   "how": [
+    "به شکل گرانول یا قرص خاکی، دقیقاً طبق برچسب.",
+    "بعد از مصرف، زیاد آب نده که سم از ته گلدان بیرون نرود."
+   ],
+   "dose": "فقط طبق برچسب محصول",
+   "cautions": [
+    "برای زنبورها سمی است؛ گیاهی که تابستان بیرون می‌گذاری و گل می‌دهد را با آن درمان نکن.",
+    "از دسترس حیوان خانگی و بچه دور نگه دار؛ آب زیر گلدان را دور بریز.",
+    "برای شپشک سپردار (زره‌دار) خوب کار نمی‌کند و ممکن است کنه را بیشتر کند.",
+    "فقط محصولی بخر که روی برچسبش «گیاهان آپارتمانی» یا نام گیاه تو آمده باشد و همه‌ی دستورهای برچسب را رعایت کن."
+   ],
+   "sources": [
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/",
+    "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants",
+    "https://extension.colostate.edu/resource/managing-houseplant-pests"
+   ]
+  },
+  {
+   "id": "fert_balanced",
+   "nameFa": "کود کامل مایع گیاهان آپارتمانی",
+   "kind": "fertilizer",
+   "what": "کودی که نیتروژن، فسفر و پتاسیم و عناصر ریزمغذی دارد و برچسبش برای گیاهان آپارتمانی است.",
+   "how": [
+    "طبق برچسب رقیق کن؛ در تابستان ماهی یک بار محلول رقیق کافی است.",
+    "از اسفند تا مهر (فصل رشد) کود بده؛ زمستان کود نده.",
+    "روی خاک کمی مرطوب بده، نه خاک کاملاً خشک.",
+    "سالی یک بار کودی که عناصر ریزمغذی دارد (یا کمی کمپوست الک‌شده) لازم است."
+   ],
+   "dose": "طبق برچسب؛ رقیق و ماهانه در فصل رشد",
+   "cautions": [
+    "کود زیاد نمک خاک را بالا می‌برد و نوک برگ را می‌سوزاند."
+   ],
+   "sources": [
+    "https://extension.umd.edu/resource/fertilizer-indoor-plants"
+   ]
+  },
+  {
+   "id": "fert_slow",
+   "nameFa": "کود آهسته‌رهش (گرانولی)",
+   "kind": "fertilizer",
+   "what": "گرانول‌هایی که ۳ تا ۴ ماه کم‌کم کود آزاد می‌کنند.",
+   "how": [
+    "موقع تعویض گلدان با خاک مخلوط کن یا روی خاک بپاش.",
+    "مقدار طبق برچسب و اندازه‌ی گلدان."
+   ],
+   "dose": "طبق برچسب محصول",
+   "cautions": [],
+   "sources": [
+    "https://extension.umd.edu/resource/fertilizer-indoor-plants"
+   ]
+  },
+  {
+   "id": "iron",
+   "nameFa": "کلات آهن",
+   "kind": "fertilizer",
+   "what": "آهن به شکلی که گیاه راحت جذب می‌کند؛ برای زردی برگ‌های جوان با رگبرگ سبز.",
+   "how": [
+    "طبق برچسب در آب حل کن و خاک را آبیاری کن (یا اگر برچسب اجازه داده، محلول‌پاشی کن).",
+    "برای گیاهان اسیددوست (مثل گاردنیا) می‌شود خاک را با محصول گوگردی کمی اسیدی کرد."
+   ],
+   "dose": "طبق برچسب محصول برای گیاهان آپارتمانی",
+   "cautions": [
+    "فقط محصولی بخر که روی برچسبش «گیاهان آپارتمانی» یا نام گیاه تو آمده باشد و همه‌ی دستورهای برچسب را رعایت کن."
+   ],
+   "sources": [
+    "https://extension.umd.edu/resource/nutrient-deficiency-indoor-plants"
+   ]
+  },
+  {
+   "id": "epsom",
+   "nameFa": "سولفات منیزیم (نمک اپسوم)",
+   "kind": "fertilizer",
+   "what": "منیزیم برای ساختن سبزینه لازم است.",
+   "how": [
+    "یک قاشق چای‌خوری در هر گالن آب (حدود ۴ لیتر) حل کن.",
+    "با آن خاک را آبیاری کن یا روی برگ‌ها محلول‌پاشی کن.",
+    "سالی دو بار کافی است."
+   ],
+   "dose": "۱ قاشق چای‌خوری در ۴ لیتر آب، سالی دو بار",
+   "cautions": [
+    "بیشتر از این تکرار نکن؛ نمک خاک بالا می‌رود."
+   ],
+   "sources": [
+    "https://extension.umd.edu/resource/fertilizer-indoor-plants"
+   ]
+  },
+  {
+   "id": "leach",
+   "nameFa": "آبشویی خاک",
+   "kind": "method",
+   "what": "نمک و کود اضافه را از خاک بیرون می‌برد.",
+   "how": [
+    "گلدان را در سینک یا وان بگذار.",
+    "آب زلال را آرام روی خاک بریز و بگذار کامل از ته گلدان خارج شود.",
+    "چند بار تکرار کن تا روی هم حداقل به اندازه‌ی حجم گلدان آب از خاک رد شده باشد.",
+    "گلدان کوچک را به‌جای آبشویی با خاک تازه عوض کن."
+   ],
+   "dose": null,
+   "cautions": [],
+   "sources": [
+    "https://extension.umd.edu/resource/fertilizer-toxicity-or-high-soluble-salts-indoor-plants",
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+   ]
+  },
+  {
+   "id": "repot",
+   "nameFa": "تعویض گلدان و خاک",
+   "kind": "method",
+   "what": "خاک تازه و گلدان زهکش‌دار، ریشه را دوباره هوا می‌دهد.",
+   "how": [
+    "گیاه را آرام بیرون بیاور و ریشه‌ها را نگاه کن؛ ریشه‌ی سالم سفید و سفت است.",
+    "ریشه‌های نرم و قهوه‌ای را با قیچی ضدعفونی‌شده جدا کن.",
+    "خاک گلدانی تازه و استریل (نه خاک باغچه) استفاده کن.",
+    "گلدان حتماً سوراخ زهکش داشته باشد؛ ته گلدان سنگ‌ریزه نریز، زهکشی را بدتر می‌کند.",
+    "خاک قبلی و آب زیر گلدان را دوباره استفاده نکن."
+   ],
+   "dose": null,
+   "cautions": [],
+   "sources": [
+    "https://hort.extension.wisc.edu/articles/root-rots-houseplants/",
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+   ]
+  },
+  {
+   "id": "disinfect",
+   "nameFa": "ضدعفونی ابزار و گلدان",
+   "kind": "method",
+   "what": "بیماری‌های ریشه و باکتریایی با ابزار، دست و گلدان پخش می‌شوند.",
+   "how": [
+    "ابزار، سطح کار و گلدان سفالی را با محلول ۱۰٪ سفیدکننده (۱ پیمانه وایتکس + ۹ پیمانه آب) یا الکل ۷۰٪ تمیز کن.",
+    "گلدان پلاستیکی گیاهی که ریشه‌اش پوسیده بوده را دور بینداز؛ خوب ضدعفونی نمی‌شود.",
+    "دست‌هایت را با آب و صابون بشوی."
+   ],
+   "dose": null,
+   "cautions": [
+    "سفیدکننده را با مواد دیگر مخلوط نکن."
+   ],
+   "sources": [
+    "https://hort.extension.wisc.edu/articles/root-rots-houseplants/",
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+   ]
+  },
+  {
+   "id": "discard",
+   "nameFa": "دور انداختن گیاه",
+   "kind": "method",
+   "what": "وقتی درمان عملی نیست یا خطر پخش شدن به بقیه‌ی گیاه‌ها زیاد است.",
+   "how": [
+    "گیاه، خاک و گلدان پلاستیکی را در کیسه‌ی دربسته بیرون ببر.",
+    "اگر بخشی از گیاه سالم است، شاید بشود از آن قلمه گرفت (از بخش کاملاً سالم).",
+    "جای گلدان و ابزار را ضدعفونی کن."
+   ],
+   "dose": null,
+   "cautions": [],
+   "sources": [
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/",
+    "https://hort.extension.wisc.edu/articles/root-rots-houseplants/"
+   ]
+  },
+  {
+   "id": "fungicide",
+   "nameFa": "قارچ‌کش مخصوص گیاهان آپارتمانی",
+   "kind": "product",
+   "what": "فقط اگر با تغییر شرایط (نور، رطوبت، تهویه) بهتر نشد.",
+   "how": [
+    "محصولی بخر که برچسبش همان بیماری و گیاهان آپارتمانی را نام برده باشد.",
+    "دقیقاً طبق برچسب."
+   ],
+   "dose": "طبق برچسب محصول",
+   "cautions": [
+    "منابع دانشگاهی برای بیماری‌های گیاه آپارتمانی معمولاً اصلاح شرایط را مؤثرتر می‌دانند.",
+    "فقط محصولی بخر که روی برچسبش «گیاهان آپارتمانی» یا نام گیاه تو آمده باشد و همه‌ی دستورهای برچسب را رعایت کن.",
+    "تا وقتی محلول روی گیاه خشک نشده، حیوان خانگی و بچه را از گیاه دور نگه دار."
+   ],
+   "sources": [
+    "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/",
+    "https://hort.extension.wisc.edu/articles/root-rots-houseplants/"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "mealybug",
+   "nameFa": "شپشک آردی",
+   "nameEn": "Mealybugs",
+   "kind": "pest",
+   "summary": "حشره‌های نرم و سفید با پوشش پودری مومی که شیره‌ی گیاه را می‌مکند. روی ارکیده، نخل‌ها و ساکولنت‌ها زیاد دیده می‌شوند.",
+   "signsFa": [
+    "توده‌های سفید پنبه‌ای در محل اتصال برگ و ساقه و کنار رگبرگ‌ها",
+    "برگ زرد، رشد کم، پژمردگی",
+    "مایع چسبناک روی برگ‌ها"
+   ],
+   "confirm": "زیر برگ‌ها، محل اتصال برگ به ساقه و ساقه‌ی اصلی درست زیر سطح خاک را نگاه کن.",
+   "steps": [
+    "گیاه را از بقیه جدا کن.",
+    "حشره‌ها را با آب بشوی یا با دست/موچین بردار و بخش‌های خیلی آلوده را حذف کن.",
+    "برای آلودگی کم: الکل ۷۰٪ با گوش‌پاک‌کن.",
+    "اگر برگشت: صابون حشره‌کش یا روغن باغبانی، با تکرار.",
+    "آلودگی شدید که جواب نمی‌دهد: گیاه را دور بینداز."
+   ],
+   "remedies": [
+    "isolate",
+    "wash",
+    "alcohol",
+    "soap",
+    "hort_oil",
+    "systemic",
+    "discard"
+   ],
+   "prevention": [
+    "گیاه تازه را قبل از خرید و تا چند هفته بعد بررسی کن.",
+    "مورچه‌ها از این حشره‌ها محافظت می‌کنند؛ دورشان کن."
+   ],
+   "signs": {
+    "B_cotton": 6,
+    "L_sticky": 2,
+    "L_yellow_old": 1,
+    "W_stunted": 1,
+    "C_new_plant": 1
+   },
+   "urgency": "medium",
+   "contagious": true,
+   "note": null,
+   "plantIdKeys": [
+    "pseudococcidae",
+    "mealybug"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    },
+    {
+     "title": "Colorado State Extension — Managing Houseplant Pests",
+     "url": "https://extension.colostate.edu/resource/managing-houseplant-pests"
+    }
+   ]
+  },
+  {
+   "id": "spider_mites",
+   "nameFa": "کنه‌ی تارتن",
+   "nameEn": "Spider mites",
+   "kind": "pest",
+   "summary": "کنه‌های خیلی ریز (معمولاً فقط با ذره‌بین دیده می‌شوند) که زیر برگ از شیره‌ی گیاه تغذیه می‌کنند. در هوای گرم و خشک زیاد می‌شوند.",
+   "signsFa": [
+    "نقطه‌های ریز روشن و خال‌خالی روی برگ",
+    "تار خیلی ظریف",
+    "برگ‌ها زرد، رنگ‌پریده و خشک می‌شوند و می‌ریزند"
+   ],
+   "confirm": "برگ را بالای کاغذ سفید تکان بده؛ نقطه‌های ریزی که راه می‌روند کنه‌اند. زیر برگ را با ذره‌بین نگاه کن.",
+   "steps": [
+    "گیاه را جدا کن و بعد از دست زدن دست‌ها و ابزار را بشوی.",
+    "چند هفته پشت‌سرهم برگ‌ها را با آب بشوی و گرد و خاک را بگیر.",
+    "رطوبت هوای اطراف را بالا ببر.",
+    "روغن باغبانی مؤثرترین اسپری است؛ صابون حشره‌کش اثر کمتری دارد.",
+    "اگر آلودگی بدتر شد، گیاه را دور بینداز."
+   ],
+   "remedies": [
+    "isolate",
+    "wash",
+    "hort_oil",
+    "soap",
+    "discard"
+   ],
+   "prevention": [
+    "گیاه را از جای خیلی گرم و خشک (کنار بخاری) دور کن.",
+    "برگ‌ها را مرتب گردگیری کن."
+   ],
+   "signs": {
+    "L_stipple": 5,
+    "B_web": 6,
+    "L_drop": 1,
+    "L_yellow_all": 1,
+    "C_dry_air": 2
+   },
+   "urgency": "medium",
+   "contagious": true,
+   "note": null,
+   "plantIdKeys": [
+    "tetranychidae",
+    "spider mite"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    },
+    {
+     "title": "Colorado State Extension — Managing Houseplant Pests",
+     "url": "https://extension.colostate.edu/resource/managing-houseplant-pests"
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "nameFa": "شپشک سپردار و نرم",
+   "nameEn": "Scale insects",
+   "kind": "pest",
+   "summary": "حشره‌های ثابت با پوشش سفت مومی (شبیه برجستگی کوچک) روی ساقه و زیر برگ. نوع نرم آن مایع چسبناک ترشح می‌کند.",
+   "signsFa": [
+    "برجستگی‌های قهوه‌ای یا خاکستری ثابت روی ساقه و کنار رگبرگ",
+    "مایع چسبناک و کپک سیاه",
+    "زردی و ریزش برگ، رشد کم"
+   ],
+   "confirm": "با ناخن یکی از برجستگی‌ها را بکن؛ اگر کنده شد و زیرش جای زخم بود، شپشک است. (با هاگ سرخس که منظم پشت برگ است اشتباه نگیر.)",
+   "steps": [
+    "بالغ‌ها را با ناخن یا سوهان ناخن بتراش و بچه‌ها را با آب بشوی.",
+    "بخش‌های خیلی آلوده را حذف کن.",
+    "روغن باغبانی مؤثرترین درمان است؛ روی بچه‌ها بهتر اثر می‌کند.",
+    "درمان باید یک نسل کامل (۲ تا ۴ ماه) ادامه پیدا کند."
+   ],
+   "remedies": [
+    "wash",
+    "prune",
+    "hort_oil",
+    "soap",
+    "pyrethrin",
+    "systemic"
+   ],
+   "prevention": [
+    "گیاه تازه را با دقت بررسی کن."
+   ],
+   "signs": {
+    "B_bumps": 6,
+    "L_sticky": 3,
+    "L_yellow_old": 1,
+    "L_drop": 1
+   },
+   "urgency": "medium",
+   "contagious": true,
+   "note": null,
+   "plantIdKeys": [
+    "coccoidea",
+    "coccidae",
+    "diaspididae",
+    "scale insect"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    },
+    {
+     "title": "Colorado State Extension — Managing Houseplant Pests",
+     "url": "https://extension.colostate.edu/resource/managing-houseplant-pests"
+    }
+   ]
+  },
+  {
+   "id": "aphids",
+   "nameFa": "شته",
+   "nameEn": "Aphids",
+   "kind": "pest",
+   "summary": "حشره‌های گلابی‌شکل ریز و نرم (معمولاً سبز یا سیاه) که دسته‌جمعی روی جوانه‌ها و زیر برگ جمع می‌شوند.",
+   "signsFa": [
+    "دسته‌ی حشره روی رشد تازه",
+    "برگ‌های تازه پیچ‌خورده و بدشکل",
+    "مایع چسبناک و پوسته‌های سفید"
+   ],
+   "confirm": "جوانه‌ها، ساقه‌ی زیر گل و زیر برگ‌های تازه را نگاه کن.",
+   "steps": [
+    "با فشار آب بشوی یا با دست له کن.",
+    "بخش‌های خیلی آلوده را جدا کن و در کیسه بینداز.",
+    "صابون حشره‌کش یا روغن باغبانی/چریش، با تکرار.",
+    "حشره‌کش سیستمیک فقط به‌عنوان آخرین راه."
+   ],
+   "remedies": [
+    "wash",
+    "prune",
+    "soap",
+    "hort_oil",
+    "neem",
+    "alcohol",
+    "systemic"
+   ],
+   "prevention": [
+    "گیاه تازه را بررسی کن."
+   ],
+   "signs": {
+    "B_clusters": 6,
+    "L_curl_new": 2,
+    "L_sticky": 2
+   },
+   "urgency": "medium",
+   "contagious": true,
+   "note": null,
+   "plantIdKeys": [
+    "aphid"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    },
+    {
+     "title": "Colorado State Extension — Managing Houseplant Pests",
+     "url": "https://extension.colostate.edu/resource/managing-houseplant-pests"
+    }
+   ]
+  },
+  {
+   "id": "whiteflies",
+   "nameFa": "سفیدبالک",
+   "nameEn": "Whiteflies",
+   "kind": "pest",
+   "summary": "حشره‌های سفید ریز شبیه پشه که زیر برگ زندگی می‌کنند و با تکان دادن گیاه پرواز می‌کنند.",
+   "signsFa": [
+    "ابری از حشره‌های سفید با تکان دادن گیاه",
+    "برگ زرد و ریزش برگ",
+    "مایع چسبناک"
+   ],
+   "confirm": "گیاه را آرام تکان بده و زیر برگ‌ها را ببین.",
+   "steps": [
+    "کارت چسبی زرد در هر گلدان.",
+    "تخم‌ها و بچه‌ها را از زیر برگ بشوی و بخش‌های آلوده را حذف کن.",
+    "صابون حشره‌کش، روغن باغبانی یا چریش، با تکرار.",
+    "آلودگی شدید: گیاه را دور بینداز."
+   ],
+   "remedies": [
+    "sticky",
+    "wash",
+    "prune",
+    "soap",
+    "hort_oil",
+    "neem",
+    "systemic",
+    "discard"
+   ],
+   "prevention": [
+    "گیاه تازه (مخصوصاً بنت‌قنسول) را بررسی کن."
+   ],
+   "signs": {
+    "B_whitefly": 6,
+    "L_sticky": 2,
+    "L_yellow_all": 1,
+    "L_drop": 1
+   },
+   "urgency": "medium",
+   "contagious": true,
+   "note": null,
+   "plantIdKeys": [
+    "aleyrodidae",
+    "whitefl"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    },
+    {
+     "title": "Colorado State Extension — Managing Houseplant Pests",
+     "url": "https://extension.colostate.edu/resource/managing-houseplant-pests"
+    }
+   ]
+  },
+  {
+   "id": "thrips",
+   "nameFa": "تریپس",
+   "nameEn": "Thrips",
+   "kind": "pest",
+   "summary": "حشره‌های خیلی ریز (کمتر از ۳ میلی‌متر) و باریک که سطح برگ و گل را می‌خراشند.",
+   "signsFa": [
+    "لکه و رگه‌ی نقره‌ای روی برگ",
+    "نقطه‌های سیاه براق (فضله)",
+    "گل‌های رگه‌دار یا بدشکل"
+   ],
+   "confirm": "برگ را روی کاغذ سفید تکان بده؛ حشره‌های باریکی که سریع می‌دوند تریپس‌اند. کارت چسبی زرد یا آبی هم کمک می‌کند.",
+   "steps": [
+    "با آب بشوی و بخش‌های آلوده را حذف کن.",
+    "کارت چسبی برای بالغ‌ها.",
+    "صابون حشره‌کش، روغن باغبانی یا چریش."
+   ],
+   "remedies": [
+    "wash",
+    "prune",
+    "sticky",
+    "soap",
+    "hort_oil",
+    "neem"
+   ],
+   "prevention": [
+    "گیاه تازه را بررسی کن."
+   ],
+   "signs": {
+    "L_silver": 6,
+    "B_slender": 5,
+    "L_stipple": 1
+   },
+   "urgency": "medium",
+   "contagious": true,
+   "note": null,
+   "plantIdKeys": [
+    "thysanoptera",
+    "thrip"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    },
+    {
+     "title": "Colorado State Extension — Managing Houseplant Pests",
+     "url": "https://extension.colostate.edu/resource/managing-houseplant-pests"
+    }
+   ]
+  },
+  {
+   "id": "fungus_gnats",
+   "nameFa": "پشه‌ی قارچ (پشه‌ی خاک)",
+   "nameEn": "Fungus gnats",
+   "kind": "pest",
+   "summary": "مگس‌های ریز تیره که در خاک مرطوب تخم می‌گذارند. بالغ‌ها بیشتر مزاحم‌اند؛ لاروها در خاک زندگی می‌کنند و گاهی به ریشه آسیب می‌زنند.",
+   "signsFa": [
+    "مگس‌های ریز تیره دور گلدان و لامپ",
+    "خاک همیشه مرطوب"
+   ],
+   "confirm": "یک برش سیب‌زمینی خام روی خاک بگذار و یکی دو روز بعد زیرش را ببین؛ کرم‌های ریز سرسیاه لارو پشه‌اند.",
+   "steps": [
+    "مهم‌ترین قدم: بگذار سطح خاک بین دو آبیاری خشک شود.",
+    "آب زیر گلدان را خالی کن.",
+    "کارت چسبی زرد برای بالغ‌ها (به‌تنهایی کافی نیست).",
+    "برای لاروها: آبیاری خاک با Bti، با تکرار.",
+    "در صورت لزوم ریشه را بشوی و در خاک تازه و گلدان تمیز بکار."
+   ],
+   "remedies": [
+    "sticky",
+    "bti",
+    "repot"
+   ],
+   "prevention": [
+    "خاک گلدانی استریل استفاده کن.",
+    "زیاد آب نده.",
+    "کود ماهی و خاک خیلی پرمواد آلی را کمتر به کار ببر."
+   ],
+   "signs": {
+    "B_gnats": 6,
+    "R_wet_long": 2,
+    "C_overwater": 2
+   },
+   "urgency": "low",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "sciaridae",
+    "fungus gnat"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    },
+    {
+     "title": "Colorado State Extension — Managing Houseplant Pests",
+     "url": "https://extension.colostate.edu/resource/managing-houseplant-pests"
+    }
+   ]
+  },
+  {
+   "id": "springtails",
+   "nameFa": "پادمان (حشره‌ی پرنده‌ی خاک)",
+   "nameEn": "Springtails",
+   "kind": "pest",
+   "summary": "حشره‌های خیلی ریز سفید یا خاکستری که روی خاک مرطوب می‌پرند. از مواد پوسیده تغذیه می‌کنند و تقریباً هیچ‌وقت به گیاه آسیب نمی‌زنند.",
+   "signsFa": [
+    "حشره‌های ریز پرنده روی خاک، مخصوصاً درست بعد از آبیاری"
+   ],
+   "confirm": "خاک را درست بعد از آبیاری نگاه کن.",
+   "steps": [
+    "نگران نباش؛ مزاحم‌اند نه خطرناک.",
+    "بگذار سطح خاک بین آبیاری‌ها خشک شود (بدون این‌که گیاه پژمرده شود)."
+   ],
+   "remedies": [],
+   "prevention": [
+    "آبیاری کمتر."
+   ],
+   "signs": {
+    "B_jumpers": 6,
+    "R_wet_long": 1,
+    "C_overwater": 1
+   },
+   "urgency": "low",
+   "contagious": false,
+   "note": "برای این حشره سمی لازم نیست و منابع هم سمی پیشنهاد نمی‌کنند.",
+   "plantIdKeys": [
+    "collembola",
+    "springtail"
+   ],
+   "sources": [
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    },
+    {
+     "title": "Colorado State Extension — Managing Houseplant Pests",
+     "url": "https://extension.colostate.edu/resource/managing-houseplant-pests"
+    }
+   ]
+  },
+  {
+   "id": "cyclamen_mites",
+   "nameFa": "کنه‌ی سیکلامن و کنه‌ی پهن",
+   "nameEn": "Cyclamen & broad mites",
+   "kind": "pest",
+   "summary": "کنه‌هایی آن‌قدر ریز که بدون میکروسکوپ دیده نمی‌شوند. در برگ‌های تازه و جوانه‌ها پنهان می‌شوند.",
+   "signsFa": [
+    "برگ‌های تازه کوچک، سفت، شکننده، کرک‌دار و رو به پایین پیچیده",
+    "جوانه و گل بدشکل یا سیاه"
+   ],
+   "confirm": "از روی نشانه‌ها تشخیص داده می‌شود؛ شبیه آسیب سم‌پاشی هم هست.",
+   "steps": [
+    "گیاه را فوراً جدا کن.",
+    "منابع دانشگاهی دور انداختن گیاه را پیشنهاد می‌کنند؛ درمان عملی نیست."
+   ],
+   "remedies": [
+    "isolate",
+    "discard",
+    "disinfect"
+   ],
+   "prevention": [
+    "گیاه تازه (مخصوصاً سیکلامن و بنفشه‌ی آفریقایی) را بررسی کن."
+   ],
+   "signs": {
+    "L_curl_new": 5,
+    "W_stunted": 1
+   },
+   "urgency": "high",
+   "contagious": true,
+   "note": null,
+   "plantIdKeys": [
+    "tarsonemidae",
+    "cyclamen mite",
+    "broad mite"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    },
+    {
+     "title": "Colorado State Extension — Managing Houseplant Pests",
+     "url": "https://extension.colostate.edu/resource/managing-houseplant-pests"
+    }
+   ]
+  },
+  {
+   "id": "sooty_mold",
+   "nameFa": "کپک دوده‌ای",
+   "nameEn": "Sooty mold",
+   "kind": "fungal",
+   "summary": "لایه‌ی سیاهی که روی مایع چسبناکِ ترشح‌شده‌ی حشره‌ها (شته، شپشک، سفیدبالک) رشد می‌کند. خودش به گیاه حمله نمی‌کند ولی جلوی نور را می‌گیرد.",
+   "signsFa": [
+    "لایه‌ی سیاه دوده‌ای که با دستمال پاک می‌شود",
+    "برگ‌های چسبناک"
+   ],
+   "confirm": "دنبال حشره‌ی اصلی بگرد: زیر برگ و روی ساقه.",
+   "steps": [
+    "حشره‌ای که مایع چسبناک می‌سازد را درمان کن (شته، شپشک، سفیدبالک).",
+    "برگ‌ها را با دستمال مرطوب یا آب پاک کن."
+   ],
+   "remedies": [
+    "wash"
+   ],
+   "prevention": [
+    "آفت‌های مکنده را زود کنترل کن."
+   ],
+   "signs": {
+    "L_sticky": 4
+   },
+   "urgency": "low",
+   "contagious": false,
+   "note": "اگر لایه‌ی سیاه دیدی، سؤال‌های «حشره» را هم جواب بده تا علت اصلی پیدا شود.",
+   "plantIdKeys": [
+    "sooty mold",
+    "capnodiaceae"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMN Extension — Insects on indoor plants",
+     "url": "https://extension.umn.edu/yard-and-garden-insects/insects-indoor-plants"
+    }
+   ]
+  },
+  {
+   "id": "root_rot",
+   "nameFa": "پوسیدگی ریشه",
+   "nameEn": "Root rot",
+   "kind": "fungal",
+   "summary": "قارچ‌ها و شبه‌قارچ‌های خاک (پیتیوم، فیتوفتورا و…) در خاک خیس ریشه را می‌پوسانند. معمولاً نتیجه‌ی آبیاری زیاد و زهکشی بد است.",
+   "signsFa": [
+    "پژمردگی با وجود خاک خیس",
+    "زردی برگ‌ها و توقف رشد",
+    "ریشه‌های قهوه‌ای، نرم و گاهی بدبو"
+   ],
+   "confirm": "گیاه را آرام از گلدان بیرون بیاور: ریشه‌ی سالم سفید و سفت است؛ ریشه‌ی پوسیده قهوه‌ای یا سیاه و له است.",
+   "steps": [
+    "آبیاری را کم کن؛ گیاه نباید در آب زیر گلدان بماند.",
+    "اگر بخشی از ریشه سالم است: ریشه‌های پوسیده را جدا کن و در خاک تازه و گلدان زهکش‌دار بکار.",
+    "ابزار و گلدان را ضدعفونی کن؛ خاک قبلی را دوباره استفاده نکن.",
+    "اگر بیشتر ریشه پوسیده، منابع دور انداختن گیاه را مقرون‌به‌صرفه‌تر می‌دانند."
+   ],
+   "remedies": [
+    "repot",
+    "disinfect",
+    "discard"
+   ],
+   "prevention": [
+    "فقط وقتی آب بده که گیاهت لازم دارد.",
+    "گلدان سوراخ‌دار و خاک گلدانی تازه.",
+    "هر چند وقت یک بار خاک را آبشویی کن."
+   ],
+   "signs": {
+    "R_roots_brown": 6,
+    "W_wet": 5,
+    "S_smell": 2,
+    "R_wet_long": 2,
+    "C_overwater": 2,
+    "L_yellow_all": 1,
+    "W_stunted": 1,
+    "L_drop": 1
+   },
+   "urgency": "high",
+   "contagious": false,
+   "note": "منابع دانشگاهی قارچ‌کش را برای گیاه آپارتمانی پیشنهاد نمی‌کنند؛ اصلاح آبیاری و خاک مهم‌تر است.",
+   "plantIdKeys": [
+    "pythium",
+    "phytophthora",
+    "root rot",
+    "oomycet",
+    "rhizoctonia",
+    "fusarium"
+   ],
+   "sources": [
+    {
+     "title": "UW–Madison Extension — Root Rots of Houseplants",
+     "url": "https://hort.extension.wisc.edu/articles/root-rots-houseplants/"
+    },
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "bacterial_rot",
+   "nameFa": "پوسیدگی نرم باکتریایی ساقه",
+   "nameEn": "Bacterial stem rot",
+   "kind": "bacterial",
+   "summary": "باکتری داخل گیاه ساقه یا ریشه را نرم و له می‌کند. روی آگلونما، دراسنا، دیفن‌باخیا، فیلودندرون، سینگونیوم و کالانکوئه دیده می‌شود.",
+   "signsFa": [
+    "ساقه یا ریشه‌ی نرم، آبکی و گاهی بدبو",
+    "پژمردگی و زردی"
+   ],
+   "confirm": "پای ساقه را با انگشت فشار بده؛ بافت سالم سفت است.",
+   "steps": [
+    "گیاه را فوراً از بقیه جدا کن.",
+    "منابع دانشگاهی می‌گویند اسپری اثری ندارد چون باکتری داخل گیاه است؛ گیاه آلوده را دور بینداز.",
+    "اگر بالای گیاه کاملاً سالم است، شاید بشود قلمه‌ی سالم گرفت.",
+    "ابزار و دست‌ها را ضدعفونی کن."
+   ],
+   "remedies": [
+    "isolate",
+    "discard",
+    "disinfect"
+   ],
+   "prevention": [
+    "کم آب بده و کم کود بده.",
+    "آب را روی برگ و ساقه نپاشان.",
+    "با قیچی تمیز هرس کن."
+   ],
+   "signs": {
+    "S_soft_base": 5,
+    "S_smell": 4,
+    "W_wet": 2,
+    "C_overwater": 1
+   },
+   "urgency": "high",
+   "contagious": true,
+   "note": null,
+   "plantIdKeys": [
+    "pectobacterium",
+    "dickeya",
+    "erwinia",
+    "bacterial soft rot",
+    "soft rot"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "powdery_mildew",
+   "nameFa": "سفیدک پودری",
+   "nameEn": "Powdery mildew",
+   "kind": "fungal",
+   "summary": "قارچی که لایه‌ی پودری سفید تا خاکستری روی برگ می‌سازد. روی بگونیا، کالانکوئه، پیلئا و پیچک انگوری رایج است. معمولاً گیاه را نمی‌کشد.",
+   "signsFa": [
+    "پودر سفید یا خاکستری روی سطح برگ که با انگشت پاک می‌شود",
+    "زرد شدن و ریزش برگ در آلودگی شدید"
+   ],
+   "confirm": "با انگشت روی لکه بکش؛ اگر پودر پاک شد، سفیدک است.",
+   "steps": [
+    "برگ‌های خیلی آلوده را حذف کن.",
+    "رطوبت اطراف را کم کن و تهویه را بهتر کن.",
+    "گیاه را به جای پرنورتر ببر و از جریان هوای سرد دور کن.",
+    "صبح آبیاری کن.",
+    "فقط اگر بهتر نشد: قارچ‌کش با برچسب مناسب."
+   ],
+   "remedies": [
+    "prune",
+    "fungicide"
+   ],
+   "prevention": [
+    "نور کافی، هوای پرجریان، دور از باد سرد."
+   ],
+   "signs": {
+    "L_white_powder": 6,
+    "C_humid": 1,
+    "C_lowlight": 1,
+    "C_cold": 1
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "erysiph",
+    "powdery mildew",
+    "oidium"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "botrytis",
+   "nameFa": "کپک خاکستری (بوتریتیس)",
+   "nameEn": "Gray mold (Botrytis)",
+   "kind": "fungal",
+   "summary": "قارچی که در رطوبت زیاد و وقتی بافت گیاه مدت طولانی خیس بماند روی گل‌های پژمرده و برگ‌های کهنه رشد می‌کند.",
+   "signsFa": [
+    "بخش‌های خاکستری یا قهوه‌ای روشن با کپک کرکی و گردی",
+    "شروع از گل‌های پژمرده و برگ‌های پیر"
+   ],
+   "confirm": "لکه‌ی کرکی خاکستری که با تکان دادن گرد (هاگ) پخش می‌کند.",
+   "steps": [
+    "بخش‌های آلوده و گل‌های پژمرده را حذف کن.",
+    "تهویه را بیشتر و رطوبت را کم کن.",
+    "آب را روی برگ و گل نپاشان؛ صبح آبیاری کن."
+   ],
+   "remedies": [
+    "prune",
+    "fungicide"
+   ],
+   "prevention": [
+    "گل‌های پژمرده را مرتب بچین.",
+    "برگ‌ها خیس نمانند."
+   ],
+   "signs": {
+    "L_gray_fuzz": 6,
+    "C_humid": 2,
+    "L_spots_dark": 1
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "botrytis",
+    "gray mold",
+    "grey mould"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "fungal_leaf_spot",
+   "nameFa": "لکه‌برگی قارچی",
+   "nameEn": "Fungal leaf spot",
+   "kind": "fungal",
+   "summary": "قارچ‌هایی مثل سرکوسپورا، کولتوتریکوم و آلترناریا لکه‌های گرد روی برگ می‌سازند که با پاشیدن آب پخش می‌شوند. در خانه کم پیش می‌آید.",
+   "signsFa": [
+    "لکه‌های گرد قهوه‌ای روشن تا سیاه که ممکن است به هم بپیوندند"
+   ],
+   "confirm": "اول دلیل‌های غیرعفونی (آفتاب‌سوختگی، سرما، سم‌پاشی، آبیاری زیاد) را رد کن؛ این‌ها شایع‌ترند.",
+   "steps": [
+    "برگ‌های آلوده را زود حذف کن و دور بینداز.",
+    "آب را روی برگ‌ها نپاشان؛ صبح آبیاری کن."
+   ],
+   "remedies": [
+    "prune",
+    "fungicide"
+   ],
+   "prevention": [
+    "برگ‌ها خیس نمانند."
+   ],
+   "signs": {
+    "L_spots_dark": 4,
+    "C_humid": 1
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "cercospora",
+    "colletotrichum",
+    "alternaria",
+    "anthracnose",
+    "fungal leaf spot",
+    "leaf spot"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "bacterial_leaf_spot",
+   "nameFa": "لکه‌برگی باکتریایی",
+   "nameEn": "Bacterial leaf spot",
+   "kind": "bacterial",
+   "summary": "باکتری‌هایی مثل سودوموناس و زانتوموناس لکه‌های آبکی و روغنی روی برگ می‌سازند که به دمبرگ و ساقه هم می‌رسند.",
+   "signsFa": [
+    "لکه‌های روغنی یا آب‌سوخته که از پشت برگ بهتر دیده می‌شوند",
+    "لکه‌ها بعداً قهوه‌ای یا سیاه می‌شوند، گاهی با حاشیه‌ی زرد"
+   ],
+   "confirm": "برگ را جلوی نور بگیر و از پشت ببین؛ لکه‌ی آبکی و نیمه‌شفاف نشانه‌ی باکتری است.",
+   "steps": [
+    "رطوبت را کم کن و برگ‌ها را خشک نگه دار.",
+    "بخش‌های آلوده را زود حذف کن.",
+    "بعد از کار دست‌ها را بشوی و قیچی را با الکل ۷۰٪ ضدعفونی کن."
+   ],
+   "remedies": [
+    "prune",
+    "disinfect",
+    "isolate"
+   ],
+   "prevention": [
+    "آب را روی برگ نپاشان."
+   ],
+   "signs": {
+    "L_spots_water": 6,
+    "C_humid": 2
+   },
+   "urgency": "medium",
+   "contagious": true,
+   "note": null,
+   "plantIdKeys": [
+    "pseudomonas",
+    "xanthomonas",
+    "bacterial leaf spot",
+    "bacteria"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "overwatering",
+   "nameFa": "آبیاری بیش از حد",
+   "nameEn": "Overwatering",
+   "kind": "care",
+   "summary": "شایع‌ترین مشکل گیاه آپارتمانی، مخصوصاً در زمستان. ریشه در خاک همیشه خیس هوا ندارد و ضعیف می‌شود.",
+   "signsFa": [
+    "زرد شدن برگ‌های پایینی و داخلی",
+    "پژمردگی با خاک خیس",
+    "پای ساقه‌ی نرم",
+    "برگ‌های جوان زرد-سبز"
+   ],
+   "confirm": "انگشتت را ۲ تا ۳ سانت در خاک فرو کن؛ اگر چند روز بعد از آبیاری هنوز خیس است، آب زیاد است.",
+   "steps": [
+    "تا خشک شدن لایه‌ی بالای خاک آب نده (هر گیاه نیاز خودش را دارد؛ صفحه‌ی گیاه را ببین).",
+    "آب زیر گلدان را خالی کن.",
+    "اگر ریشه‌ها قهوه‌ای و نرم‌اند، «پوسیدگی ریشه» را ببین."
+   ],
+   "remedies": [
+    "repot"
+   ],
+   "prevention": [
+    "گلدان سوراخ‌دار.",
+    "در زمستان کمتر آب بده.",
+    "یادآور آب‌دهی گلدون را با نیاز گیاه تنظیم کن."
+   ],
+   "signs": {
+    "C_overwater": 4,
+    "R_wet_long": 4,
+    "W_wet": 3,
+    "L_yellow_old": 2,
+    "L_yellow_new": 1,
+    "S_soft_base": 2,
+    "L_brown_tips": 1,
+    "B_gnats": 1
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "water excess",
+    "overwater",
+    "excess water"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMD Extension — Indoor plant problems (nonliving)",
+     "url": "https://extension.umd.edu/resources/yard-garden/indoor-plants/indoor-plant-problems-caused-nonliving-factors"
+    }
+   ]
+  },
+  {
+   "id": "underwatering",
+   "nameFa": "کم‌آبی",
+   "nameEn": "Underwatering",
+   "kind": "care",
+   "summary": "خاک خیلی خشک شده و ریشه نمی‌تواند آب کافی برساند.",
+   "signsFa": [
+    "پژمردگی با خاک خشک",
+    "نوک و لبه‌ی برگ قهوه‌ای و خشک",
+    "زردی و ریزش برگ"
+   ],
+   "confirm": "خاک خشک و سبک است یا از دیواره‌ی گلدان جدا شده.",
+   "steps": [
+    "آرام و کامل آب بده تا از ته گلدان بیرون بزند.",
+    "اگر خاک خیلی خشک و سفت شده و آب از کنارش رد می‌شود، گلدان را ۲۰ تا ۳۰ دقیقه در ظرف آب بگذار تا از پایین آب بکشد، بعد آب اضافه را خالی کن.",
+    "یادآور آب‌دهی را تنظیم کن."
+   ],
+   "remedies": [],
+   "prevention": [
+    "یادآور آب‌دهی گلدون را روشن نگه دار."
+   ],
+   "signs": {
+    "W_dry": 5,
+    "R_dry_hard": 4,
+    "C_underwater": 4,
+    "L_brown_tips": 2,
+    "L_drop": 1,
+    "L_yellow_all": 1
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "water deficiency",
+    "underwater",
+    "drought",
+    "water stress"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "low_light",
+   "nameFa": "نور کم",
+   "nameEn": "Insufficient light",
+   "kind": "care",
+   "summary": "گیاه برای رسیدن به نور کشیده می‌شود و گل نمی‌دهد.",
+   "signsFa": [
+    "ساقه‌های دراز و کشیده با فاصله‌ی زیاد بین برگ‌ها",
+    "گل نمی‌دهد",
+    "برگ‌های پایینی زرد می‌شوند"
+   ],
+   "confirm": "با لوکس‌متر گلدون نور جای گلدان را بسنج و با نیاز گیاه مقایسه کن.",
+   "steps": [
+    "گیاه را کم‌کم به جای پرنورتر ببر (نه یک‌باره زیر آفتاب مستقیم).",
+    "گیاه را هر هفته کمی بچرخان تا یک‌طرفه رشد نکند.",
+    "در جای کم‌نور، آب کمتری لازم است."
+   ],
+   "remedies": [],
+   "prevention": [
+    "قبل از انتخاب جا، نور را با لوکس‌متر بسنج."
+   ],
+   "signs": {
+    "S_leggy": 6,
+    "C_lowlight": 4,
+    "L_yellow_old": 1,
+    "W_stunted": 1
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": "با دکمه‌ی «سنجش نور» در صفحه‌ی گیاهت، نور را دقیق اندازه بگیر.",
+   "plantIdKeys": [
+    "light deficiency",
+    "insufficient light",
+    "low light",
+    "etiolation"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMD Extension — Indoor plant problems (nonliving)",
+     "url": "https://extension.umd.edu/resources/yard-garden/indoor-plants/indoor-plant-problems-caused-nonliving-factors"
+    }
+   ]
+  },
+  {
+   "id": "sunburn",
+   "nameFa": "آفتاب‌سوختگی / نور زیاد",
+   "nameEn": "Sunburn / excess light",
+   "kind": "care",
+   "summary": "آفتاب و گرمای شدید، به‌ویژه بعد از جابه‌جایی ناگهانی، بخش‌هایی از برگ را رنگ‌پریده یا سوخته می‌کند.",
+   "signsFa": [
+    "لکه‌های رنگ‌پریده، سفید یا قهوه‌ای روی برگ‌های رو به پنجره",
+    "زردی کلی در نور خیلی زیاد"
+   ],
+   "confirm": "لکه‌ها فقط روی برگ‌هایی است که مستقیم آفتاب می‌خورند.",
+   "steps": [
+    "گیاه را کمی از پنجره دور کن یا پرده‌ی توری بکش.",
+    "برگ‌های سوخته سبز نمی‌شوند؛ اگر زشت‌اند حذفشان کن.",
+    "جابه‌جایی به نور بیشتر را تدریجی و در چند هفته انجام بده."
+   ],
+   "remedies": [],
+   "prevention": [
+    "نور را با لوکس‌متر بسنج و با نیاز گیاه مقایسه کن."
+   ],
+   "signs": {
+    "L_bleached": 6,
+    "C_sun_new": 4,
+    "L_spots_dark": 1,
+    "L_yellow_all": 1
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "light excess",
+    "sunburn",
+    "sunscald",
+    "excess light"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMD Extension — Indoor plant problems (nonliving)",
+     "url": "https://extension.umd.edu/resources/yard-garden/indoor-plants/indoor-plant-problems-caused-nonliving-factors"
+    }
+   ]
+  },
+  {
+   "id": "cold_injury",
+   "nameFa": "سرمازدگی و باد سرد",
+   "nameEn": "Chilling injury / drafts",
+   "kind": "care",
+   "summary": "دمای زیر ۱۰ درجه یا باد سرد و تغییر ناگهانی دما به گیاهان گرمسیری آسیب می‌زند.",
+   "signsFa": [
+    "لکه‌های تیره یا آبکی روی برگ",
+    "ریزش ناگهانی برگ"
+   ],
+   "confirm": "گیاه کنار پنجره‌ی سرد، در ورودی یا جلوی کولر بوده؟",
+   "steps": [
+    "گیاه را از پنجره‌ی سرد، در و کولر دور کن.",
+    "بخش‌های آسیب‌دیده را بعد از چند روز که مشخص شد حذف کن."
+   ],
+   "remedies": [
+    "prune"
+   ],
+   "prevention": [
+    "در زمستان برگ‌ها به شیشه‌ی سرد نچسبند."
+   ],
+   "signs": {
+    "C_cold": 5,
+    "L_spots_water": 1,
+    "L_spots_dark": 1,
+    "L_drop": 2,
+    "W_sudden": 2
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "cold",
+    "frost",
+    "chilling"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "low_humidity",
+   "nameFa": "هوای خشک",
+   "nameEn": "Low humidity",
+   "kind": "care",
+   "summary": "هوای خشک خانه (به‌خصوص با بخاری و شوفاژ) نوک برگ‌های گیاهان گرمسیری را خشک می‌کند.",
+   "signsFa": [
+    "نوک و لبه‌ی برگ قهوه‌ای و خشک",
+    "کنه‌ی تارتن بیشتر"
+   ],
+   "confirm": "اول کم‌آبی، کود زیاد و نمک خاک را رد کن؛ نشانه‌هایشان مشابه است.",
+   "steps": [
+    "گیاه را از بخاری، شوفاژ و جریان هوای گرم دور کن.",
+    "گیاه‌ها را کنار هم بگذار یا از دستگاه رطوبت‌ساز استفاده کن.",
+    "نوک‌های خشک را با قیچی تمیز، با حفظ کمی از بخش قهوه‌ای، کوتاه کن."
+   ],
+   "remedies": [],
+   "prevention": [
+    "جای گیاه را با نیاز رطوبتی‌اش (صفحه‌ی گیاه) تطبیق بده."
+   ],
+   "signs": {
+    "L_brown_tips": 3,
+    "C_dry_air": 4
+   },
+   "urgency": "low",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "low humidity",
+    "dry air"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "salt_buildup",
+   "nameFa": "نمک و کود زیاد در خاک",
+   "nameEn": "Fertilizer burn / soluble salts",
+   "kind": "care",
+   "summary": "کود زیاد یا آب سخت، نمک را در خاک جمع می‌کند و ریشه و نوک برگ‌ها می‌سوزند.",
+   "signsFa": [
+    "نوک و لبه‌ی برگ قهوه‌ای",
+    "لایه‌ی سفید نمکی روی خاک یا بیرون گلدان",
+    "رشد کم، ریزش برگ، ریشه‌های نوک‌سوخته"
+   ],
+   "confirm": "لایه‌ی سفید و سفت روی خاک یا لبه‌ی گلدان دیده می‌شود و اخیراً کود داده‌ای.",
+   "steps": [
+    "خاک را آبشویی کن (گلدان کوچک: خاک را عوض کن).",
+    "تا چند ماه کود نده؛ بعد رقیق‌تر و فقط در فصل رشد."
+   ],
+   "remedies": [
+    "leach",
+    "repot"
+   ],
+   "prevention": [
+    "کود را با غلظت و فاصله‌ی برچسب بده و زمستان کود نده.",
+    "هر چند وقت یک بار آبشویی کن."
+   ],
+   "signs": {
+    "R_crust": 6,
+    "C_fert_much": 4,
+    "L_brown_tips": 3,
+    "W_stunted": 1,
+    "L_drop": 1
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "salt",
+    "fertilizer burn",
+    "nutrient excess",
+    "mineral excess"
+   ],
+   "sources": [
+    {
+     "title": "UMD Extension — Fertilizer toxicity / high soluble salts",
+     "url": "https://extension.umd.edu/resource/fertilizer-toxicity-or-high-soluble-salts-indoor-plants"
+    },
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "pot_bound",
+   "nameFa": "ریشه‌پیچی (گلدان کوچک)",
+   "nameEn": "Pot-bound",
+   "kind": "care",
+   "summary": "ریشه کل گلدان را پر کرده؛ خاک زود خشک می‌شود و غذای کافی ندارد.",
+   "signsFa": [
+    "ریشه از سوراخ ته گلدان بیرون زده یا دور گلدان پیچیده",
+    "خاک خیلی زود خشک می‌شود",
+    "نوک برگ قهوه‌ای، رشد کم"
+   ],
+   "confirm": "گیاه را از گلدان بیرون بیاور؛ اگر ریشه‌ها به شکل گلدان درآمده‌اند و خاک کمی مانده، گلدان کوچک است.",
+   "steps": [
+    "در فصل رشد (بهار) به گلدانی کمی بزرگ‌تر (۲ تا ۵ سانت پهن‌تر) منتقل کن.",
+    "ریشه‌های پیچیده را کمی باز کن.",
+    "از خاک گلدانی تازه استفاده کن."
+   ],
+   "remedies": [
+    "repot"
+   ],
+   "prevention": [
+    "هر یکی دو سال ریشه را بررسی کن."
+   ],
+   "signs": {
+    "R_roots_circling": 6,
+    "C_old_pot": 3,
+    "R_dry_hard": 2,
+    "L_brown_tips": 1,
+    "W_stunted": 2
+   },
+   "urgency": "low",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "root bound",
+    "pot bound"
+   ],
+   "sources": [
+    {
+     "title": "UMD Extension — Indoor plant problems (nonliving)",
+     "url": "https://extension.umd.edu/resources/yard-garden/indoor-plants/indoor-plant-problems-caused-nonliving-factors"
+    },
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "nitrogen_def",
+   "nameFa": "کمبود نیتروژن (کود)",
+   "nameEn": "Nitrogen deficiency",
+   "kind": "nutrient",
+   "summary": "گیاه نیتروژن را از برگ‌های پیر به برگ‌های جوان می‌برد؛ برای همین اول برگ‌های پایینی زرد-سبز می‌شوند.",
+   "signsFa": [
+    "برگ‌های پایینی و قدیمی یکدست زرد-سبز",
+    "رشد کم و برگ‌های جدید کوچک"
+   ],
+   "confirm": "زردی یکدست است (رگبرگ‌ها هم زردند) و از پایین شروع شده. اگر مدتی است کود نداده‌ای محتمل‌تر است. (نور کم، ریشه‌ی ضعیف و آفت‌های مکنده هم همین نشانه را می‌دهند.)",
+   "steps": [
+    "در فصل رشد کود کامل رقیق بده.",
+    "ریشه و آبیاری را هم بررسی کن؛ ریشه‌ی خراب کود را جذب نمی‌کند."
+   ],
+   "remedies": [
+    "fert_balanced",
+    "fert_slow"
+   ],
+   "prevention": [
+    "از اسفند تا مهر ماهانه کود رقیق."
+   ],
+   "signs": {
+    "L_yellow_old": 4,
+    "C_fert_none": 4,
+    "W_stunted": 2
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "nitrogen deficiency",
+    "nutrient deficiency"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    },
+    {
+     "title": "UMD Extension — Fertilizer for indoor plants",
+     "url": "https://extension.umd.edu/resource/fertilizer-indoor-plants"
+    }
+   ]
+  },
+  {
+   "id": "iron_def",
+   "nameFa": "کمبود آهن (کلروز)",
+   "nameEn": "Iron chlorosis",
+   "kind": "nutrient",
+   "summary": "شایع‌ترین کمبود عنصر در گیاه آپارتمانی. برگ‌های جوان زرد می‌شوند ولی رگبرگ‌ها سبز می‌مانند. گیاهان اسیددوست مثل گاردنیا حساس‌ترند.",
+   "signsFa": [
+    "برگ‌های جوان (بالایی) زرد با رگبرگ‌های سبز"
+   ],
+   "confirm": "زردی از برگ‌های جوان شروع شده و رگبرگ‌ها سبزند.",
+   "steps": [
+    "کلات آهن طبق برچسب.",
+    "برای گیاهان اسیددوست: اسیدی کردن خاک با محصول گوگردی.",
+    "آبیاری زیاد را هم رد کن؛ برگ جوان زرد نشانه‌ی آن هم هست."
+   ],
+   "remedies": [
+    "iron",
+    "fert_balanced"
+   ],
+   "prevention": [
+    "کود کامل با عناصر ریزمغذی، سالی یک بار."
+   ],
+   "signs": {
+    "L_yellow_veins": 5,
+    "L_yellow_new": 4
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "iron deficiency",
+    "chlorosis"
+   ],
+   "sources": [
+    {
+     "title": "UMD Extension — Nutrient deficiency in indoor plants",
+     "url": "https://extension.umd.edu/resource/nutrient-deficiency-indoor-plants"
+    },
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  },
+  {
+   "id": "magnesium_def",
+   "nameFa": "کمبود منیزیم",
+   "nameEn": "Magnesium deficiency",
+   "kind": "nutrient",
+   "summary": "منیزیم برای ساختن سبزینه لازم است. زردی بین رگبرگ‌ها معمولاً از برگ‌های پایینی شروع می‌شود.",
+   "signsFa": [
+    "برگ‌های پایینی بین رگبرگ‌ها زرد و رگبرگ‌ها سبز"
+   ],
+   "confirm": "شبیه کمبود آهن است ولی روی برگ‌های پایینی و قدیمی.",
+   "steps": [
+    "سولفات منیزیم (نمک اپسوم): ۱ قاشق چای‌خوری در ۴ لیتر آب، سالی دو بار."
+   ],
+   "remedies": [
+    "epsom",
+    "fert_balanced"
+   ],
+   "prevention": [
+    "کود کامل در فصل رشد."
+   ],
+   "signs": {
+    "L_yellow_veins": 3,
+    "L_yellow_old": 3,
+    "C_fert_none": 1
+   },
+   "urgency": "medium",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "magnesium deficiency"
+   ],
+   "sources": [
+    {
+     "title": "UMD Extension — Fertilizer for indoor plants",
+     "url": "https://extension.umd.edu/resource/fertilizer-indoor-plants"
+    }
+   ]
+  },
+  {
+   "id": "transplant_shock",
+   "nameFa": "شوک جابه‌جایی",
+   "nameEn": "Environmental shock",
+   "kind": "care",
+   "summary": "تغییر ناگهانی نور، دما یا رطوبت (مثلاً بعد از خرید یا جابه‌جایی) باعث ریزش برگ یا پژمردگی موقت می‌شود.",
+   "signsFa": [
+    "ریزش برگ یا پژمردگی چند روز بعد از جابه‌جایی"
+   ],
+   "confirm": "مشکل درست بعد از آوردن گیاه به خانه یا تغییر جایش شروع شده.",
+   "steps": [
+    "گیاه را در جای مناسب نورش بگذار و دیگر جابه‌جا نکن.",
+    "آبیاری عادی؛ کود نده تا برگ تازه بدهد.",
+    "صبور باش؛ معمولاً چند هفته طول می‌کشد."
+   ],
+   "remedies": [],
+   "prevention": [
+    "جابه‌جایی به جای جدید را تدریجی کن."
+   ],
+   "signs": {
+    "W_sudden": 5,
+    "L_drop": 2,
+    "C_new_plant": 2
+   },
+   "urgency": "low",
+   "contagious": false,
+   "note": null,
+   "plantIdKeys": [
+    "shock",
+    "transplant"
+   ],
+   "sources": [
+    {
+     "title": "UC IPM — Houseplant Problems",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/houseplant-problems/"
+    }
+   ]
+  }
+ ]
+}

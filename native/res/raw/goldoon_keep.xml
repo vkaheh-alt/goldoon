@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- آیکون اعلان با getIdentifier خوانده می‌شود؛ این فایل نمی‌گذارد در نسخه‌ی release حذف شود -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/ic_notification" />

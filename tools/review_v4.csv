@@ -1,0 +1,105 @@
+﻿id,نام,نام علمی,تیره,سمیت برای حیوانات,یادداشت سمیت,منبع سمیت,نور,آب,عکس
+adenium-obesum,آدنیوم,Adenium obesum,Apocynaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است.,https://www.aspca.org/node/4830,HIGH,MOSTLY_DRY,ندارد
+fatsia-japonica,آرالیا,Fatsia japonica,Araliaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/5034,MEDIUM,TOP_DRY,دارد
+dypsis-lutescens,آرکاپالم,Dypsis lutescens,Arecaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/areca-palm,MEDIUM,MOIST,دارد
+rhododendron-simsii,آزالیا,Rhododendron simsii,Ericaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است.,https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/azalea,MEDIUM,TOP_DRY,دارد
+aspidistra-elatior,آسپیدیسترا,Aspidistra elatior,Asparagaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/4726,LOW,TOP_DRY,دارد
+aloe-vera,آلوئه‌ورا,Aloe vera,Asphodelaceae,TOXIC,برای سگ و گربه سمی است (آنتراکینون‌ها، آلوئین). علائم: استفراغ، ادرار قرمز.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/true-aloe,HIGH,MOSTLY_DRY,ندارد
+ficus-maclellandii,آمستل,Ficus maclellandii,Moraceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Weeping Fig» (Ficus sp.) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/node/5512,MEDIUM,MOSTLY_DRY,دارد
+anthurium-andraeanum,آنتوریوم,Anthurium andraeanum,Araceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Flamingo Flower» (Anthurium scherzeranum) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن. علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.,https://www.aspca.org/node/4902,MEDIUM,TOP_DRY,دارد
+acalypha-hispida,آکالیفا,Acalypha hispida,Euphorbiaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است.,https://aspca.org/node/4742,MEDIUM,TOP_DRY,دارد
+agave-americana,آگاو,Agave americana,Asparagaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,HIGH,MOSTLY_DRY,دارد
+aglaonema,آگلونما,Aglaonema commutatum,Araceae,TOXIC,برای سگ و گربه سمی است (اگزالات کلسیم نامحلول). علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.,https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chinese-evergreen,LOW,TOP_DRY,دارد
+phalaenopsis,ارکیده فالانوپسیس,Phalaenopsis spp.,Orchidaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/5240,LOW,CUSTOM,دارد
+strelitzia-reginae,استرلیتزیا (پرنده بهشتی),Strelitzia reginae,Strelitziaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است.,https://www.aspca.org/node/4629,MEDIUM,MOIST,دارد
+spathiphyllum-wallisii,اسپاتی‌فیلوم,Spathiphyllum wallisii,Araceae,TOXIC,برای سگ و گربه سمی است (اگزالات کلسیم نامحلول).,,LOW,MOIST,دارد
+aeschynanthus-radicans,اسکینانتوس,Aeschynanthus radicans,Gesneriaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://aspca.org/node/5094,MEDIUM,TOP_DRY,دارد
+euphorbia-tithymaloides,افوربیا اره ای,Euphorbia tithymaloides,Euphorbiaceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Pencil Cactus» (Euphorbia tirucalli) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/node/5229,MEDIUM,MOSTLY_DRY,دارد
+euphorbia-trigona-rubra,افوربیا تریگونا قرمز,Euphorbia trigona rubra,Euphorbiaceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Pencil Cactus» (Euphorbia tirucalli) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/node/5229,MEDIUM,MOSTLY_DRY,دارد
+impatiens-walleriana,امپیشن,Impatiens walleriana,Balsaminaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,LOW,MOIST,دارد
+punica-granatum-nana,انار زینتی,Punica granatum nana,Lythraceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+echeveria,اچوریا,Echeveria spp.,Crassulaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,,HIGH,MOSTLY_DRY,ندارد
+oxalis-triangularis,اگزالیس,Oxalis triangularis,Oxalidaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است. علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.,https://aspca.org/node/5368,MEDIUM,MOSTLY_DRY,دارد
+aechmea-fasciata,ایکمیا,Aechmea fasciata,Bromeliaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+alocasia-macrorrhizos,بابا آدم,Alocasia macrorrhizos,Araceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است. علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.,https://www.aspca.org/node/4563,LOW,MOIST,دارد
+dracaena-sanderiana,بامبو,Dracaena sanderiana,Asparagaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، بی‌اشتهایی.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/dracaena,MEDIUM,MOIST,دارد
+philodendron-bipinnatifidum,برگ انجیری,Philodendron bipinnatifidum,Araceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است. علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.,https://www.aspca.org/node/5066,MEDIUM,TOP_DRY,دارد
+ficus-binnendijkii-alii,برگ بیدی,Ficus binnendijkii 'Alii',Moraceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Weeping Fig» (Ficus sp.) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/node/5512,MEDIUM,MOIST,دارد
+euphorbia-pulcherrima,بنت قنسول,Euphorbia pulcherrima,Euphorbiaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/poinsettia,MEDIUM,MOSTLY_DRY,دارد
+exacum-affine,بنفشه,Exacum affine,Gentianaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/5238,HIGH,MOIST,دارد
+saintpaulia,بنفشه آفریقایی,Saintpaulia ionantha,Gesneriaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/4560,MEDIUM,MOIST,دارد
+begonia,بگونیا,Begonia spp.,Begoniaceae,TOXIC,برای سگ و گربه سمی است (اگزالات کلسیم محلول؛ ریشه‌ها از همه سمی‌ترند).,,MEDIUM,TOP_DRY,دارد
+billbergia-nutans,بیلبرجیا,Billbergia nutans,Bromeliaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,MOSTLY_DRY,دارد
+tillandsia,تیلاندسیا,Tillandsia,Bromeliaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+coleus-scutellarioides,حسن یوسف,Coleus scutellarioides,Lamiaceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Coleus» (Coleus ampoinicus) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/coleus,MEDIUM,MOIST,دارد
+hibiscus-rosa-sinensis,ختمی ژاپنی,Hibiscus rosa-sinensis,Malvaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/4988,HIGH,TOP_DRY,دارد
+chrysanthemum-morifolium,داوودی,Chrysanthemum morifolium,Asteraceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chrysanthemum,MEDIUM,TOP_DRY,دارد
+dracaena-marginata,دراسنا مارژیناتا,Dracaena marginata,Asparagaceae,TOXIC,برای حیوانات خانگی سمی است.,,LOW,TOP_DRY,ندارد
+dracaena-fragrans,دراسنا ماساژانگه,Dracaena fragrans,Asparagaceae,TOXIC,برای سگ و گربه سمی است (ساپونین). علائم: استفراغ، بی‌حالی، بی‌اشتهایی، آب‌ریزش دهان.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/corn-plant,LOW,TOP_DRY,دارد
+dracaena-fragrans-compacta,دراسینا کامپکت,Dracaena fragrans 'Compacta',Asparagaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، بی‌اشتهایی.,https://www.aspca.org/node/4796,MEDIUM,TOP_DRY,دارد
+citrus-japonica,درخت کامکوات,Citrus japonica,Rutaceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Calamondin Orange» (Citrus mitis) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calamondin-orange,HIGH,TOP_DRY,دارد
+dieffenbachia,دیفن‌باخیا,Dieffenbachia seguine,Araceae,TOXIC,برای حیوانات خانگی سمی است. شیره‌ی گیاه پوست را هم تحریک می‌کند.,,LOW,TOP_DRY,دارد
+zamioculcas-zamiifolia,زامیفولیا,Zamioculcas zamiifolia,Araceae,TOXIC,برای سگ و گربه سمیت متوسط دارد (اگزالات کلسیم در برگ). علائم در صورت خوردن زیاد: اسهال، استفراغ.,,LOW,CUSTOM,دارد
+tradescantia-spathacea,زیپلین,Tradescantia spathacea,Commelinaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+dracaena-trifasciata,سانسوریا,Dracaena trifasciata,Asparagaceae,TOXIC,برای سگ و گربه سمی است (ساپونین). علائم: حالت تهوع، استفراغ، اسهال.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/snake-plant,LOW,MOSTLY_DRY,دارد
+sedum-rubrotinctum,سدوم غوره ای,Sedum rubrotinctum,Crassulaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,MOSTLY_DRY,دارد
+sedum-morganianum,سدوم مورگانیوم,Sedum morganianum,Crassulaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,MOSTLY_DRY,دارد
+nephrolepis-exaltata,سرخس بوستون,Nephrolepis exaltata,Nephrolepidaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/4659,MEDIUM,TOP_DRY,دارد
+platycerium-bifurcatum,سرخس شاخ گوزنی,Platycerium bifurcatum,Polypodiaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/4785,MEDIUM,TOP_DRY,دارد
+senecio-candicans-angel-wings,سنکیو بال فرشته,Senecio candicans 'Angel Wings',Asteraceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,MOSTLY_DRY,دارد
+cissus-rhombifolia,سیسوس,Cissus rhombifolia,Vitaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/4957,MEDIUM,TOP_DRY,ندارد
+syngonium-podophyllum,سینگونیوم,Syngonium podophyllum,Araceae,TOXIC,برای حیوانات خانگی سمی است.,,LOW,TOP_DRY,دارد
+cycas-revoluta,سیکاس,Cycas revoluta,Cycadaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است. این گیاه می‌تواند به کبد آسیب جدی بزند و حتی کشنده باشد؛ دور از دسترس حیوانات بگذار.,https://www.aspca.org/node/5350,MEDIUM,TOP_DRY,دارد
+cyclamen-persicum,سیکلامن,Cyclamen persicum,Primulaceae,TOXIC,برای سگ و گربه سمی است (ساپونین تری‌ترپنوئیدی). علائم: آب‌ریزش دهان، استفراغ، اسهال؛ خوردن مقدار زیاد غده خطر جدی دارد.,https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cyclamen,MEDIUM,TOP_DRY,دارد
+chamaedorea-elegans,شامادورا,Chamaedorea elegans,Arecaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,https://aspca.org/node/5217,LOW,MOIST,دارد
+schefflera-arboricola,شفلرا,Schefflera arboricola,Araliaceae,TOXIC,برای سگ و گربه سمی است (کریستال اگزالات کلسیم). علائم: سوزش دهان، آب‌ریزش دهان، استفراغ.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/Schefflera,MEDIUM,TOP_DRY,دارد
+pelargonium,شمعدانی,Pelargonium × hortorum,Geraniaceae,TOXIC,برای سگ و گربه سمی است (ژرانیول و لینالول). علائم: استفراغ، بی‌اشتهایی، بی‌حالی، التهاب پوست. گربه‌ها حساس‌ترند.,https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/geranium,HIGH,TOP_DRY,دارد
+hedera-helix,عشقه,Hedera helix,Araliaceae,TOXIC,برای سگ و گربه سمی است (ساپونین هدراژنین). علائم: استفراغ، درد شکم، آب‌ریزش دهان، اسهال.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/english-ivy,MEDIUM,TOP_DRY,دارد
+synadenium-grantii,فردوس,Synadenium grantii,Euphorbiaceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Pencil Cactus» (Euphorbia tirucalli) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/node/5229,MEDIUM,MOSTLY_DRY,دارد
+capsicum-annuum,فلفل زینتی,Capsicum annuum,Solanaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,HIGH,MOIST,دارد
+fuchsia,فوشیا,Fuchsia,Onagraceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/5067,MEDIUM,TOP_DRY,دارد
+fittonia,فیتونیا,Fittonia albivenis,Acanthaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/5184,LOW,MOIST,دارد
+philodendron-hederaceum,فیلودندرون برگ‌قلبی,Philodendron hederaceum,Araceae,TOXIC,برای سگ و گربه سمی است (اگزالات کلسیم نامحلول). علائم: سوزش دهان، آب‌ریزش دهان، استفراغ.,,LOW,TOP_DRY,دارد
+ficus-elastica,فیکوس الاستیکا,Ficus elastica,Moraceae,TOXIC,جنس فیکوس برای سگ و گربه سمی است (آنزیم فیسین و فیکوزین). علائم: تحریک دستگاه گوارش و پوست.,https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/fig,MEDIUM,TOP_DRY,ندارد
+ficus-benjamina,فیکوس بنجامین,Ficus benjamina,Moraceae,TOXIC,برای سگ و گربه سمی است (فیسین و فیکوزین). علائم: تحریک دستگاه گوارش و پوست.,https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/fig,MEDIUM,TOP_DRY,دارد
+ficus-lyrata,فیکوس لیراتا,Ficus lyrata,Moraceae,TOXIC,جنس فیکوس برای سگ و گربه سمی است (فیسین و فیکوزین).,https://www.aspca.org/node/5512,MEDIUM,TOP_DRY,دارد
+rhapis-excelsa,لیدی پالم,Rhapis excelsa,Arecaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/5070,MEDIUM,MOSTLY_DRY,دارد
+maranta-leuconeura,مارانتا,Maranta leuconeura,Marantaceae,UNKNOWN,UConn آن را در فهرست گیاهان بی‌خطر آورده، ولی تأیید قطعی ASPCA برای حیوانات خانگی پیدا نشد. احتیاط کن.,,LOW,MOIST,ندارد
+asparagus-densiflorus,مارچوبه زینتی,Asparagus densiflorus,Asparagaceae,TOXIC,برای سگ و گربه سمی است. خوردن میوه: استفراغ، درد شکم، اسهال؛ تماس مکرر: التهاب پوست.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/asparagus-fern,MEDIUM,TOP_DRY,دارد
+euphorbia-milii,مرجان,Euphorbia milii,Euphorbiaceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Pencil Cactus» (Euphorbia tirucalli) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/node/5229,HIGH,MOSTLY_DRY,دارد
+musa-acuminata-dwarf-cavendish,موز کاوندیش کوتوله,Musa acuminata 'Dwarf Cavendish',Musaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/4859,HIGH,MOIST,دارد
+monstera-deliciosa,مونسترا,Monstera deliciosa,Araceae,TOXIC,برای سگ و گربه سمی است (اگزالات کلسیم نامحلول). علائم: سوزش دهان و لب، آب‌ریزش دهان، استفراغ، سختی بلع.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cutleaf-philodendron,MEDIUM,TOP_DRY,دارد
+ficus-natalensis,ناتال,Ficus natalensis,Moraceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Weeping Fig» (Ficus sp.) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/node/5512,MEDIUM,TOP_DRY,دارد
+beaucarnea-recurvata,نخل دم‌اسبی,Beaucarnea recurvata,Asparagaceae,NON_TOXIC,برای حیوانات خانگی غیرسمی است.,,HIGH,MOSTLY_DRY,دارد
+pachypodium-lamerei,نخل ماداگاسکار,Pachypodium lamerei,Apocynaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,MOSTLY_DRY,دارد
+cyperus-alternifolius,نخل مرداب,Cyperus alternifolius,Cyperaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,MOIST,دارد
+ravenala,نخل مسافر,Ravenala,Strelitziaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+strelitzia-nicolai,نخل نیکولای,Strelitzia nicolai,Strelitziaceae,TOXIC,ASPCA این گونه را جداگانه بررسی نکرده، ولی «Bird of Paradise Flower» (Strelitzia reginae) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.,https://www.aspca.org/node/4629,MEDIUM,TOP_DRY,دارد
+howea-forsteriana,نخل کنتیا,Howea forsteriana,Arecaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/5053,LOW,MOIST,دارد
+nematanthus-gregarius,نماتانتوس,Nematanthus gregarius,Gesneriaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+nepenthes,نپنتس,Nepenthes,Nepenthaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,MOSTLY_DRY,دارد
+hoya-carnosa,هویا,Hoya carnosa,Apocynaceae,NON_TOXIC,برای حیوانات خانگی غیرسمی است.,,MEDIUM,TOP_DRY,دارد
+vriesea-splendens,ورزیا,Vriesea splendens,Bromeliaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+primula-vulgaris,پامچال,Primula vulgaris,Primulaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است.,https://aspca.org/node/5295,HIGH,TOP_DRY,دارد
+pandanus-amaryllifolius,پاندانوس,Pandanus amaryllifolius,Pandanaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+pachira-aquatica,پاچیرا,Pachira aquatica,Malvaceae,NON_TOXIC,ASPCA آن را غیرسمی می‌داند؛ در گربه ممکن است ناراحتی گوارشی خفیف ایجاد کند. بذرهایش احتمالاً سمی‌اند.,https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/money-tree,MEDIUM,MOIST,دارد
+epipremnum-aureum,پتوس,Epipremnum aureum,Araceae,TOXIC,برای سگ و گربه سمی است (کریستال‌های اگزالات کلسیم). علائم: سوزش دهان، آب‌ریزش دهان، استفراغ، سختی بلع.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/golden-pothos,LOW,TOP_DRY,دارد
+ipomoea-batatas,پتوس بلک (ایپومیا),Ipomoea batatas,Convolvulaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+adiantum-capillus-veneris,پر سیاوشان,Adiantum capillus-veneris,Pteridaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,TOP_DRY,دارد
+catharanthus-roseus,پریوش,Catharanthus roseus,Apocynaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,HIGH,MOIST,دارد
+pilea-peperomioides,پول چینی,Pilea peperomioides,Urticaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,MEDIUM,MOIST,دارد
+peperomia-obtusifolia,پپرومیا,Peperomia obtusifolia,Piperaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,,MEDIUM,TOP_DRY,دارد
+araucaria-heterophylla,کاج مطبق,Araucaria heterophylla,Araucariaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/norfolk-island-pine,MEDIUM,TOP_DRY,دارد
+calathea,کالاتئا,Goeppertia (Calathea),Marantaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,https://www.aspca.org/Pet-care/poison-control/Plants/prayer-plant,LOW,TOP_DRY,دارد
+kalanchoe-blossfeldiana,کالانکوئه,Kalanchoe blossfeldiana,Crassulaceae,TOXIC,برای سگ و گربه سمی است (بوفادینولیدها). علائم: استفراغ، اسهال، به‌ندرت ضربان نامنظم.,,HIGH,MOSTLY_DRY,دارد
+echinocactus-grusonii,کاکتوس,Echinocactus grusonii,Cactaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,HIGH,MOSTLY_DRY,دارد
+schlumbergera,کاکتوس کریسمس,Schlumbergera spp.,Cactaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,,MEDIUM,CUSTOM,ندارد
+crassula-ovata,کراسولا,Crassula ovata,Crassulaceae,TOXIC,برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، ناهماهنگی حرکتی.,,MEDIUM,MOSTLY_DRY,دارد
+portulacaria-afra,کراسولا خرفه ای,Portulacaria afra,Didiereaceae,UNKNOWN,سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.,,HIGH,MOSTLY_DRY,دارد
+cordyline-fruticosa,کردلین,Cordyline fruticosa,Asparagaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، بی‌اشتهایی.,https://www.aspca.org/node/4601,MEDIUM,TOP_DRY,دارد
+codiaeum-variegatum,کروتون,Codiaeum variegatum,Euphorbiaceae,UNKNOWN,منبع قطعی درباره‌ی حیوانات پیدا نشد؛ برای انسان سمیت کم دارد و شیره‌اش پوست را تحریک می‌کند. احتیاط کن.,,HIGH,TOP_DRY,دارد
+gardenia-jasminoides,گاردنیا,Gardenia jasminoides,Rubiaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است.,https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/gardenia,MEDIUM,MOSTLY_DRY,دارد
+guzmania-lingulata,گازمانیا,Guzmania lingulata,Bromeliaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/5199,MEDIUM,MOSTLY_DRY,دارد
+chlorophytum-comosum,گندمی,Chlorophytum comosum,Asparagaceae,NON_TOXIC,برای سگ و گربه غیرسمی است.,https://www.aspca.org/node/5398,MEDIUM,MOIST,دارد
+jasminum-sambac,یاس رازقی,Jasminum sambac,Oleaceae,NON_TOXIC,طبق ASPCA برای سگ و گربه غیرسمی است.,https://aspca.org/node/5040,MEDIUM,MOIST,دارد
+yucca-gigantea,یوکا تنه دار,Yucca gigantea,Asparagaceae,TOXIC,طبق ASPCA برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، بی‌اشتهایی.,https://www.aspca.org/node/5559,MEDIUM,MOSTLY_DRY,دارد

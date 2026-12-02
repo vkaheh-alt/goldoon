@@ -1,0 +1,5012 @@
+{
+ "version": 4,
+ "reviewed": false,
+ "method": {
+  "lightFa": "دسته‌های نور طبق UMN و MU Extension: کم ۵۰ تا ۲۵۰ فوت‌کندل، متوسط ۲۵۰ تا ۱۰۰۰، زیاد بیش از ۱۰۰۰ (هر فوت‌کندل ≈ ۱۰٫۷۶ لوکس). سقف بازه‌ی مناسب بر اساس تحمل آفتاب مستقیم قرارداد اپ است.",
+  "waterFa": "قاعده‌ی آب‌دهی از منبع است. فاصله‌ی روزهای یادآور فقط برای بررسی خاک است و پیشنهاد اپ است، مگر جایی که منبع عدد داده باشد.",
+  "toxicityFa": "سمیت برای حیوانات از ASPCA یا منابع دانشگاهی که به ASPCA ارجاع داده‌اند.",
+  "v3": "گیاه‌های جدید از جدول نگهداری باغ گل رضوان (rezvangol.ir)؛ نور با همان قرارداد فوت‌کندل UMN به لوکس تبدیل شده؛ سمیت گیاه‌های جدید بررسی نشده.",
+  "v4": "متن گیاه‌های رضوان‌گل به جمله‌ی کامل بازنویسی شد؛ سمیت ۴۰ گیاه از صفحه‌های ASPCA (در صورت نبودن گونه، با احتیاط از روی همان جنس)؛ مترادف‌های علمی برای تطبیق شناسایی."
+ },
+ "plants": [
+  {
+   "id": "adenium-obesum",
+   "scientificName": "Adenium obesum",
+   "nameFa": "آدنیوم",
+   "aliasesFa": [],
+   "family": "Apocynaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار چند سانتی‌متر بالای خاک خشک شود، بعد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۳۰ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس، همراه با کوکوپیت و ورمی‌کولیت.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "آفتاب مستقیم و پرنورترین جای خانه را می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Desert Rose",
+     "url": "https://www.aspca.org/node/4830"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل آدنیوم",
+     "url": "https://www.rezvangol.ir/how-to-care-for-adenium-flowers/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "fatsia-japonica",
+   "scientificName": "Fatsia japonica",
+   "nameFa": "آرالیا",
+   "aliasesFa": [],
+   "family": "Araliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک باغچه همراه با کمی کمپوست و خاک‌برگ.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "MONSTERA",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور متوسط و غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Japanese Aralia",
+     "url": "https://www.aspca.org/node/5034"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل آرالیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-aralia-flowers/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "dypsis-lutescens",
+   "scientificName": "Dypsis lutescens",
+   "nameFa": "آرکاپالم",
+   "aliasesFa": [
+    "نخل آریکا",
+    "آریکا",
+    "نخل پروانه",
+    "نخل اریکا"
+   ],
+   "family": "Arecaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "در فصل رشد مرطوب نگه دار ولی خیس نه.",
+   "tempMinC": null,
+   "tempNoteFa": "اتاق گرم تا معمولی",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی زهکش‌دار؛ هر ۲ تا ۳ سال تعویض گلدان",
+   "fertilizerFa": null,
+   "propagationFa": "تقسیم بوته و بذر",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "در خانه نور غیرمستقیم روشن می‌خواهد. اگر هوا خشک است، رطوبت را با دستگاه بخور بالا ببر.",
+   "problems": [
+    {
+     "symptomFa": "شپشک، سفیدبالک، کنه‌ی تارتن",
+     "causeFa": "آفت",
+     "fixFa": "برگ‌ها را منظم بازبینی کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension – Areca palm",
+     "url": "https://plants.ces.ncsu.edu/plants/chrysalidocarpus-lutescens"
+    },
+    {
+     "title": "ASPCA – Areca Palm",
+     "url": "https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/areca-palm"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از نخل اریکا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-an-erica-palm/"
+    }
+   ],
+   "synonyms": [
+    "Chrysalidocarpus lutescens"
+   ]
+  },
+  {
+   "id": "rhododendron-simsii",
+   "scientificName": "Rhododendron simsii",
+   "nameFa": "آزالیا",
+   "aliasesFa": [],
+   "family": "Ericaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی خاک نسبتاً خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک اسیدی با pH حدود ۴ تا ۶.",
+   "fertilizerFa": "در فصل رشد هر دو هفته یک‌بار کود اسیدی یا کود مخصوص آزالیا بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Azalea",
+     "url": "https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/azalea"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گیاه آزالیا",
+     "url": "https://www.rezvangol.ir/how-to-maintain-an-azalea-plant/"
+    }
+   ],
+   "synonyms": [
+    "Rhododendron indicum"
+   ]
+  },
+  {
+   "id": "aspidistra-elatior",
+   "scientificName": "Aspidistra elatior",
+   "nameFa": "آسپیدیسترا",
+   "aliasesFa": [
+    "گیاه چدنی",
+    "عبایی"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 270,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود؛ در زمستان کمتر آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": null,
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "LOW_LIGHT",
+    "BEGINNER",
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور کم را خوب تحمل می‌کند؛ آفتاب مستقیم برگ را می‌سوزاند.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – Cast Iron Plant",
+     "url": "https://www.aspca.org/node/4726"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه عبایی",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-عبایی/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "aloe-vera",
+   "scientificName": "Aloe vera",
+   "nameFa": "آلوئه‌ورا",
+   "aliasesFa": [
+    "صبر زرد",
+    "آلوورا",
+    "آلوئه"
+   ],
+   "family": "Asphodelaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار بیشتر خاک خشک شود، بعد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "گرما را دوست دارد",
+   "humidity": "LOW",
+   "soilFa": "خاک سریع‌زهکش (مثل خاک کاکتوس)",
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (آنتراکینون‌ها، آلوئین). علائم: استفراغ، ادرار قرمز.",
+   "difficulty": null,
+   "art": "SNAKE",
+   "tags": [],
+   "descriptionFa": "هوای خشک را تحمل می‌کند. مثل بقیه‌ی گیاهان گوشتی نور زیاد می‌خواهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "ASPCA – True Aloe",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/true-aloe"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "ficus-maclellandii",
+   "scientificName": "Ficus maclellandii",
+   "nameFa": "آمستل",
+   "aliasesFa": [],
+   "family": "Moraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی ۳ تا ۵ سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۷ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "مخلوط پرلیت، کوکوپیت و کمی ماده‌ی آلی.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Weeping Fig» (Ficus sp.) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور خیلی زیاد ولی غیرمستقیم می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Weeping Fig",
+     "url": "https://www.aspca.org/node/5512"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه آمستل",
+     "url": "https://www.rezvangol.ir/how-to-care-for-amstel-plants/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "anthurium-andraeanum",
+   "scientificName": "Anthurium andraeanum",
+   "nameFa": "آنتوریوم",
+   "aliasesFa": [],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک را کمی نم‌دار نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۸ درجه",
+   "humidity": "HIGH",
+   "soilFa": "بستر سبک: مخلوط پوست کاج، پرلیت و زغال، یا خاک‌برگ و خاک چوب.",
+   "fertilizerFa": "در بهار و تابستان هر دو هفته یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Flamingo Flower» (Anthurium scherzeranum) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن. علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.",
+   "difficulty": null,
+   "art": "MONSTERA",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Flamingo Flower",
+     "url": "https://www.aspca.org/node/4902"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل آنتوریوم",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-آنتوریوم/"
+    }
+   ],
+   "synonyms": [
+    "Anthurium × andraeanum"
+   ]
+  },
+  {
+   "id": "acalypha-hispida",
+   "scientificName": "Acalypha hispida",
+   "nameFa": "آکالیفا",
+   "aliasesFa": [],
+   "family": "Euphorbiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی لایه‌ی رویی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "مخلوط پیت‌ماس، کوکوپیت و پرلیت.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه حدود ۶ ساعت روشنایی کامل می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Chenille Plant",
+     "url": "https://aspca.org/node/4742"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه آکالیفا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-acalifa-plants/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "agave-americana",
+   "scientificName": "Agave americana",
+   "nameFa": "آگاو",
+   "aliasesFa": [],
+   "family": "Asparagaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۰ تا ۱۵ درجه",
+   "humidity": "LOW",
+   "soilFa": "به نوع خاک حساس نیست.",
+   "fertilizerFa": "یک‌بار در بهار یا تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "SNAKE",
+   "tags": [],
+   "descriptionFa": "نور زیاد و آفتاب مستقیم می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه آگاو",
+     "url": "https://www.rezvangol.ir/how-to-care-for-an-agave-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "aglaonema",
+   "scientificName": "Aglaonema commutatum",
+   "nameFa": "آگلونما",
+   "aliasesFa": [
+    "همیشه‌سبز چینی"
+   ],
+   "family": "Araceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 270,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود، بعد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (اگزالات کلسیم نامحلول). علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.",
+   "difficulty": 1,
+   "art": "MONSTERA",
+   "tags": [
+    "LOW_LIGHT",
+    "BEGINNER"
+   ],
+   "descriptionFa": "نور کم را تحمل می‌کند؛ نور غیرمستقیم و بدون آفتاب مستقیم را می‌پسندد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – Chinese Evergreen",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chinese-evergreen"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه آگلونما",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-آگلونما/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "phalaenopsis",
+   "scientificName": "Phalaenopsis spp.",
+   "nameFa": "ارکیده فالانوپسیس",
+   "aliasesFa": [
+    "ارکیده",
+    "ارکیده پروانه‌ای"
+   ],
+   "family": "Orchidaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 810,
+   "luxTargetMax": 10760,
+   "waterClass": "CUSTOM",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "صبح با آب ولرم آب بده تا از بستر رد شود و کامل زهکشی کن؛ گیاه بالغ حدود هفته‌ای یک بار، در گرمای تابستان بیشتر. بین دو آب‌دهی بستر کمی خشک شود.",
+   "tempMinC": null,
+   "tempNoteFa": "برای گل دادن، در پاییز حدود یک هفته شب‌های خنک (حدود ۱۳ درجه)",
+   "humidity": "HIGH",
+   "soilFa": "بستر بر پایه‌ی پوست درخت با زهکشی عالی",
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "بهترین جا لبه‌ی پنجره‌ی شرقی است؛ پنجره‌ی غربی یا جنوبی فقط با سایه‌ی کافی.",
+   "problems": [
+    {
+     "symptomFa": "شپشک و شپشک آردی",
+     "causeFa": "آفت",
+     "fixFa": "بازبینی منظم"
+    },
+    {
+     "symptomFa": "ریزش غنچه",
+     "causeFa": "تغییر دما، رطوبت یا جابه‌جایی",
+     "fixFa": "شرایط را ثابت نگه دار"
+    },
+    {
+     "symptomFa": "برگ چروکیده",
+     "causeFa": "کم‌آبی یا آسیب ریشه از بستر خیس",
+     "fixFa": "ریشه و بستر را بررسی کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "NC State Extension – Phalaenopsis",
+     "url": "https://plants.ces.ncsu.edu/plants/phalaenopsis/common-name/phalaenopsis-orchids/"
+    },
+    {
+     "title": "ASPCA – Phalaenopsis Orchid",
+     "url": "https://www.aspca.org/node/5240"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گل ارکیده",
+     "url": "https://www.rezvangol.ir/how-to-care-for-orchids/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "strelitzia-reginae",
+   "scientificName": "Strelitzia reginae",
+   "nameFa": "استرلیتزیا (پرنده بهشتی)",
+   "aliasesFa": [],
+   "family": "Strelitziaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "در فصل رشد آب کافی بده؛ به خشکی حساس است.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۷ درجه",
+   "humidity": null,
+   "soilFa": "مخلوط خاک‌برگ، کوکوپیت و پرلیت با زهکش مناسب.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Bird of Paradise Flower",
+     "url": "https://www.aspca.org/node/4629"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه استرلیتزیا یا پرنده بهشتی",
+     "url": "https://www.rezvangol.ir/how-to-care-for-strelitzia-plants-new/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "spathiphyllum-wallisii",
+   "scientificName": "Spathiphyllum wallisii",
+   "nameFa": "اسپاتی‌فیلوم",
+   "aliasesFa": [
+    "گل صلح",
+    "اسپاتیفیلوم",
+    "Peace lily",
+    "اسپاتی فیلوم"
+   ],
+   "family": "Araceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 810,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را به‌طور یکنواخت مرطوب نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (اگزالات کلسیم نامحلول).",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "نور کم را تحمل می‌کند ولی برای گل دادن نور متوسط لازم دارد. تابستان سایه‌ی روشن، زمستان نور بیشتر.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه اسپاتی فیلوم",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-spathiphyllum-plant/"
+    }
+   ],
+   "synonyms": [
+    "Spathiphyllum"
+   ]
+  },
+  {
+   "id": "aeschynanthus-radicans",
+   "scientificName": "Aeschynanthus radicans",
+   "nameFa": "اسکینانتوس",
+   "aliasesFa": [],
+   "family": "Gesneriaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی ۱ تا ۲ سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "مخلوط خاک‌برگ و پیت‌ماس.",
+   "fertilizerFa": "در فصل رشد کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "POTHOS",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور زیاد می‌خواهد ولی آفتاب تند و سوزان برگ‌هایش را می‌سوزاند. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Lipstick Plant",
+     "url": "https://aspca.org/node/5094"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل اسکینانتوس",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-skinanthus-flower/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "euphorbia-tithymaloides",
+   "scientificName": "Euphorbia tithymaloides",
+   "nameFa": "افوربیا اره ای",
+   "aliasesFa": [],
+   "family": "Euphorbiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "کم آب بده؛ به آب زیاد حساس است.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۳۵ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس.",
+   "fertilizerFa": "در فصل رشد ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Pencil Cactus» (Euphorbia tirucalli) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روشنایی زیاد ولی غیرمستقیم می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Pencil Cactus",
+     "url": "https://www.aspca.org/node/5229"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از افوربیا اره ای",
+     "url": "https://www.rezvangol.ir/how-to-care-for-euphorbia-serrata/"
+    }
+   ],
+   "synonyms": [
+    "Pedilanthus tithymaloides"
+   ]
+  },
+  {
+   "id": "euphorbia-trigona-rubra",
+   "scientificName": "Euphorbia trigona rubra",
+   "nameFa": "افوربیا تریگونا قرمز",
+   "aliasesFa": [],
+   "family": "Euphorbiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "کم آب بده؛ خشکی را تحمل می‌کند ولی به آب زیاد حساس است.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۵ تا ۳۰ درجه",
+   "humidity": "LOW",
+   "soilFa": "بستر کشت کاکتوس.",
+   "fertilizerFa": "یک‌بار در فصل رشد کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Pencil Cactus» (Euphorbia tirucalli) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "SNAKE",
+   "tags": [],
+   "descriptionFa": "روشنایی زیاد ولی غیرمستقیم می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Pencil Cactus",
+     "url": "https://www.aspca.org/node/5229"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از افوربیا تریگونا قرمز",
+     "url": "https://www.rezvangol.ir/how-to-care-for-red-euphorbia-trigona/"
+    }
+   ],
+   "synonyms": [
+    "Euphorbia trigona"
+   ]
+  },
+  {
+   "id": "impatiens-walleriana",
+   "scientificName": "Impatiens walleriana",
+   "nameFa": "امپیشن",
+   "aliasesFa": [],
+   "family": "Balsaminaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 540,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "پرآب است؛ خاک را مرطوب نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۶ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک باغچه، پیت‌ماس و کمی ورمی‌کمپوست.",
+   "fertilizerFa": "در فصل رشد هر دو هفته یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "سایه‌پسند است؛ دور از آفتاب مستقیم بگذار. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گیاه امپیشن (گل حنا)",
+     "url": "https://www.rezvangol.ir/how-to-maintain-the-empission-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "punica-granatum-nana",
+   "scientificName": "Punica granatum nana",
+   "nameFa": "انار زینتی",
+   "aliasesFa": [],
+   "family": "Lythraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک باغچه، پرلیت، پیت‌ماس و کوکوپیت (یا خاک آماده).",
+   "fertilizerFa": "در فصل رشد کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه ۶ تا ۸ ساعت نور غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گیاه انار زینتی",
+     "url": "https://www.rezvangol.ir/how-to-maintain-an-ornamental-pomegranate-plant/"
+    }
+   ],
+   "synonyms": [
+    "Punica granatum"
+   ]
+  },
+  {
+   "id": "echeveria",
+   "scientificName": "Echeveria spp.",
+   "nameFa": "اچوریا",
+   "aliasesFa": [
+    "ساکولنت رز",
+    "اکوریا"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم می‌خواهد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "کم آب بده؛ بگذار خاک کاملاً خشک شود.",
+   "tempMinC": null,
+   "tempNoteFa": "در دوره‌ی استراحت زمستان ۱۳ تا ۱۶ درجه",
+   "humidity": "LOW",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "حدود ۴ ساعت نور مستقیم می‌خواهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Mass.gov – Pet-safe plants (ASPCA)",
+     "url": "https://www.mass.gov/doc/pet-safe-plants-brochure-2021/download"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "oxalis-triangularis",
+   "scientificName": "Oxalis triangularis",
+   "nameFa": "اگزالیس",
+   "aliasesFa": [],
+   "family": "Oxalidaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی چند سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "مخلوط پیت‌ماس، پرلیت و خاک باغچه.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است. علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد و غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Shamrock Plant",
+     "url": "https://aspca.org/node/5368"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه اگزالیس",
+     "url": "https://www.rezvangol.ir/how-to-care-for-an-oxalis-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "aechmea-fasciata",
+   "scientificName": "Aechmea fasciata",
+   "nameFa": "ایکمیا",
+   "aliasesFa": [],
+   "family": "Bromeliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۲ درجه",
+   "humidity": "HIGH",
+   "soilFa": "مخلوط خاک‌برگ و پیت‌ماس، بدون گچ و آهک.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روشنایی کامل و غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه ایکمیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-an-echmea-plant/"
+    }
+   ],
+   "synonyms": [
+    "Billbergia rhodocyanea"
+   ]
+  },
+  {
+   "id": "alocasia-macrorrhizos",
+   "scientificName": "Alocasia macrorrhizos",
+   "nameFa": "بابا آدم",
+   "aliasesFa": [],
+   "family": "Araceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 540,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "منظم آب بده؛ هم به کم‌آبی حساس است هم به غرقابی.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گیاهان آپارتمانی مخلوط با کمپوست.",
+   "fertilizerFa": "در فصل رشد (بهار و تابستان) کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است. علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.",
+   "difficulty": null,
+   "art": "MONSTERA",
+   "tags": [
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "نور ملایم و غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Alocasia",
+     "url": "https://www.aspca.org/node/4563"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه بابا آدم",
+     "url": "https://www.rezvangol.ir/how-to-care-for-baba-adam-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "dracaena-sanderiana",
+   "scientificName": "Dracaena sanderiana",
+   "nameFa": "بامبو",
+   "aliasesFa": [],
+   "family": "Asparagaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "به خشکی حساس است؛ منظم آب بده و در تابستان هر روز سر بزن.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۳۰ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک با زهکش مناسب و مغذی.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، بی‌اشتهایی.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "روزانه ۶ تا ۸ ساعت نور غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Dracaena (Ribbon Plant)",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/dracaena"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه بامبو",
+     "url": "https://www.rezvangol.ir/how-to-maintain-a-bamboo-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "philodendron-bipinnatifidum",
+   "scientificName": "Philodendron bipinnatifidum",
+   "nameFa": "برگ انجیری",
+   "aliasesFa": [],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک سبک همراه با کمپوست.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است. علائم: سوزش و تورم دهان، آب‌ریزش دهان، استفراغ.",
+   "difficulty": null,
+   "art": "MONSTERA",
+   "tags": [],
+   "descriptionFa": "نور متوسط و غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Lacy Tree Philodendron",
+     "url": "https://www.aspca.org/node/5066"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از  گیاه برگ انجیری",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-برگ-انجیری/"
+    }
+   ],
+   "synonyms": [
+    "Philodendron selloum",
+    "Thaumatophyllum bipinnatifidum"
+   ]
+  },
+  {
+   "id": "ficus-binnendijkii-alii",
+   "scientificName": "Ficus binnendijkii 'Alii'",
+   "nameFa": "برگ بیدی",
+   "aliasesFa": [],
+   "family": "Moraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "به خشکی حساس است؛ منظم آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گیاهان آپارتمانی.",
+   "fertilizerFa": "هر دو ماه یک‌بار کود تقویتی با دوز توصیه‌شده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Weeping Fig» (Ficus sp.) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور فراوان ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Weeping Fig",
+     "url": "https://www.aspca.org/node/5512"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه برگ بیدی",
+     "url": "https://www.rezvangol.ir/how-to-maintain-a-beedy-leaf-plant/"
+    }
+   ],
+   "synonyms": [
+    "Ficus binnendijkii",
+    "Ficus maclellandii 'Alii'"
+   ]
+  },
+  {
+   "id": "euphorbia-pulcherrima",
+   "scientificName": "Euphorbia pulcherrima",
+   "nameFa": "بنت قنسول",
+   "aliasesFa": [],
+   "family": "Euphorbiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "پیت‌ماس، خاک باغچه، کمپوست و ماسه به نسبت مساوی.",
+   "fertilizerFa": "در فصل رشد هر دو تا چهار هفته یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Poinsettia",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/poinsettia"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گیاه بنت قنسول",
+     "url": "https://www.rezvangol.ir/how-to-maintain-the-bent-qansoul-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "exacum-affine",
+   "scientificName": "Exacum affine",
+   "nameFa": "بنفشه",
+   "aliasesFa": [],
+   "family": "Gentianaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "به خشکی حساس است؛ منظم آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۴ تا ۱۳ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک باغچه همراه با کود دامی.",
+   "fertilizerFa": "کود را به‌صورت سرک بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "روزانه ۶ تا ۸ ساعت آفتاب کامل می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Persian Violet",
+     "url": "https://www.aspca.org/node/5238"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گل بنفشه",
+     "url": "https://www.rezvangol.ir/how-to-maintain-violet-flowers/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "saintpaulia",
+   "scientificName": "Saintpaulia ionantha",
+   "nameFa": "بنفشه آفریقایی",
+   "aliasesFa": [
+    "بنفشه"
+   ],
+   "family": "Gesneriaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "از زیر گلدان آب بده با آب ولرم؛ خاک را مرطوب نگه دار و بگذار سطحش بین دو آب‌دهی خشک شود.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور روشن بدون آفتاب مستقیم.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – African Violet",
+     "url": "https://www.aspca.org/node/4560"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه بنفشه آفریقایی",
+     "url": "https://www.rezvangol.ir/how-to-care-for-the-african-violet-plant/"
+    }
+   ],
+   "synonyms": [
+    "Streptocarpus ionanthus",
+    "Saintpaulia ionantha"
+   ]
+  },
+  {
+   "id": "begonia",
+   "scientificName": "Begonia spp.",
+   "nameFa": "بگونیا",
+   "aliasesFa": [
+    "بگونیا رکس",
+    "بگونیا"
+   ],
+   "family": "Begoniaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود؛ هنگام گل دادن بیشتر آب بده ولی خاک خیس نماند.",
+   "tempMinC": null,
+   "tempNoteFa": "خنک تا معمولی",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (اگزالات کلسیم محلول؛ ریشه‌ها از همه سمی‌ترند).",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور روشن بدون آفتاب مستقیم.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه بگونیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-begonia-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "billbergia-nutans",
+   "scientificName": "Billbergia nutans",
+   "nameFa": "بیلبرجیا",
+   "aliasesFa": [],
+   "family": "Bromeliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی چند سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "مخلوط پیت‌ماس، پرلیت و خاک باغچه.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد و غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه بیلبرجیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-billbergia-plants/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "tillandsia",
+   "scientificName": "Tillandsia",
+   "nameFa": "تیلاندسیا",
+   "aliasesFa": [],
+   "family": "Bromeliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "گیاه را چند دقیقه در آب غوطه‌ور کن، بعد بگذار کاملاً خشک شود.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "بدون خاک هم رشد می‌کند.",
+   "fertilizerFa": "نیاز کودی خیلی کمی دارد.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه ۴ تا ۶ ساعت روشنایی می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه تیلاندسیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-tillandsia-plants/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "coleus-scutellarioides",
+   "scientificName": "Coleus scutellarioides",
+   "nameFa": "حسن یوسف",
+   "aliasesFa": [],
+   "family": "Lamiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را کمی نم‌دار نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۵ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "مخلوط خاک‌برگ، خاک باغچه و کمپوست.",
+   "fertilizerFa": "در فصل رشد ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Coleus» (Coleus ampoinicus) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روشنایی غیرمستقیم می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Coleus",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/coleus"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل حسن یوسف در منزل",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-حسن-یوسف/"
+    }
+   ],
+   "synonyms": [
+    "Plectranthus scutellarioides",
+    "Solenostemon scutellarioides"
+   ]
+  },
+  {
+   "id": "hibiscus-rosa-sinensis",
+   "scientificName": "Hibiscus rosa-sinensis",
+   "nameFa": "ختمی ژاپنی",
+   "aliasesFa": [],
+   "family": "Malvaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۳۰ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک غنی از ماده‌ی آلی با زهکش خوب.",
+   "fertilizerFa": "در تابستان هر یک تا دو ماه یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نورپسند است؛ نور مستقیم و کامل می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Hibiscus / Rose of China",
+     "url": "https://www.aspca.org/node/4988"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از ختمی ژاپنی",
+     "url": "https://www.rezvangol.ir/معرفی-گیاه-ختمی-ژاپنی/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "chrysanthemum-morifolium",
+   "scientificName": "Chrysanthemum morifolium",
+   "nameFa": "داوودی",
+   "aliasesFa": [],
+   "family": "Asteraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک را کمی نم‌دار نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۵ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک لوم و شن، یا خاک باغچه، خاک‌برگ و کود دامی به نسبت مساوی.",
+   "fertilizerFa": "در فصل رشد کود ازت و پتاسیم بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه دست‌کم ۶ ساعت روشنایی کامل می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Chrysanthemum",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chrysanthemum"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل داوودی",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-داوودی/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "dracaena-marginata",
+   "scientificName": "Dracaena marginata",
+   "nameFa": "دراسنا مارژیناتا",
+   "aliasesFa": [
+    "دراسنا",
+    "درخت اژدها"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 270,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود، بعد آب بده.",
+   "tempMinC": 10,
+   "tempNoteFa": "تا ۱۰ درجه را تحمل می‌کند",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای حیوانات خانگی سمی است.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "LOW_LIGHT",
+    "BEGINNER"
+   ],
+   "descriptionFa": "مثل بقیه‌ی دراسناها نور روشن غیرمستقیم را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    }
+   ],
+   "synonyms": [
+    "Dracaena reflexa",
+    "Dracaena cincta"
+   ]
+  },
+  {
+   "id": "dracaena-fragrans",
+   "scientificName": "Dracaena fragrans",
+   "nameFa": "دراسنا ماساژانگه",
+   "aliasesFa": [
+    "دراسنا",
+    "ماساژانگه",
+    "برزیلی",
+    "پله موآ"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 270,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود، بعد آب بده.",
+   "tempMinC": 10,
+   "tempNoteFa": "تا ۱۰ درجه را تحمل می‌کند",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (ساپونین). علائم: استفراغ، بی‌حالی، بی‌اشتهایی، آب‌ریزش دهان.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "LOW_LIGHT",
+    "BEGINNER"
+   ],
+   "descriptionFa": "نور روشن بدون آفتاب مستقیم بهترین است ولی نور کم را هم تحمل می‌کند.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – Corn Plant",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/corn-plant"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه پله موآ",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-پله-موآ/"
+    }
+   ],
+   "synonyms": [
+    "Dracaena deremensis"
+   ]
+  },
+  {
+   "id": "dracaena-fragrans-compacta",
+   "scientificName": "Dracaena fragrans 'Compacta'",
+   "nameFa": "دراسینا کامپکت",
+   "aliasesFa": [],
+   "family": "Asparagaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۴ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک معمولی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، بی‌اشتهایی.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "نور متوسط و غیرمستقیم می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Corn Plant",
+     "url": "https://www.aspca.org/node/4796"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه دراسینا کامپکت",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-دراسینا-کامپکت/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "citrus-japonica",
+   "scientificName": "Citrus japonica",
+   "nameFa": "درخت کامکوات",
+   "aliasesFa": [],
+   "family": "Rutaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک را کمی نم‌دار نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک اسیدی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Calamondin Orange» (Citrus mitis) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه ۶ تا ۷ ساعت آفتاب مستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Calamondin Orange",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calamondin-orange"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از درخت کامکوات",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-kumquat-tree/"
+    }
+   ],
+   "synonyms": [
+    "Fortunella japonica",
+    "Fortunella margarita",
+    "Citrus margarita"
+   ]
+  },
+  {
+   "id": "dieffenbachia",
+   "scientificName": "Dieffenbachia seguine",
+   "nameFa": "دیفن‌باخیا",
+   "aliasesFa": [
+    "دیفن باخیا",
+    "دیفن کاملیا"
+   ],
+   "family": "Araceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 810,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "در فصل رشد آب متوسط، در زمستان کم.",
+   "tempMinC": 16,
+   "tempNoteFa": "بالای ۱۶ درجه؛ جای گرم و مرطوب",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای حیوانات خانگی سمی است. شیره‌ی گیاه پوست را هم تحریک می‌کند.",
+   "difficulty": 2,
+   "art": "MONSTERA",
+   "tags": [
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "تابستان سایه‌ی روشن و زمستان نور بیشتر. هنگام هرس دستکش بپوش.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه دیفن باخیا",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-دیفن-باخیا/"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه دیفن کاملیا",
+     "url": "https://www.rezvangol.ir/how-to-maintain-daphne-camellia-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "zamioculcas-zamiifolia",
+   "scientificName": "Zamioculcas zamiifolia",
+   "nameFa": "زامیفولیا",
+   "aliasesFa": [
+    "زامی",
+    "ZZ"
+   ],
+   "family": "Araceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 540,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "CUSTOM",
+   "waterDaysSummer": 15,
+   "waterDaysWinter": 30,
+   "waterRuleFa": "فقط وقتی خاک کاملاً خشک شد آب بده؛ تابستان حدود دو بار در ماه، زمستان حدود ماهی یک بار. ماندن آب در گلدان را تحمل نمی‌کند.",
+   "tempMinC": 16,
+   "tempNoteFa": "زیر ۱۶ درجه به داخل خانه بیاورش",
+   "humidity": null,
+   "soilFa": "خاک گلدانی زهکش‌دار",
+   "fertilizerFa": null,
+   "propagationFa": "تقسیم بوته یا قلمه‌ی برگ",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمیت متوسط دارد (اگزالات کلسیم در برگ). علائم در صورت خوردن زیاد: اسهال، استفراغ.",
+   "difficulty": null,
+   "art": "ZZ",
+   "tags": [
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "بهترین رشد در نور غیرمستقیم روشن؛ آفتاب مستقیم برگ‌ها را می‌سوزاند.",
+   "problems": [
+    {
+     "symptomFa": "حشره‌ی شپشک",
+     "causeFa": "آفت",
+     "fixFa": "برگ و ساقه را بازبینی و آلودگی را پاک کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "NC State Extension – Zamioculcas zamiifolia",
+     "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/common-name/zz-plant/"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه زامیفولیا",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-زامیفولیا/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "tradescantia-spathacea",
+   "scientificName": "Tradescantia spathacea",
+   "nameFa": "زیپلین",
+   "aliasesFa": [],
+   "family": "Commelinaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۳۰ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گیاهان آپارتمانی با پرلیت و پیت‌ماس.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه ۶ تا ۸ ساعت روشنایی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه زیپلین (گیاه گهواره موسی)",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-zeppelin-plant/"
+    }
+   ],
+   "synonyms": [
+    "Rhoeo spathacea",
+    "Rhoeo discolor"
+   ]
+  },
+  {
+   "id": "dracaena-trifasciata",
+   "scientificName": "Dracaena trifasciata",
+   "nameFa": "سانسوریا",
+   "aliasesFa": [
+    "زبان مادرشوهر",
+    "شمشیری",
+    "Sansevieria"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 270,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار بیشتر خاک خشک شود، بعد آب بده. در زمستان آب کمتری لازم دارد.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک زهکش‌دار",
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (ساپونین). علائم: حالت تهوع، استفراغ، اسهال.",
+   "difficulty": 2,
+   "art": "SNAKE",
+   "tags": [
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "نور کم را تحمل می‌کند و در نور روشن هم خوب رشد می‌کند. خاک زهکش‌دار لازم دارد و باید بین دو آب‌دهی بیشتر خاکش خشک شود.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – Snake Plant",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/snake-plant"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گل سانسوریا",
+     "url": "https://www.rezvangol.ir/how-to-maintain-sansoria-plant/"
+    }
+   ],
+   "synonyms": [
+    "Sansevieria trifasciata"
+   ]
+  },
+  {
+   "id": "sedum-rubrotinctum",
+   "scientificName": "Sedum rubrotinctum",
+   "nameFa": "سدوم غوره ای",
+   "aliasesFa": [],
+   "family": "Crassulaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی چند سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۱ تا ۳۵ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه حدود ۴ ساعت روشنایی کامل می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از سدوم غوره ای",
+     "url": "https://www.rezvangol.ir/how-to-care-for-sodoma-goreyi/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "sedum-morganianum",
+   "scientificName": "Sedum morganianum",
+   "nameFa": "سدوم مورگانیوم",
+   "aliasesFa": [],
+   "family": "Crassulaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی ۳ تا ۴ سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۰ تا ۲۵ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "POTHOS",
+   "tags": [],
+   "descriptionFa": "روزانه دست‌کم ۴ ساعت روشنایی کامل می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از سدوم مورگانیوم",
+     "url": "https://www.rezvangol.ir/how-to-care-for-sedum-morganium/"
+    }
+   ],
+   "synonyms": [
+    "Sedum burrito"
+   ]
+  },
+  {
+   "id": "nephrolepis-exaltata",
+   "scientificName": "Nephrolepis exaltata",
+   "nameFa": "سرخس بوستون",
+   "aliasesFa": [
+    "سرخس",
+    "سرخس شمشیری"
+   ],
+   "family": "Nephrolepidaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار سطح خاک خشک شود ولی ریشه‌ها خشک نشوند.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": "در فصل رشد تغذیه کن.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "هوای مرطوب لازم دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "ASPCA – Boston Fern",
+     "url": "https://www.aspca.org/node/4659"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از سرخس بوستون",
+     "url": "https://www.rezvangol.ir/how-to-care-for-boston-ferns/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "platycerium-bifurcatum",
+   "scientificName": "Platycerium bifurcatum",
+   "nameFa": "سرخس شاخ گوزنی",
+   "aliasesFa": [],
+   "family": "Polypodiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی بستر نسبتاً خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۳۰ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "بستر سبک و متخلخل.",
+   "fertilizerFa": "در فصل رشد کود متعادل، به اندازه‌ی سن گیاه.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور زیاد و غیرمستقیم می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Common Staghorn Fern",
+     "url": "https://www.aspca.org/node/4785"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه سرخس شاخ گوزنی",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-staghorn-fern/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "senecio-candicans-angel-wings",
+   "scientificName": "Senecio candicans 'Angel Wings'",
+   "nameFa": "سنکیو بال فرشته",
+   "aliasesFa": [],
+   "family": "Asteraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی ۳ سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۴ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "POTHOS",
+   "tags": [],
+   "descriptionFa": "روزانه ۷ تا ۸ ساعت روشنایی کامل ولی فیلترشده می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از سنکیو بال فرشته",
+     "url": "https://www.rezvangol.ir/how-to-care-for-angel-wing-senkyo/"
+    }
+   ],
+   "synonyms": [
+    "Senecio candicans"
+   ]
+  },
+  {
+   "id": "cissus-rhombifolia",
+   "scientificName": "Cissus rhombifolia",
+   "nameFa": "سیسوس",
+   "aliasesFa": [],
+   "family": "Vitaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۵ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "مخلوط پیت‌ماس، پرلیت و کوکوپیت.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "POTHOS",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور متوسط و غیرمستقیم می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Grape Ivy",
+     "url": "https://www.aspca.org/node/4957"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه سیسوس",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-cissus-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "syngonium-podophyllum",
+   "scientificName": "Syngonium podophyllum",
+   "nameFa": "سینگونیوم",
+   "aliasesFa": [
+    "برگ پیکانی"
+   ],
+   "family": "Araceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 270,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "منبع اختصاصی برای آب‌دهی پیدا نشد؛ قاعده‌ی عمومی: وقتی خاک تا بند اول انگشت خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای حیوانات خانگی سمی است.",
+   "difficulty": null,
+   "art": "POTHOS",
+   "tags": [
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "رطوبت متوسط تا بالا را می‌پسندد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل سینگونیوم",
+     "url": "https://www.rezvangol.ir/how-to-care-for-syngonium-flowers/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "cycas-revoluta",
+   "scientificName": "Cycas revoluta",
+   "nameFa": "سیکاس",
+   "aliasesFa": [],
+   "family": "Cycadaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده؛ نگذار خاک خیس بماند.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک‌برگ، ماسه و رس با مقدار زیادی ماده‌ی آلی.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است. این گیاه می‌تواند به کبد آسیب جدی بزند و حتی کشنده باشد؛ دور از دسترس حیوانات بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Sago Palm",
+     "url": "https://www.aspca.org/node/5350"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گیاه سیکاس",
+     "url": "https://www.rezvangol.ir/how-to-maintain-a-cycad-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "cyclamen-persicum",
+   "scientificName": "Cyclamen persicum",
+   "nameFa": "سیکلامن",
+   "aliasesFa": [
+    "نگونسار",
+    "سیکلمه"
+   ],
+   "family": "Primulaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2150,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "فقط وقتی خاک خشک شد، از لبه یا زیر گلدان آب بده؛ روی طوقه آب نریز تا غده نپوسد.",
+   "tempMinC": null,
+   "tempNoteFa": "خنکی حدود ۱۸ درجه را دوست دارد",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک غنی و زهکش‌دار",
+   "fertilizerFa": null,
+   "propagationFa": "بذر تازه یا تقسیم غده (تقسیم دشوار است)",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (ساپونین تری‌ترپنوئیدی). علائم: آب‌ریزش دهان، استفراغ، اسهال؛ خوردن مقدار زیاد غده خطر جدی دارد.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "در تابستان به خواب می‌رود و برای گل دادن دوباره به دوره‌ی استراحت خشک نیاز دارد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن و ریختن برگ‌ها در تابستان",
+     "causeFa": "خواب تابستانه‌ی طبیعی",
+     "fixFa": "آب را کم کن"
+    },
+    {
+     "symptomFa": "پوسیدگی غده",
+     "causeFa": "آب زیاد",
+     "fixFa": "آب‌دهی را کم کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "NC State Extension – Cyclamen persicum",
+     "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum"
+    },
+    {
+     "title": "ASPCA – Cyclamen",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cyclamen"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گیاه سیکلامن",
+     "url": "https://www.rezvangol.ir/how-to-maintain-the-cyclamen-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "chamaedorea-elegans",
+   "scientificName": "Chamaedorea elegans",
+   "nameFa": "شامادورا",
+   "aliasesFa": [
+    "نخل سالنی",
+    "نخل پارلور",
+    "نخل شامادورا"
+   ],
+   "family": "Arecaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 270,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "در فصل رشد خاک را به‌طور یکنواخت مرطوب نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": 2,
+   "art": "GRASS",
+   "tags": [
+    "LOW_LIGHT",
+    "PET_SAFE"
+   ],
+   "descriptionFa": "در هوای خشک نوک برگ‌هایش خشک می‌شود.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – Parlor Palm",
+     "url": "https://aspca.org/node/5217"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از نخل شامادورا",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-شامادورا/"
+    }
+   ],
+   "synonyms": [
+    "Neanthe bella"
+   ]
+  },
+  {
+   "id": "schefflera-arboricola",
+   "scientificName": "Schefflera arboricola",
+   "nameFa": "شفلرا",
+   "aliasesFa": [
+    "چتری",
+    "شفلرا کوتاه"
+   ],
+   "family": "Araliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود؛ در زمستان کمتر آب بده.",
+   "tempMinC": 13,
+   "tempNoteFa": "بالای ۱۳ درجه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (کریستال اگزالات کلسیم). علائم: سوزش دهان، آب‌ریزش دهان، استفراغ.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور روشن را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – Schefflera",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/Schefflera"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه شفلرا",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-شفلرا/"
+    }
+   ],
+   "synonyms": [
+    "Heptapleurum arboricola"
+   ]
+  },
+  {
+   "id": "pelargonium",
+   "scientificName": "Pelargonium × hortorum",
+   "nameFa": "شمعدانی",
+   "aliasesFa": [
+    "شمعدانی",
+    "پلارگونیوم"
+   ],
+   "family": "Geraniaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم می‌خواهد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "در گلدان بگذار خاک بین دو آب‌دهی خشک شود.",
+   "tempMinC": null,
+   "tempNoteFa": "بعد از سرمای آخر به بیرون ببر؛ زمستان داخل خانه",
+   "humidity": null,
+   "soilFa": "خاک زهکش‌دار؛ تهویه‌ی خوب برای جلوگیری از بیماری‌های قارچی",
+   "fertilizerFa": null,
+   "propagationFa": "قلمه‌ی ساقه در تابستان یا بذر",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (ژرانیول و لینالول). علائم: استفراغ، بی‌اشتهایی، بی‌حالی، التهاب پوست. گربه‌ها حساس‌ترند.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "آفتاب کامل (۶ ساعت یا بیشتر نور مستقیم) می‌خواهد.",
+   "problems": [
+    {
+     "symptomFa": "کرم برگ‌خوار، کنه‌ی تارتن، شپشک آردی",
+     "causeFa": "آفت",
+     "fixFa": "بازبینی منظم"
+    },
+    {
+     "symptomFa": "بیماری‌های قارچی و باکتریایی",
+     "causeFa": "تهویه‌ی کم",
+     "fixFa": "تهویه‌ی خوب"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "NC State Extension – Pelargonium × hortorum",
+     "url": "https://plants.ces.ncsu.edu/plants/pelargonium-hortorum/"
+    },
+    {
+     "title": "ASPCA – Geranium",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/geranium"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه شمعدانی",
+     "url": "https://www.rezvangol.ir/how-to-maintain-a-geranium-plant/"
+    }
+   ],
+   "synonyms": [
+    "Pelargonium × hortorum"
+   ]
+  },
+  {
+   "id": "hedera-helix",
+   "scientificName": "Hedera helix",
+   "nameFa": "عشقه",
+   "aliasesFa": [
+    "پیچ عشقه",
+    "پیچک انگلیسی",
+    "پاپیتال"
+   ],
+   "family": "Araliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "در فصل رشد آب متوسط، در زمستان کم.",
+   "tempMinC": null,
+   "tempNoteFa": "در زمستان دوره‌ی استراحت خنک (حدود ۱۰ درجه) را دوست دارد",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (ساپونین هدراژنین). علائم: استفراغ، درد شکم، آب‌ریزش دهان، اسهال.",
+   "difficulty": 2,
+   "art": "POTHOS",
+   "tags": [],
+   "descriptionFa": "زمستان نور روشن و تابستان بدون آفتاب مستقیم.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – English Ivy",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/english-ivy"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از پاپیتال (هدرا)",
+     "url": "https://www.rezvangol.ir/how-to-care-for-papital/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "synadenium-grantii",
+   "scientificName": "Synadenium grantii",
+   "nameFa": "فردوس",
+   "aliasesFa": [],
+   "family": "Euphorbiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک کاملاً خشک شود، بعد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۹ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک باغچه، کوکوپیت، ماسه و پرلیت.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Pencil Cactus» (Euphorbia tirucalli) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روشنایی کامل و غیرمستقیم می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Pencil Cactus",
+     "url": "https://www.aspca.org/node/5229"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل فردوس",
+     "url": "https://www.rezvangol.ir/how-to-care-for-ferdows-flower/"
+    }
+   ],
+   "synonyms": [
+    "Euphorbia umbellata"
+   ]
+  },
+  {
+   "id": "capsicum-annuum",
+   "scientificName": "Capsicum annuum",
+   "nameFa": "فلفل زینتی",
+   "aliasesFa": [],
+   "family": "Solanaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را نمناک نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۲ تا ۳۰ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک سبک با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه دست‌کم ۴ ساعت آفتاب مستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه فلفل زینتی",
+     "url": "https://www.rezvangol.ir/how-to-maintain-an-ornamental-pepper-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "fuchsia",
+   "scientificName": "Fuchsia",
+   "nameFa": "فوشیا",
+   "aliasesFa": [],
+   "family": "Onagraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "نیاز آبی بسته به گونه فرق می‌کند؛ قبل از آب دادن خاک را لمس کن.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "مخلوط کوکوپیت، ورمی‌کمپوست، ماسه و پیت‌ماس.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور زیاد و غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Ladies Ear Drops",
+     "url": "https://www.aspca.org/node/5067"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل فوشیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-fuchsia-flowers/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "fittonia",
+   "scientificName": "Fittonia albivenis",
+   "nameFa": "فیتونیا",
+   "aliasesFa": [
+    "گیاه عصبی"
+   ],
+   "family": "Acanthaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 810,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را مرطوب نگه دار و با آب ولرم آب بده؛ در زمستان کمتر.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "سایه‌ی روشن و رطوبت بالا؛ در تراریوم بهترین رشد را دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – Nerve Plant",
+     "url": "https://www.aspca.org/node/5184"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه فیتونیا",
+     "url": "https://www.rezvangol.ir/how-to-maintain-fitonia-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "philodendron-hederaceum",
+   "scientificName": "Philodendron hederaceum",
+   "nameFa": "فیلودندرون برگ‌قلبی",
+   "aliasesFa": [
+    "فیلودندرون",
+    "فیلو"
+   ],
+   "family": "Araceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 270,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود، بعد آب بده.",
+   "tempMinC": 13,
+   "tempNoteFa": "بالای ۱۳ درجه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (اگزالات کلسیم نامحلول). علائم: سوزش دهان، آب‌ریزش دهان، استفراغ.",
+   "difficulty": 1,
+   "art": "POTHOS",
+   "tags": [
+    "LOW_LIGHT",
+    "BEGINNER"
+   ],
+   "descriptionFa": "نور روشن بدون آفتاب مستقیم را دوست دارد ولی در نور کم هم دوام می‌آورد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از فیلودندرون",
+     "url": "https://www.rezvangol.ir/how-to-care-for-philodendron/"
+    }
+   ],
+   "synonyms": [
+    "Philodendron scandens",
+    "Philodendron oxycardium"
+   ]
+  },
+  {
+   "id": "ficus-elastica",
+   "scientificName": "Ficus elastica",
+   "nameFa": "فیکوس الاستیکا",
+   "aliasesFa": [
+    "انجیر لاستیکی",
+    "فیکوس برگ‌پهن"
+   ],
+   "family": "Moraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود، بعد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمولی تا گرم",
+   "humidity": null,
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "جنس فیکوس برای سگ و گربه سمی است (آنزیم فیسین و فیکوزین). علائم: تحریک دستگاه گوارش و پوست.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "تا حدود ۴ ساعت نور مستقیم را تحمل می‌کند. برگ‌هایش را تمیز نگه دار.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "ASPCA – Fig (Ficus)",
+     "url": "https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/fig"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "ficus-benjamina",
+   "scientificName": "Ficus benjamina",
+   "nameFa": "فیکوس بنجامین",
+   "aliasesFa": [
+    "بنجامین",
+    "انجیر مجنون",
+    "فیکوس"
+   ],
+   "family": "Moraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود، بعد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": null,
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (فیسین و فیکوزین). علائم: تحریک دستگاه گوارش و پوست.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور متوسط تا چند ساعت نور مستقیم را می‌پسندد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "ASPCA – Fig (Ficus benjamina)",
+     "url": "https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/fig"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه فیکوس",
+     "url": "https://www.rezvangol.ir/introduction-of-ficus-plant/"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه فیکوس بنجامین",
+     "url": "https://www.rezvangol.ir/how-to-care-for-benjamin/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "ficus-lyrata",
+   "scientificName": "Ficus lyrata",
+   "nameFa": "فیکوس لیراتا",
+   "aliasesFa": [
+    "فیکوس ویولونی",
+    "لیراتا"
+   ],
+   "family": "Moraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود، بعد آب بده. به آب‌دهی نامنظم حساس است.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": null,
+   "soilFa": null,
+   "fertilizerFa": "به تغذیه‌ی منظم نیاز دارد.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "جنس فیکوس برای سگ و گربه سمی است (فیسین و فیکوزین).",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "به جابه‌جایی و آب‌دهی نامنظم حساس است؛ جای ثابت به آن بده.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "ASPCA – Weeping Fig (Ficus sp.)",
+     "url": "https://www.aspca.org/node/5512"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از فیکوس لیراتا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-ficus-lyrata/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "rhapis-excelsa",
+   "scientificName": "Rhapis excelsa",
+   "nameFa": "لیدی پالم",
+   "aliasesFa": [],
+   "family": "Arecaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی چند سانتی‌متر بالای خاک خشک شد، کامل آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۷ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک سبک، متخلخل و با زهکش خوب.",
+   "fertilizerFa": "در دوره‌ی رشد کود کامل به مقدار متعادل بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور زیاد ولی فیلترشده می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Lady Palm",
+     "url": "https://www.aspca.org/node/5070"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه لیدی پالم",
+     "url": "https://www.rezvangol.ir/how-to-care-for-the-lady-palm/"
+    }
+   ],
+   "synonyms": [
+    "Rhapis flabelliformis"
+   ]
+  },
+  {
+   "id": "maranta-leuconeura",
+   "scientificName": "Maranta leuconeura",
+   "nameFa": "مارانتا",
+   "aliasesFa": [
+    "گیاه دعا",
+    "مارانتا"
+   ],
+   "family": "Marantaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 810,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "در فصل رشد مرطوب نگه دار، در دوره‌ی استراحت کمی خشک‌تر.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول و ثابت",
+   "humidity": null,
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "UConn آن را در فهرست گیاهان بی‌خطر آورده، ولی تأیید قطعی ASPCA برای حیوانات خانگی پیدا نشد. احتیاط کن.",
+   "difficulty": null,
+   "art": "MONSTERA",
+   "tags": [
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "دمای ثابت را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "UConn Extension – Houseplants: safe and poisonous varieties",
+     "url": "https://homegarden.cahnr.uconn.edu/wp-content/uploads/sites/3479/2022/08/Houseplants-Safe-and-Poisonous-Varieties.pdf"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "asparagus-densiflorus",
+   "scientificName": "Asparagus densiflorus",
+   "nameFa": "مارچوبه زینتی",
+   "aliasesFa": [
+    "آسپاراگوس",
+    "سرخس مارچوبه",
+    "شویدی دم روباهی"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "در فصل رشد آب متوسط، در زمستان کم.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "MEDIUM",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است. خوردن میوه: استفراغ، درد شکم، اسهال؛ تماس مکرر: التهاب پوست.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "نور روشن یا سایه‌ی روشن.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – Asparagus Fern",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/asparagus-fern"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از شویدی دم روباهی",
+     "url": "https://www.rezvangol.ir/how-to-care-for-foxtail-millet/"
+    }
+   ],
+   "synonyms": [
+    "Asparagus aethiopicus",
+    "Protasparagus densiflorus"
+   ]
+  },
+  {
+   "id": "euphorbia-milii",
+   "scientificName": "Euphorbia milii",
+   "nameFa": "مرجان",
+   "aliasesFa": [],
+   "family": "Euphorbiaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "به اندازه آب بده؛ هم به آب زیاد حساس است هم به کم‌آبی.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۵ درجه",
+   "humidity": null,
+   "soilFa": "خاک سبک، غنی از ماده‌ی آلی و با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد هر دو هفته یک‌بار کود مایع بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Pencil Cactus» (Euphorbia tirucalli) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد و آفتاب مستقیم می‌خواهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Pencil Cactus",
+     "url": "https://www.aspca.org/node/5229"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل مرجان",
+     "url": "https://www.rezvangol.ir/how-to-care-for-coral-flowers-new/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "musa-acuminata-dwarf-cavendish",
+   "scientificName": "Musa acuminata 'Dwarf Cavendish'",
+   "nameFa": "موز کاوندیش کوتوله",
+   "aliasesFa": [],
+   "family": "Musaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "به خشکی حساس است؛ خاک را مرطوب نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۶ تا ۳۰ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک خنثی تا کمی اسیدی: کوکوپیت، پیت‌ماس و پرلیت.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "روزانه دست‌کم ۶ ساعت روشنایی مستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Edible Banana",
+     "url": "https://www.aspca.org/node/4859"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از موز کاوندیش کوتوله",
+     "url": "https://www.rezvangol.ir/how-to-care-for-dwarf-cavendish-bananas/"
+    }
+   ],
+   "synonyms": [
+    "Musa acuminata",
+    "Musa × paradisiaca"
+   ]
+  },
+  {
+   "id": "monstera-deliciosa",
+   "scientificName": "Monstera deliciosa",
+   "nameFa": "مونسترا",
+   "aliasesFa": [
+    "برگ انجیری",
+    "فیلودندرون برگ‌بریده",
+    "انجیری مونسترا"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 270,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود، بعد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": null,
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (اگزالات کلسیم نامحلول). علائم: سوزش دهان و لب، آب‌ریزش دهان، استفراغ، سختی بلع.",
+   "difficulty": null,
+   "art": "MONSTERA",
+   "tags": [],
+   "descriptionFa": "نور کم را تحمل می‌کند ولی بهترین رشدش در نور متوسط است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "ASPCA – Cutleaf Philodendron",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/cutleaf-philodendron"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری برگ انجیری مونسترا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-monstera-fig-leaves/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "ficus-natalensis",
+   "scientificName": "Ficus natalensis",
+   "nameFa": "ناتال",
+   "aliasesFa": [],
+   "family": "Moraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۷ تا ۲۶ درجه",
+   "humidity": "HIGH",
+   "soilFa": "پیت‌ماس، پرلیت و خاک باغچه.",
+   "fertilizerFa": "کود مایع یا کود آهسته‌رها بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Weeping Fig» (Ficus sp.) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور متوسط و غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Weeping Fig",
+     "url": "https://www.aspca.org/node/5512"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه ناتال",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-natal-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "beaucarnea-recurvata",
+   "scientificName": "Beaucarnea recurvata",
+   "nameFa": "نخل دم‌اسبی",
+   "aliasesFa": [
+    "بوکارنه‌آ",
+    "پای فیل",
+    "لیندا"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم می‌خواهد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "تابستان عمیق آب بده و بگذار خاک خشک شود؛ زمستان آب را خیلی کم کن.",
+   "tempMinC": 10,
+   "tempNoteFa": "تا ۱۰ درجه را تحمل می‌کند",
+   "humidity": "LOW",
+   "soilFa": "خاک کاکتوس و گیاهان گوشتی",
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای حیوانات خانگی غیرسمی است.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "کنار پنجره‌ی آفتابی بگذار؛ هوای خشک خانه‌ی گرم‌شده را تحمل می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "شپشک آردی، شپشک، کنه‌ی تارتن",
+     "causeFa": "آفت",
+     "fixFa": "بازبینی منظم"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "NC State Extension – Beaucarnea recurvata",
+     "url": "https://plants.ces.ncsu.edu/plants/beaucarnea-recurvata/common-name/elephant-foot-tree/"
+    },
+    {
+     "title": "Mass.gov – Pet-safe plants (ASPCA)",
+     "url": "https://www.mass.gov/doc/pet-safe-plants-brochure-2021/download"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گیاه لیندا",
+     "url": "https://www.rezvangol.ir/how-to-maintain-a-linda-plant/"
+    }
+   ],
+   "synonyms": [
+    "Nolina recurvata"
+   ]
+  },
+  {
+   "id": "pachypodium-lamerei",
+   "scientificName": "Pachypodium lamerei",
+   "nameFa": "نخل ماداگاسکار",
+   "aliasesFa": [],
+   "family": "Apocynaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۴ تا ۲۸ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "ورمی‌کمپوست، پیت‌ماس، ماسه و پوشال برنج.",
+   "fertilizerFa": "در فصل رشد هر دو هفته و در فصل سرما ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "روزانه دست‌کم ۵ تا ۶ ساعت روشنایی می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری نخل ماداگاسکار",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-madagascar-palm/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "cyperus-alternifolius",
+   "scientificName": "Cyperus alternifolius",
+   "nameFa": "نخل مرداب",
+   "aliasesFa": [],
+   "family": "Cyperaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "گیاه نیمه‌آبزی است؛ خاکش همیشه خیس بماند.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۰ تا ۲۲ درجه",
+   "humidity": "HIGH",
+   "soilFa": "مخلوط پیت‌ماس، ماسه و لوم.",
+   "fertilizerFa": "در فصل رشد هر دو هفته یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از نخل مرداب",
+     "url": "https://www.rezvangol.ir/how-to-care-for-the-swamp-palm/"
+    }
+   ],
+   "synonyms": [
+    "Cyperus involucratus"
+   ]
+  },
+  {
+   "id": "ravenala",
+   "scientificName": "Ravenala",
+   "nameFa": "نخل مسافر",
+   "aliasesFa": [],
+   "family": "Strelitziaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "آب کافی می‌خواهد؛ وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۵ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک سبک با زهکش مناسب.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی بدون تابش مستقیم می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری نخل مسافر",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-travelers-palm/"
+    }
+   ],
+   "synonyms": [
+    "Ravenala madagascariensis"
+   ]
+  },
+  {
+   "id": "strelitzia-nicolai",
+   "scientificName": "Strelitzia nicolai",
+   "nameFa": "نخل نیکولای",
+   "aliasesFa": [],
+   "family": "Strelitziaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۳۰ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک سبک با زهکش خوب: پیت‌ماس یا خاک‌برگ با پرلیت.",
+   "fertilizerFa": "در فصل رشد هر دو تا چهار هفته یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "ASPCA این گونه را جداگانه بررسی نکرده، ولی «Bird of Paradise Flower» (Strelitzia reginae) از همین جنس را برای سگ و گربه سمی می‌داند؛ احتیاط کن.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "نور زیاد و غیرمستقیم می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Bird of Paradise Flower",
+     "url": "https://www.aspca.org/node/4629"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از نخل نیکولای",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-nikolai-palm/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "howea-forsteriana",
+   "scientificName": "Howea forsteriana",
+   "nameFa": "نخل کنتیا",
+   "aliasesFa": [],
+   "family": "Arecaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 540,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "به خشکی حساس است؛ در فصل رشد منظم آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۵ درجه",
+   "humidity": null,
+   "soilFa": "خاک سبک با زهکش کافی.",
+   "fertilizerFa": "در فصل رشد ماهی یک‌بار کود مایع بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [
+    "LOW_LIGHT",
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نیمه‌سایه را تحمل می‌کند.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Kentia Palm",
+     "url": "https://www.aspca.org/node/5053"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از نخل کنتیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-kentia-palm-tree/"
+    }
+   ],
+   "synonyms": [
+    "Kentia forsteriana"
+   ]
+  },
+  {
+   "id": "nematanthus-gregarius",
+   "scientificName": "Nematanthus gregarius",
+   "nameFa": "نماتانتوس",
+   "aliasesFa": [],
+   "family": "Gesneriaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک سبک با زهکش خوب.",
+   "fertilizerFa": "با شروع گل‌دهی کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "POTHOS",
+   "tags": [],
+   "descriptionFa": "نور زیاد و غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه نماتانتوس",
+     "url": "https://www.rezvangol.ir/how-to-care-for-nematanthus-plants/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "nepenthes",
+   "scientificName": "Nepenthes",
+   "nameFa": "نپنتس",
+   "aliasesFa": [],
+   "family": "Nepenthaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی چند سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۶ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک‌برگ، کوکوپیت، پرلیت و پیت‌ماس یا ورمی‌کمپوست.",
+   "fertilizerFa": "از اواخر زمستان تا تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه نپنتس",
+     "url": "https://www.rezvangol.ir/how-to-care-for-nepenthes-plants/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "hoya-carnosa",
+   "scientificName": "Hoya carnosa",
+   "nameFa": "هویا",
+   "aliasesFa": [
+    "گل مومی",
+    "هویا کارنوزا"
+   ],
+   "family": "Apocynaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 2150,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک سطحی خشک شود؛ در زمستان کمتر آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای حیوانات خانگی غیرسمی است.",
+   "difficulty": 1,
+   "art": "POTHOS",
+   "tags": [
+    "BEGINNER",
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور روشن با کمی آفتاب مستقیم. وقتی گل دارد روی آن آب اسپری نکن.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه هویا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-hoya-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "vriesea-splendens",
+   "scientificName": "Vriesea splendens",
+   "nameFa": "ورزیا",
+   "aliasesFa": [],
+   "family": "Bromeliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "هفته‌ای دو بار با آب جوشیده‌ی سردشده آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۳۰ درجه",
+   "humidity": "HIGH",
+   "soilFa": "پیت‌ماس، پرلیت، پوکه‌ی کشاورزی و کمی خاک‌برگ.",
+   "fertilizerFa": "با شروع فصل رشد ماهی یک تا دو بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه ورزیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-the-varzia-plant/"
+    }
+   ],
+   "synonyms": [
+    "Lutheria splendens"
+   ]
+  },
+  {
+   "id": "primula-vulgaris",
+   "scientificName": "Primula vulgaris",
+   "nameFa": "پامچال",
+   "aliasesFa": [],
+   "family": "Primulaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۲ تا ۱۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک باغچه، پیت‌ماس و خاک‌برگ.",
+   "fertilizerFa": "در بهار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Primrose",
+     "url": "https://aspca.org/node/5295"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل پامچال",
+     "url": "https://www.rezvangol.ir/how-to-care-for-primroses/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "pandanus-amaryllifolius",
+   "scientificName": "Pandanus amaryllifolius",
+   "nameFa": "پاندانوس",
+   "aliasesFa": [],
+   "family": "Pandanaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "با آب جوشیده‌ی سردشده آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۹ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک باغچه، خاک‌برگ و پیت‌ماس.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "روزانه ۶ تا ۸ ساعت روشنایی می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه پاندانوس",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-pandanus-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "pachira-aquatica",
+   "scientificName": "Pachira aquatica",
+   "nameFa": "پاچیرا",
+   "aliasesFa": [
+    "درخت پول",
+    "پاچیرا"
+   ],
+   "family": "Malvaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک مرطوب و زهکش‌دار؛ ماندن آب در گلدان ریشه را می‌پوساند و خشکی زیاد برگ را می‌ریزد.",
+   "tempMinC": 7,
+   "tempNoteFa": "زیر ۷ درجه آسیب می‌بیند",
+   "humidity": "HIGH",
+   "soilFa": "مخلوط پیت، پرلیت و خاک زهکش‌دار",
+   "fertilizerFa": null,
+   "propagationFa": "قلمه‌ی نرم، خوابانیدن یا بذر",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "ASPCA آن را غیرسمی می‌داند؛ در گربه ممکن است ناراحتی گوارشی خفیف ایجاد کند. بذرهایش احتمالاً سمی‌اند.",
+   "difficulty": null,
+   "art": "MONSTERA",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور غیرمستقیم یا ترکیب آفتاب و سایه؛ هوای مرطوب را دوست دارد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ",
+     "causeFa": "رطوبت کم هوا",
+     "fixFa": "رطوبت را بالا ببر"
+    },
+    {
+     "symptomFa": "سوختگی برگ",
+     "causeFa": "آفتاب مستقیم",
+     "fixFa": "به نور غیرمستقیم منتقل کن"
+    },
+    {
+     "symptomFa": "شته، شپشک آردی، شپشک، پشه‌ی قارچ",
+     "causeFa": "آفت",
+     "fixFa": "بازبینی منظم"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension – Pachira aquatica",
+     "url": "https://plants.ces.ncsu.edu/plants/pachira-aquatica/"
+    },
+    {
+     "title": "ASPCA – Money Tree",
+     "url": "https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/money-tree"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه پاچیرا (گیاه پول)",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-pachira-plant-new/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "epipremnum-aureum",
+   "scientificName": "Epipremnum aureum",
+   "nameFa": "پتوس",
+   "aliasesFa": [
+    "پوتوس",
+    "پتوس طلایی",
+    "Pothos"
+   ],
+   "family": "Araceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 810,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "آب کافی بده و بگذار خاک سطحی خشک شود؛ نگذار گیاه پژمرده شود.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (کریستال‌های اگزالات کلسیم). علائم: سوزش دهان، آب‌ریزش دهان، استفراغ، سختی بلع.",
+   "difficulty": 1,
+   "art": "POTHOS",
+   "tags": [
+    "LOW_LIGHT",
+    "BEGINNER"
+   ],
+   "descriptionFa": "در نور کم رشد می‌کند ولی ابلقی برگ‌هایش کمتر می‌شود.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "ASPCA – Golden Pothos",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/golden-pothos"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه پتوس",
+     "url": "https://www.rezvangol.ir/how-to-maintain-petus-plant/"
+    }
+   ],
+   "synonyms": [
+    "Scindapsus aureus",
+    "Pothos aureus"
+   ]
+  },
+  {
+   "id": "ipomoea-batatas",
+   "scientificName": "Ipomoea batatas",
+   "nameFa": "پتوس بلک (ایپومیا)",
+   "aliasesFa": [],
+   "family": "Convolvulaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۳۰ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک باغچه با کمی خاک‌برگ.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "POTHOS",
+   "tags": [],
+   "descriptionFa": "روشنایی زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از پتوس بلک یا گیاه ایپومیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-ipomoea-plants/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "adiantum-capillus-veneris",
+   "scientificName": "Adiantum capillus-veneris",
+   "nameFa": "پر سیاوشان",
+   "aliasesFa": [],
+   "family": "Pteridaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "بستر متوسط با pH حدود ۵ تا ۶.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور فیلترشده می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه پر سیاوشان",
+     "url": "https://www.rezvangol.ir/how-to-care-for-the-persiavshan-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "catharanthus-roseus",
+   "scientificName": "Catharanthus roseus",
+   "nameFa": "پریوش",
+   "aliasesFa": [],
+   "family": "Apocynaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را کمی نم‌دار نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۵ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک‌برگ، خاک باغچه و ماسه.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "آفتاب‌پسند است. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گل پریوش",
+     "url": "https://www.rezvangol.ir/how-to-care-for-paryush-flowers/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "pilea-peperomioides",
+   "scientificName": "Pilea peperomioides",
+   "nameFa": "پول چینی",
+   "aliasesFa": [],
+   "family": "Urticaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را کمی نم‌دار نگه دار.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۰ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک باغچه، پرلیت و خاک‌برگ.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور متوسط و غیرمستقیم می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه پول چینی",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-chinese-money-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "peperomia-obtusifolia",
+   "scientificName": "Peperomia obtusifolia",
+   "nameFa": "پپرومیا",
+   "aliasesFa": [
+    "پپرومیا برگ‌پهن",
+    "قاشقی"
+   ],
+   "family": "Piperaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خوب آب بده و بگذار خاک سطحی خشک شود؛ از آب زیاد پرهیز کن.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور روشن یا سایه‌ی روشن را می‌پسندد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "Mass.gov – Pet-safe plants (ASPCA)",
+     "url": "https://www.mass.gov/doc/pet-safe-plants-brochure-2021/download"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه قاشقی",
+     "url": "https://www.rezvangol.ir/how-to-care-for-the-spoon-leaf-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "araucaria-heterophylla",
+   "scientificName": "Araucaria heterophylla",
+   "nameFa": "کاج مطبق",
+   "aliasesFa": [],
+   "family": "Araucariaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۳ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک‌برگ، پیت‌ماس و ماسه.",
+   "fertilizerFa": "در فصل رشد ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "روشنایی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Norfolk Island Pine",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/norfolk-island-pine"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه کاج مطبق",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-کاج-مطبق/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "calathea",
+   "scientificName": "Goeppertia (Calathea)",
+   "nameFa": "کالاتئا",
+   "aliasesFa": [
+    "کالاتیا",
+    "گیاه دعا"
+   ],
+   "family": "Marantaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 810,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "منبع اختصاصی برای آب‌دهی پیدا نشد؛ قاعده‌ی عمومی: وقتی خاک تا بند اول انگشت خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول و ثابت",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "MONSTERA",
+   "tags": [
+    "PET_SAFE",
+    "LOW_LIGHT"
+   ],
+   "descriptionFa": "رطوبت بالا می‌خواهد و به جای قرارگیری حساس است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "ASPCA – Prayer Plant (Calathea insignis)",
+     "url": "https://www.aspca.org/Pet-care/poison-control/Plants/prayer-plant"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه کالاتیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-calathea-plant/"
+    }
+   ],
+   "synonyms": [
+    "Goeppertia"
+   ]
+  },
+  {
+   "id": "kalanchoe-blossfeldiana",
+   "scientificName": "Kalanchoe blossfeldiana",
+   "nameFa": "کالانکوئه",
+   "aliasesFa": [
+    "کالانچو"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم می‌خواهد",
+   "luxMin": 2150,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "رطوبت کم خاک را تحمل می‌کند؛ بگذار بیشتر خاک خشک شود.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "LOW",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بوفادینولیدها). علائم: استفراغ، اسهال، به‌ندرت ضربان نامنظم.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "نور زیاد تا چند ساعت نور مستقیم.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه کالانکوئه",
+     "url": "https://www.rezvangol.ir/how-to-care-for-kalanchoe-plants/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "echinocactus-grusonii",
+   "scientificName": "Echinocactus grusonii",
+   "nameFa": "کاکتوس",
+   "aliasesFa": [],
+   "family": "Cactaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۰ تا ۳۵ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک آماده‌ی کاکتوس.",
+   "fertilizerFa": "در فصل رشد ماهی یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه ۴ تا ۶ ساعت آفتاب می‌خواهد. رطوبت معمول خانه برایش کافی است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از کاکتوس",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-کاکتوس/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "schlumbergera",
+   "scientificName": "Schlumbergera spp.",
+   "nameFa": "کاکتوس کریسمس",
+   "aliasesFa": [
+    "کاکتوس خرچنگی",
+    "کاکتوس عید"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "CUSTOM",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "هر ۱ تا ۲ هفته یا وقتی خاک تقریباً خشک شد آب بده. آب زیاد ریشه را می‌پوساند.",
+   "tempMinC": null,
+   "tempNoteFa": "فصل رشد ۲۱ تا ۲۷ درجه؛ برای گل دادن شب‌های ۱۳ تا ۱۸ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی زهکش‌دار با ماسه یا پرلیت",
+   "fertilizerFa": null,
+   "propagationFa": "قلمه‌ی ساقه یا ریشه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ZZ",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور روشن غیرمستقیم؛ آفتاب مستقیم را تحمل نمی‌کند.",
+   "problems": [
+    {
+     "symptomFa": "شپشک آردی، شپشک، کنه‌ی تارتن، شته",
+     "causeFa": "آفت",
+     "fixFa": "بازبینی منظم"
+    },
+    {
+     "symptomFa": "گل نمی‌دهد",
+     "causeFa": "نور مصنوعی در شب",
+     "fixFa": "از اواسط شهریور تا اواسط آبان شب‌ها دست‌کم ۱۳ ساعت تاریکی کامل"
+    },
+    {
+     "symptomFa": "ریزش غنچه",
+     "causeFa": "تغییر ناگهانی دما، نور یا کم‌آبی",
+     "fixFa": "شرایط را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "NC State Extension – Schlumbergera",
+     "url": "https://plants.ces.ncsu.edu/plants/schlumbergera"
+    },
+    {
+     "title": "Mass.gov – Pet-safe plants (ASPCA)",
+     "url": "https://www.mass.gov/doc/pet-safe-plants-brochure-2021/download"
+    }
+   ],
+   "synonyms": [
+    "Schlumbergera × buckleyi",
+    "Schlumbergera truncata"
+   ]
+  },
+  {
+   "id": "crassula-ovata",
+   "scientificName": "Crassula ovata",
+   "nameFa": "کراسولا",
+   "aliasesFa": [
+    "خرفه درختی",
+    "درخت یشم",
+    "درخت پول",
+    "کراسولا قاشقی"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار بیشتر خاک خشک شود، بعد آب بده.",
+   "tempMinC": 13,
+   "tempNoteFa": "بالای ۱۳ درجه",
+   "humidity": null,
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، ناهماهنگی حرکتی.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "در نور کم برگ‌هایش می‌ریزد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "UF/IFAS Extension Hort-14 – Houseplants, pets, and poison",
+     "url": "https://sfyl.ifas.ufl.edu/media/sfylifasufledu/st-johns/horticulture/pdf/Hort-14--Houseplants,-Pets,-and-Poison.pdf"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه کراسولا قاشقی",
+     "url": "https://www.rezvangol.ir/how-to-maintain-the-crassula-plant/"
+    }
+   ],
+   "synonyms": [
+    "Crassula argentea",
+    "Crassula portulacea"
+   ]
+  },
+  {
+   "id": "portulacaria-afra",
+   "scientificName": "Portulacaria afra",
+   "nameFa": "کراسولا خرفه ای",
+   "aliasesFa": [],
+   "family": "Didiereaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی ۲ تا ۳ سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۵ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص ساکولنت و کاکتوس.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "سمی بودن این گیاه برای سگ و گربه هنوز از منبع معتبر (ASPCA) بررسی نشده؛ اگر حیوان داری، دور از دسترسش بگذار.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "روزانه ۴ تا ۵ ساعت آفتاب مستقیم می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از کراسولا خرفه ای",
+     "url": "https://www.rezvangol.ir/how-to-care-for-crassula-purslane/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "cordyline-fruticosa",
+   "scientificName": "Cordyline fruticosa",
+   "nameFa": "کردلین",
+   "aliasesFa": [],
+   "family": "Asparagaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی ۱ تا ۲ سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۱ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک معمولی یا خاک باغچه با خاک‌برگ و کوکوپیت.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، بی‌اشتهایی.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Baby Doll Ti Plant",
+     "url": "https://www.aspca.org/node/4601"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه کردلین",
+     "url": "https://www.rezvangol.ir/how-to-care-for-cordyline-plants/"
+    }
+   ],
+   "synonyms": [
+    "Cordyline terminalis"
+   ]
+  },
+  {
+   "id": "codiaeum-variegatum",
+   "scientificName": "Codiaeum variegatum",
+   "nameFa": "کروتون",
+   "aliasesFa": [
+    "کروتون"
+   ],
+   "family": "Euphorbiaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم می‌خواهد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "از بهار تا پاییز خوب آب بده و در زمستان کم؛ خاک گاهی خشک شود.",
+   "tempMinC": 13,
+   "tempNoteFa": "بالای ۱۳ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک زهکش‌دار و غنی از مواد آلی",
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "منبع قطعی درباره‌ی حیوانات پیدا نشد؛ برای انسان سمیت کم دارد و شیره‌اش پوست را تحریک می‌کند. احتیاط کن.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "برای رنگ خوب برگ حدود ۴ ساعت نور مستقیم می‌خواهد؛ در سایه برگ‌های پایینی می‌ریزد.",
+   "problems": [
+    {
+     "symptomFa": "کنه‌ی تارتن",
+     "causeFa": "آفت رایج",
+     "fixFa": "برگ‌ها را بازبینی و رطوبت را حفظ کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "NC State Extension – Codiaeum variegatum",
+     "url": "https://plants.ces.ncsu.edu/plants/codiaeum-variegatum/common-name/croton/"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه کروتون",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-croton-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "gardenia-jasminoides",
+   "scientificName": "Gardenia jasminoides",
+   "nameFa": "گاردنیا",
+   "aliasesFa": [],
+   "family": "Rubiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "وقتی ۲ تا ۳ سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۲ درجه",
+   "humidity": "HIGH",
+   "soilFa": "پیت‌ماس، پرلیت و کوکوپیت؛ خاک کمی اسیدی.",
+   "fertilizerFa": "در بهار و تابستان، هم‌زمان با رشد و گل‌دهی، کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "جای پرنور ولی بدون آفتاب مستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Gardenia",
+     "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/gardenia"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه گاردنیا",
+     "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-گاردنیا/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "guzmania-lingulata",
+   "scientificName": "Guzmania lingulata",
+   "nameFa": "گازمانیا",
+   "aliasesFa": [],
+   "family": "Bromeliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "کم‌آبی را تحمل می‌کند؛ زیاد آب نده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک سبک با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Orange Star",
+     "url": "https://www.aspca.org/node/5199"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه گازمانیا",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-guzmania-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "chlorophytum-comosum",
+   "scientificName": "Chlorophytum comosum",
+   "nameFa": "گندمی",
+   "aliasesFa": [
+    "گیاه عنکبوتی",
+    "کلروفیتوم"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "در فصل رشد خاک را نسبتاً مرطوب نگه دار.",
+   "tempMinC": 7,
+   "tempNoteFa": "دمای زیر ۷ درجه آسیب می‌زند",
+   "humidity": "HIGH",
+   "soilFa": null,
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه غیرسمی است.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "BEGINNER",
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور روشن بدون آفتاب مستقیم را دوست دارد. رطوبت هوا در تابستان برایش مهم است.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "UMN Extension – Light requirements for houseplants",
+     "url": "https://extension.umn.edu/houseplants/light-requirements-houseplants"
+    },
+    {
+     "title": "MU Extension G6515 – Lighting indoor houseplants",
+     "url": "https://extension.missouri.edu/publications/g6515"
+    },
+    {
+     "title": "UT Extension W1128-A – Selecting indoor plants",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf"
+    },
+    {
+     "title": "Montana State University – Houseplant selection and care",
+     "url": "https://extension-store.montana.edu/assets/publications/montguidepdfs/mt202008ag-houseplant-selection.pdf"
+    },
+    {
+     "title": "ASPCA – Spider Plant",
+     "url": "https://www.aspca.org/node/5398"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری از گیاه گندمی",
+     "url": "https://www.rezvangol.ir/how-to-care-for-a-wheat-plant-new/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "jasminum-sambac",
+   "scientificName": "Jasminum sambac",
+   "nameFa": "یاس رازقی",
+   "aliasesFa": [],
+   "family": "Oleaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "به خشکی حساس است؛ وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۸ درجه",
+   "humidity": "HIGH",
+   "soilFa": "پیت‌ماس، پرلیت و کوکوپیت.",
+   "fertilizerFa": "در فصل رشد هر دو ماه یک‌بار کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه غیرسمی است.",
+   "difficulty": null,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای مرطوب را دوست دارد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Jasmine",
+     "url": "https://aspca.org/node/5040"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گیاه یاس رازقی",
+     "url": "https://www.rezvangol.ir/how-to-care-for-jasmine-razghi-plant/"
+    }
+   ],
+   "synonyms": []
+  },
+  {
+   "id": "yucca-gigantea",
+   "scientificName": "Yucca gigantea",
+   "nameFa": "یوکا تنه دار",
+   "aliasesFa": [],
+   "family": "Asparagaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "نیاز آبی متوسطی دارد؛ وقتی خاک خشک شد آب بده.",
+   "tempMinC": null,
+   "tempNoteFa": "دمای مناسب: ۱۳ تا ۲۷ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک باغچه، پرلیت و پیت‌ماس.",
+   "fertilizerFa": "در بهار و تابستان کود بده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق ASPCA برای سگ و گربه سمی است. علائم: استفراغ، بی‌حالی، بی‌اشتهایی.",
+   "difficulty": null,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "نور زیاد ولی غیرمستقیم می‌خواهد. هوای خشک را ترجیح می‌دهد.",
+   "problems": [],
+   "sources": [
+    {
+     "title": "ASPCA – Yucca",
+     "url": "https://www.aspca.org/node/5559"
+    },
+    {
+     "title": "باغ گل رضوان – نحوه نگهداری گیاه یوکا تنه دار",
+     "url": "https://www.rezvangol.ir/how-to-maintain-a-yucca-plant/"
+    }
+   ],
+   "synonyms": []
+  }
+ ]
+}

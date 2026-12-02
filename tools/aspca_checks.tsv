@@ -1,0 +1,41 @@
+id	tox	family	aspca_name	aspca_sci	url	note
+fatsia-japonica	NON_TOXIC	Araliaceae	Japanese Aralia	Fatsia japonica	https://www.aspca.org/node/5034	
+adenium-obesum	TOXIC	Apocynaceae	Desert Rose	Adenium obesum	https://www.aspca.org/node/4830	cardiac glycosides
+rhododendron-simsii	TOXIC	Ericaceae	Azalea	Rhododendron spp.	https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/azalea	grayanotoxin
+ficus-maclellandii	TOXIC	Moraceae	Weeping Fig	Ficus sp.	https://www.aspca.org/node/5512	genus-level (Ficus sp.)
+ficus-binnendijkii-alii	TOXIC	Moraceae	Weeping Fig	Ficus sp.	https://www.aspca.org/node/5512	genus-level (Ficus sp.)
+ficus-natalensis	TOXIC	Moraceae	Weeping Fig	Ficus sp.	https://www.aspca.org/node/5512	genus-level (Ficus sp.)
+anthurium-andraeanum	TOXIC	Araceae	Flamingo Flower	Anthurium scherzeranum	https://www.aspca.org/node/4902	genus-level; insoluble calcium oxalates
+acalypha-hispida	TOXIC	Euphorbiaceae	Chenille Plant	Acalypha hispida	https://aspca.org/node/4742	diterpene esters
+strelitzia-reginae	TOXIC	Strelitziaceae	Bird of Paradise Flower	Strelitzia reginae	https://www.aspca.org/node/4629	mild GI, mostly fruit/seeds
+aeschynanthus-radicans	NON_TOXIC	Gesneriaceae	Lipstick Plant	Aeschynanthus humilis	https://aspca.org/node/5094	genus-level
+euphorbia-tithymaloides	TOXIC	Euphorbiaceae	Pencil Cactus	Euphorbia tirucalli	https://www.aspca.org/node/5229	genus-level (Euphorbia irritant latex)
+euphorbia-trigona-rubra	TOXIC	Euphorbiaceae	Pencil Cactus	Euphorbia tirucalli	https://www.aspca.org/node/5229	genus-level (Euphorbia irritant latex)
+euphorbia-milii	TOXIC	Euphorbiaceae	Pencil Cactus	Euphorbia tirucalli	https://www.aspca.org/node/5229	genus-level (Euphorbia irritant latex)
+synadenium-grantii	TOXIC	Euphorbiaceae	Pencil Cactus	Euphorbia tirucalli	https://www.aspca.org/node/5229	genus-level; Synadenium grantii = Euphorbia umbellata
+euphorbia-pulcherrima	TOXIC	Euphorbiaceae	Poinsettia	Euphorbia pulcherrima	https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/poinsettia	mild; irritant sap
+oxalis-triangularis	TOXIC	Oxalidaceae	Shamrock Plant	Oxalis spp.	https://aspca.org/node/5368	soluble calcium oxalates
+alocasia-macrorrhizos	TOXIC	Araceae	Alocasia	Alocasia spp.	https://www.aspca.org/node/4563	insoluble calcium oxalates
+philodendron-bipinnatifidum	TOXIC	Araceae	Lacy Tree Philodendron	Philodendron selloum	https://www.aspca.org/node/5066	insoluble calcium oxalates
+dracaena-sanderiana	TOXIC	Asparagaceae	Dracaena (Ribbon Plant)	Dracaena spp.	https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/dracaena	saponins
+dracaena-fragrans-compacta	TOXIC	Asparagaceae	Corn Plant	Dracaena fragrans	https://www.aspca.org/node/4796	saponins
+exacum-affine	NON_TOXIC	Gentianaceae	Persian Violet	Exacum affine	https://www.aspca.org/node/5238	
+coleus-scutellarioides	TOXIC	Lamiaceae	Coleus	Coleus ampoinicus	https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/coleus	genus-level (another Coleus species); essential oils
+hibiscus-rosa-sinensis	NON_TOXIC	Malvaceae	Hibiscus / Rose of China	Hibiscus syriacus	https://www.aspca.org/node/4988	ASPCA lists Hibiscus (Rose of China) as non-toxic
+chrysanthemum-morifolium	TOXIC	Asteraceae	Chrysanthemum	Chrysanthemum spp.	https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/chrysanthemum	sesquiterpene lactones, pyrethrins
+citrus-japonica	TOXIC	Rutaceae	Calamondin Orange	Citrus mitis	https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/calamondin-orange	genus-level (Citrus); essential oils, psoralens
+guzmania-lingulata	NON_TOXIC	Bromeliaceae	Orange Star	Guzmania lingulata minor	https://www.aspca.org/node/5199	
+platycerium-bifurcatum	NON_TOXIC	Polypodiaceae	Common Staghorn Fern	Platycerium bifurcatum	https://www.aspca.org/node/4785	
+cissus-rhombifolia	NON_TOXIC	Vitaceae	Grape Ivy	Cissus rhombifolia	https://www.aspca.org/node/4957	
+cycas-revoluta	TOXIC	Cycadaceae	Sago Palm	Cycas revoluta	https://www.aspca.org/node/5350	cycasin; liver failure, can be fatal
+fuchsia	NON_TOXIC	Onagraceae	Ladies Ear Drops	Fuchsia spp.	https://www.aspca.org/node/5067	
+rhapis-excelsa	NON_TOXIC	Arecaceae	Lady Palm	Rhapis flabelliformis (syn. R. excelsa)	https://www.aspca.org/node/5070	
+musa-acuminata-dwarf-cavendish	NON_TOXIC	Musaceae	Edible Banana	Musa acuminata	https://www.aspca.org/node/4859	
+howea-forsteriana	NON_TOXIC	Arecaceae	Kentia Palm	Howea forsteriana	https://www.aspca.org/node/5053	
+strelitzia-nicolai	TOXIC	Strelitziaceae	Bird of Paradise Flower	Strelitzia reginae	https://www.aspca.org/node/4629	genus-level (Strelitzia)
+primula-vulgaris	TOXIC	Primulaceae	Primrose	Primula vulgaris	https://aspca.org/node/5295	
+araucaria-heterophylla	NON_TOXIC	Araucariaceae	Norfolk Island Pine	Araucaria heterophylla	https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/norfolk-island-pine	
+cordyline-fruticosa	TOXIC	Asparagaceae	Baby Doll Ti Plant	Cordyline terminalis (syn. C. fruticosa)	https://www.aspca.org/node/4601	saponins
+gardenia-jasminoides	TOXIC	Rubiaceae	Gardenia	Gardenia jasminoides	https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/gardenia	
+jasminum-sambac	NON_TOXIC	Oleaceae	Jasmine	Jasminum species	https://aspca.org/node/5040	
+yucca-gigantea	TOXIC	Asparagaceae	Yucca	Yucca spp.	https://www.aspca.org/node/5559	saponins
