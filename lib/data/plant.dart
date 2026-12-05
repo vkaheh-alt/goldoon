@@ -164,7 +164,38 @@ class PlantRepository {
   static String photoAsset(String id) => 'assets/photos/$id.jpg';
 
   /// گیاه‌هایی که تصویر بدون زمینه (استودیویی) دارند؛ با اضافه شدن تصویر تازه این فهرست هم به‌روز می‌شود
-  static const cutouts = {'crassula-ovata', 'zamioculcas-zamiifolia', 'rhapis-excelsa'};
+  static const cutouts = {
+    'aglaonema',
+    'aloe-vera',
+    'anthurium-andraeanum',
+    'calathea',
+    'chamaedorea-elegans',
+    'chlorophytum-comosum',
+    'crassula-ovata',
+    'dieffenbachia',
+    'dracaena-marginata',
+    'dracaena-sanderiana',
+    'dracaena-trifasciata',
+    'dypsis-lutescens',
+    'echeveria',
+    'epipremnum-aureum',
+    'ficus-benjamina',
+    'ficus-elastica',
+    'ficus-lyrata',
+    'hoya-carnosa',
+    'kalanchoe-blossfeldiana',
+    'monstera-deliciosa',
+    'nephrolepis-exaltata',
+    'peperomia-obtusifolia',
+    'phalaenopsis',
+    'philodendron-hederaceum',
+    'pilea-peperomioides',
+    'rhapis-excelsa',
+    'schefflera-arboricola',
+    'spathiphyllum-wallisii',
+    'syngonium-podophyllum',
+    'zamioculcas-zamiifolia',
+  };
   static bool hasCutout(String? id) => id != null && cutouts.contains(id);
   static String cutoutAsset(String id) => 'assets/cutouts/$id.webp';
 
