@@ -12,6 +12,7 @@ import '../native.dart';
 import '../util/fa.dart';
 import 'db.dart';
 import 'diseases.dart';
+import 'extras.dart';
 import 'plant.dart';
 import 'watering.dart';
 
@@ -93,6 +94,7 @@ class App extends ChangeNotifier {
   static final App I = App._();
 
   late Prefs prefs;
+  late Extras extras;
   final plants = PlantRepository();
   final diseases = DiseaseRepository();
   final db = Db();
@@ -111,6 +113,7 @@ class App extends ChangeNotifier {
 
   Future<void> init() async {
     prefs = Prefs(await SharedPreferences.getInstance());
+    extras = Extras(prefs.sp);
     await plants.load();
     await diseases.load();
     HealthService.testKey = prefs.plantIdKey;

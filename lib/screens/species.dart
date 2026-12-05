@@ -217,10 +217,10 @@ class _SpeciesBody extends StatelessWidget {
           child: GlassBottomBar(children: [
             Expanded(
               child: TintedCapsule(
-                text: 'نور این‌جا مناسبه؟',
-                icon: Icons.wb_sunny_outlined,
+                text: 'تو خونه‌م زنده می‌مونه؟',
+                icon: Icons.home_rounded,
                 expand: true,
-                onTap: () => openLux(context, speciesId: p.id),
+                onTap: () => openSurvive(context, p.id),
               ),
             ),
             const SizedBox(width: 8),

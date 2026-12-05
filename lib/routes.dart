@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'screens/account.dart';
 import 'screens/add_plant.dart';
+import 'screens/advisor.dart';
 import 'screens/calibration.dart';
+import 'screens/care_more.dart';
 import 'screens/diagnose.dart';
 import 'screens/doctor.dart';
 import 'screens/finder.dart';
@@ -35,3 +37,11 @@ Future<void> openProblem(BuildContext c, String id) => _go(c, ProblemScreen(id: 
 Future<void> openProblems(BuildContext c) => _go(c, const ProblemsScreen());
 Future<bool?> openLogin(BuildContext c) => _go<bool>(c, const LoginScreen());
 Future<void> openAccount(BuildContext c) => _go(c, const AccountScreen());
+
+Future<void> openAdvisor(BuildContext c) => _go(c, const AdvisorScreen());
+Future<void> openSurvive(BuildContext c, String speciesId) => _go(c, SurviveScreen(speciesId: speciesId));
+Future<void> openWishlist(BuildContext c) => _go(c, const WishlistScreen());
+Future<void> openTrip(BuildContext c) => _go(c, const TripScreen());
+Future<void> openPropagate(BuildContext c, String speciesId, {String? parentName}) =>
+    _go(c, PropagateScreen(speciesId: speciesId, parentName: parentName));
+Future<void> openAsk(BuildContext c, {int? myPlantId}) => _go(c, AskScreen(myPlantId: myPlantId));

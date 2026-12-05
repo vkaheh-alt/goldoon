@@ -10,6 +10,7 @@ import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import '../util/lux_math.dart';
+import 'care_more.dart';
 import 'care_sheets.dart';
 import 'home.dart';
 import 'shell.dart';
@@ -153,6 +154,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
                 const SizedBox(width: 14),
                 Expanded(child: Column(children: colB)),
               ]),
+            const CuttingsSection(),
           ],
         );
       },
