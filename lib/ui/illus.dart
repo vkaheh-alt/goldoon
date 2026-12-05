@@ -3,47 +3,48 @@ import 'package:flutter/material.dart';
 import 'ph.dart';
 import 'theme.dart';
 
-/// تصویرسازی‌های سه‌بعدی Fluent Emoji مایکروسافت (مجوز MIT، github.com/microsoft/fluentui-emoji)
+/// تصویرسازی‌های تخت خود گلدون (tools/illustrations.py)
 class Ill {
   Ill._();
   static String _a(String n) => 'assets/illustrations/$n.webp';
-  static final pottedPlant = _a('potted_plant'),
-      seedling = _a('seedling'),
+  static final pottedPlant = _a('tulip_pot'),
+      seedling = _a('sprout_hand'),
       sun = _a('sun'),
-      sunCloud = _a('sun_behind_cloud'),
+      sunCloud = _a('sun_cloud'),
       droplet = _a('droplet'),
-      magnifier = _a('magnifying_glass_tilted_left'),
+      magnifier = _a('magnifier'),
       camera = _a('camera'),
-      luggage = _a('luggage'),
-      airplane = _a('airplane'),
-      gift = _a('wrapped_gift'),
+      luggage = _a('suitcase'),
+      airplane = _a('suitcase'),
+      gift = _a('gift'),
       house = _a('house'),
-      office = _a('office_building'),
+      office = _a('office'),
       cat = _a('cat'),
       bell = _a('bell'),
       scissors = _a('scissors'),
-      bug = _a('bug'),
-      ladybug = _a('lady_beetle'),
-      stethoscope = _a('stethoscope'),
-      microscope = _a('microscope'),
-      bulb = _a('light_bulb'),
-      herb = _a('herb'),
+      bug = _a('ladybug'),
+      ladybug = _a('ladybug'),
+      stethoscope = _a('aid'),
+      microscope = _a('magnifier'),
+      bulb = _a('bulb'),
+      herb = _a('monstera'),
       cactus = _a('cactus'),
       sparkles = _a('sparkles'),
       thermometer = _a('thermometer'),
       snowflake = _a('snowflake'),
       calendar = _a('calendar'),
-      bags = _a('shopping_bags'),
-      party = _a('party_popper'),
-      leafWind = _a('leaf_fluttering_in_wind'),
+      bags = _a('gift'),
+      party = _a('sparkles'),
+      leafWind = _a('monstera'),
       bookmark = _a('bookmark'),
-      check = _a('check_mark_button'),
-      phone = _a('mobile_phone'),
+      check = _a('check'),
+      phone = _a('phone'),
       cloud = _a('cloud'),
-      hourglass = _a('hourglass_not_done'),
-      moon = _a('crescent_moon'),
+      hourglass = _a('calendar'),
+      moon = _a('moon'),
       sunflower = _a('sunflower'),
-      tulip = _a('tulip');
+      tulip = _a('tulip_pot'),
+      watering = _a('watering');
 
   /// آیکون ردیف‌ها ← تصویر سه‌بعدی (اگر جفت مناسبی دارد)
   static final Map<IconData, String> forRow = {

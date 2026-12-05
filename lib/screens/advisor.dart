@@ -6,7 +6,6 @@ import '../data/extras.dart';
 import '../data/plant.dart';
 import '../routes.dart';
 import '../ui/leaf.dart';
-import '../ui/mascot.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -171,7 +170,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
       cta: 'ادامه',
       onNext: purpose == null ? null : () => setState(() => step = purpose == Purpose.gift ? 2 : 1),
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const Center(child: Mascot(size: 120)),
+        Center(child: Illus(Ill.pottedPlant, size: 120, float: true)),
         const SizedBox(height: 10),
         const TwoWeight('رو برای چی می‌خوای؟', 'گیاه', boldFirst: true, size: 28),
         Text('با ۳ سؤال کوتاه، گیاه‌هایی رو نشونت می‌دم که اون‌جا زنده می‌مونن.', style: T.callout.copyWith(color: g.muted)),
@@ -534,14 +533,14 @@ class _SurviveScreenState extends State<SurviveScreen> {
     final alternatives = v == LightVerdict.good
         ? const <Suggestion>[]
         : advise(app.plants.all, AdvisorInput(purpose: Purpose.home, place: pl, pets: pets, weekly: false)).take(3).toList();
-    final mood = switch (v) { LightVerdict.good => Mood.happy, LightVerdict.hard => Mood.calm, _ => Mood.sad };
+    final art = switch (v) { LightVerdict.good => Ill.sunflower, LightVerdict.hard => Ill.sunCloud, _ => Ill.moon };
 
     return ListView(key: ValueKey(pl.name), padding: EdgeInsets.fromLTRB(22, 0, 22, 24 + MediaQuery.of(context).padding.bottom), children: [
       Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(30)),
         child: Row(children: [
-          Mascot(size: 86, mood: mood),
+          Illus(art, size: 86),
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

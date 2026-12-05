@@ -9,7 +9,6 @@ import '../data/watering.dart';
 import '../doctor.dart';
 import '../routes.dart';
 import '../ui/leaf.dart';
-import '../ui/mascot.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -633,7 +632,7 @@ class _AskScreenState extends State<AskScreen> {
       appBar: AppBar(backgroundColor: g.ground, title: Text('گیاهم چشه؟', style: T.headline.copyWith(fontWeight: FontWeight.w800))),
       body: ListView(padding: EdgeInsets.fromLTRB(20, 0, 20, 24 + MediaQuery.of(context).padding.bottom), children: [
         Row(children: [
-          Mascot(size: 70, mood: asked && matches.isNotEmpty ? Mood.calm : Mood.sad),
+          Illus(asked && matches.isNotEmpty ? Ill.magnifier : Ill.stethoscope, size: 70),
           const SizedBox(width: 12),
           const Expanded(child: TwoWeight('بنویس', 'چی شده؟', boldFirst: true, size: 26)),
         ]),
