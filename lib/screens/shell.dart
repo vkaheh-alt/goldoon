@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../data/app.dart';
 import '../native.dart';
 import '../routes.dart';
-import '../ui/glass.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'check_all.dart';
@@ -64,7 +63,6 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     return ValueListenableBuilder<int>(
       valueListenable: tabIndex,
       builder: (context, i, _) {
-        final dark = i == 3; // لوکس‌متر صفحه‌ی تیره است
         return Scaffold(
           backgroundColor: G.of(context).ground,
           body: Stack(children: [
@@ -77,7 +75,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                 LuxScreen(fromTab: true, active: i == 3),
               ]),
             ),
-            Positioned(left: 0, right: 0, bottom: 0, child: FloatingTabBar(index: i, dark: dark)),
+            Positioned(left: 0, right: 0, bottom: 0, child: FloatingTabBar(index: i)),
           ]),
         );
       },
@@ -98,12 +96,12 @@ const _tabs = [
   _Tab('نور', Icons.light_mode_outlined, Icons.light_mode_rounded),
 ];
 
-/// تب‌بار شناور «گلخانه‌ی شب»: کپسول تیره؛ تب فعال یک قرص سبز درخشان با نام است که با حرکت فنری باز می‌شود؛
-/// دکمه‌ی اسکن با حلقه‌ی سبز وسط نوار.
+/// تب‌بار شناور طراحی ۳: کپسول سفید با سایه‌ی نرم؛ تب فعال یک قرص زیتونی کم‌رنگ است که نامش با حرکت فنری باز می‌شود؛
+/// دکمه‌ی دوربین (شناسایی) دایره‌ی زیتونی وسط نوار.
 class FloatingTabBar extends StatelessWidget {
   final int index;
   final bool dark;
-  const FloatingTabBar({super.key, required this.index, required this.dark});
+  const FloatingTabBar({super.key, required this.index, this.dark = false});
 
   @override
   Widget build(BuildContext context) {
@@ -122,11 +120,11 @@ class FloatingTabBar extends StatelessWidget {
           child: AnimatedContainer(
             duration: Motion.d(context, Motion.medium),
             curve: Motion.spring,
-            height: 48,
-            padding: EdgeInsets.symmetric(horizontal: on ? 14 : 12),
-            decoration: BoxDecoration(color: on ? const Color(0xFF1F2A24) : Colors.transparent, borderRadius: BorderRadius.circular(24)),
+            height: 44,
+            padding: EdgeInsets.symmetric(horizontal: on ? 12 : 11),
+            decoration: BoxDecoration(color: on ? const Color(0x297C9A55) : Colors.transparent, borderRadius: BorderRadius.circular(22)),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(on ? _tabs[t].iconOn : _tabs[t].icon, size: 22, color: on ? g.tint : g.muted),
+              Icon(on ? _tabs[t].iconOn : _tabs[t].icon, size: 22, color: on ? g.tint : G.faint),
               AnimatedSize(
                 duration: Motion.d(context, Motion.medium),
                 curve: Motion.out,
@@ -145,41 +143,31 @@ class FloatingTabBar extends StatelessWidget {
 
     return SafeArea(
       top: false,
-      minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-      child: SizedBox(
-        height: 92,
-        child: Stack(clipBehavior: Clip.none, alignment: Alignment.bottomCenter, children: [
-          Glass(
-            dark: true,
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: SizedBox(
-              height: 64,
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                tab(0),
-                tab(1),
-                const SizedBox(width: 64),
-                tab(2),
-                tab(3),
-              ]),
-            ),
+      minimum: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+      child: Container(
+        height: 66,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(33),
+          boxShadow: const [BoxShadow(color: Color(0x30000000), blurRadius: 30, offset: Offset(0, 12), spreadRadius: -14)],
+        ),
+        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          tab(0),
+          tab(1),
+          // دکمه‌ی دوربین: مهم‌ترین کار اپ
+          Tactile(
+            label: 'شناسایی گیاه با دوربین',
+            width: 54,
+            height: 54,
+            radius: BorderRadius.circular(27),
+            face: G.leaf,
+            haptic: TapFeel.medium,
+            onTap: () => openScan(context),
+            child: const Icon(Icons.center_focus_weak_rounded, color: Colors.white, size: 25),
           ),
-          // دکمه‌ی اسکن: مهم‌ترین کار اپ؛ دایره‌ی سبز پر، کمی بالاتر از نوار، با هاله
-          Positioned(
-            top: 0,
-            child: Container(
-              padding: const EdgeInsets.all(5),
-              decoration: BoxDecoration(color: g.ground, borderRadius: BorderRadius.circular(28)),
-              child: Tactile(
-                label: 'شناسایی گیاه با دوربین',
-                width: 60,
-                height: 56,
-                radius: BorderRadius.circular(22),
-                haptic: TapFeel.medium,
-                onTap: () => openScan(context),
-                child: Icon(Icons.center_focus_weak_rounded, color: g.onTint, size: 27),
-              ),
-            ),
-          ),
+          tab(2),
+          tab(3),
         ]),
       ),
     );

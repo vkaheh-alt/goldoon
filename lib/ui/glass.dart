@@ -75,7 +75,7 @@ class Glass extends StatelessWidget {
         borderRadius: radius,
         boxShadow: clear
             ? const []
-            : const [BoxShadow(color: Color(0x66000000), blurRadius: 30, offset: Offset(0, 10), spreadRadius: -6)],
+            : [BoxShadow(color: Color(isDark ? 0x66000000 : 0x26000000), blurRadius: 30, offset: const Offset(0, 10), spreadRadius: -8)],
       ),
       child: ClipRRect(borderRadius: radius, child: content),
     );

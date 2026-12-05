@@ -1,7 +1,7 @@
 name: goldoon
 description: گلدون — شناسایی گیاه، راهنمای نگهداری و لوکس‌متر
 publish_to: "none"
-version: 0.8.0+8
+version: 0.9.0+9
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -29,9 +29,14 @@ flutter:
     - assets/diseases.json
     - assets/photo_credits.json
     - assets/photos/
+    - assets/cutouts/
   fonts:
     - family: Vazirmatn
       fonts:
+        - asset: assets/fonts/vazirmatn_extralight.ttf
+          weight: 200
+        - asset: assets/fonts/vazirmatn_light.ttf
+          weight: 300
         - asset: assets/fonts/vazirmatn_regular.ttf
           weight: 400
         - asset: assets/fonts/vazirmatn_medium.ttf
@@ -42,3 +47,5 @@ flutter:
           weight: 700
         - asset: assets/fonts/vazirmatn_extrabold.ttf
           weight: 800
+        - asset: assets/fonts/vazirmatn_black.ttf
+          weight: 900

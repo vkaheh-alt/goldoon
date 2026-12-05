@@ -258,20 +258,25 @@ class App extends ChangeNotifier {
   }
 
   /// نتیجه‌ی «خاک رو لمس کن»
-  Future<(Undo, SoilResult)> soilCheck(MyPlant m, Soil soil) async {
+  /// نتیجه‌ی یک جواب خاک، بدون ثبت (برای پیش‌نمایش در برگه‌ی خاک)
+  SoilResult previewSoil(MyPlant m, Soil soil) {
     final p = plants.byId(m.speciesId);
     final winter = isWinterMonth(DateTime.now().month);
     final guide = p == null ? 0 : (winter ? p.waterDaysWinter : p.waterDaysSummer);
-    final learning = m.autoWater && canLearn(m);
-    final r = learnFromSoil(
+    return learnFromSoil(
       soil: soil,
       factor: m.learnFactor,
       guideNow: guide,
       currentInterval: m.interval,
       daysSinceWater: (nowMs() - m.lastWateredAt) / dayMs,
       waterClass: p?.waterClass ?? 'CUSTOM',
-      learning: learning,
+      learning: m.autoWater && canLearn(m),
     );
+  }
+
+  Future<(Undo, SoilResult)> soilCheck(MyPlant m, Soil soil) async {
+    final learning = m.autoWater && canLearn(m);
+    final r = previewSoil(m, soil);
     var next = learning ? withPersonalDays(m, factor: r.factor) : m;
     final logIds = <int>[];
     logIds.add(await db.log(m.id, 'SOIL', value: soil.index.toDouble()));
