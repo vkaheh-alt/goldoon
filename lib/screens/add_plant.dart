@@ -22,6 +22,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
   String room = _rooms.first;
   late int days;
   bool saving = false;
+  bool justBought = false;
 
   @override
   void initState() {
@@ -58,6 +59,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
     // اگر کاربر فاصله‌ی پیشنهادی را عوض کرده باشد، همان نسبت برای فصل‌های دیگر هم حفظ می‌شود
     final suggested = app.plants.byId(widget.speciesId)?.suggestedInterval() ?? days;
     final id = await app.addPlant(app.withPersonalDays(base, factor: suggested <= 0 ? 1.0 : days / suggested));
+    if (justBought) app.extras.startNewPlant(id);
     if (!mounted) return;
     showToast(context, '$name به گیاه‌های من اضافه شد', bottom: 84);
     Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => MyPlantScreen(id: id)));
@@ -119,6 +121,17 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
                 : 'پیشنهاد اپ بر اساس قاعده‌ی «${p.waterShortFa}». قبل از آب دادن خاک رو لمس کن.',
             style: T.footnote.copyWith(color: g.muted),
           ),
+        const SizedBox(height: 14),
+        Container(
+          decoration: BoxDecoration(color: g.card, borderRadius: sectionRadius),
+          child: SwitchListTile(
+            value: justBought,
+            onChanged: (v) => setState(() => justBought = v),
+            title: const Text('تازه خریدیش؟', style: T.bodyMedium),
+            subtitle: Text('دو هفته‌ی اول، قدم‌به‌قدم کمکت می‌کنیم جا بیفته', style: T.footnote.copyWith(color: g.muted)),
+            shape: RoundedRectangleBorder(borderRadius: sectionRadius),
+          ),
+        ),
         const SizedBox(height: 24),
         PrimaryButton('ذخیره', _name.text.trim().isEmpty ? null : _save, loading: saving),
       ]),

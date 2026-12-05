@@ -9,6 +9,7 @@ import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import '../util/lux_math.dart';
+import 'care_more.dart';
 import 'care_sheets.dart';
 import 'my_plants.dart';
 
@@ -203,6 +204,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  NewPlantCard(m),
                   WaterTimeline(m),
                   if (App.I.prefs.askSoil)
                     Align(
@@ -219,6 +221,12 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                   if (WaterRhythm.gaps(logs).length >= 2) const SizedBox(height: 12),
                   GroupedSection(dividerInset: 68, rows: [
                     ListRow(
+                      title: 'گیاهم چشه؟',
+                      subtitle: 'بنویس چی شده؛ از بین مشکل‌های منبع‌دار حدس می‌زنم',
+                      leading: const RowIcon(Icons.chat_bubble_outline_rounded, Color(0xFFB07B2C)),
+                      onTap: () => openAsk(context, myPlantId: m.id),
+                    ),
+                    ListRow(
                       title: 'گیاهم مریضه',
                       subtitle: 'تشخیص با عکس یا چند سؤال، همراه درمان',
                       leading: const RowIcon(Icons.healing_rounded, Color(0xFFB07B2C)),
@@ -230,6 +238,13 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                       leading: const RowIcon(Icons.medical_services_outlined, Color(0xFFB4483A)),
                       onTap: () => openDoctor(context, myPlantId: m.id),
                     ),
+                    if (p != null && p.propagationFa != null)
+                      ListRow(
+                        title: 'تکثیرش کن',
+                        subtitle: p.propagationFa,
+                        leading: const RowIcon(Icons.content_cut_rounded, Color(0xFF5E7A3E)),
+                        onTap: () => openPropagate(context, p.id, parentName: m.nickname),
+                      ),
                     if (p != null)
                       ListRow(
                         title: 'راهنمای نگهداری',

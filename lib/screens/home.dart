@@ -10,6 +10,7 @@ import '../ui/widgets.dart';
 import '../util/fa.dart';
 import '../data/season_tips.dart';
 import 'care_sheets.dart';
+import 'care_more.dart';
 import 'check_all.dart';
 import 'my_plants.dart';
 import 'shell.dart';
@@ -98,6 +99,20 @@ class HomeScreen extends StatelessWidget {
               ),
               FillIconButton(Icons.tune_rounded, 'تنظیمات', () => openSettings(context)),
             ]),
+            if (app.extras.onTrip) ...[
+              const SizedBox(height: 12),
+              BannerBox('حالت سفر روشنه؛ تا ${shortDateFa(app.extras.tripBack)} یادآوری نمی‌فرستیم.', Icons.luggage_rounded, BannerKind.neutral,
+                  action: 'برگشتم', onAction: () => endTrip(context)),
+            ],
+            for (final id in app.extras.propReminders)
+              if (DateTime.now().month >= 6 && DateTime.now().month <= 9 && app.plants.byId(id) != null) ...[
+                const SizedBox(height: 12),
+                BannerBox('تابستونه؛ وقت قلمه‌ی ${app.plants.byId(id)!.nameFa}', Icons.content_cut_rounded, BannerKind.neutral,
+                    action: 'راهنما', onAction: () {
+                  app.extras.propReminders = [for (final x in app.extras.propReminders) if (x != id) x];
+                  openPropagate(context, id);
+                }),
+              ],
             if (pending > 0) ...[
               const SizedBox(height: 12),
               BannerBox('${fa(pending)} عکس در صف شناسایی؛ با اتصال به اینترنت دوباره امتحان می‌کنیم', Icons.hourglass_top_rounded,
@@ -142,11 +157,24 @@ class HomeScreen extends StatelessWidget {
               index: i++,
               child: GroupedSection(dividerInset: 68, rows: [
                 ListRow(
-                  title: 'گیاهم مریضه',
-                  subtitle: 'تشخیص با عکس یا چند سؤال',
-                  leading: const RowIcon(Icons.healing_rounded, Color(0xFFB07B2C)),
+                  title: 'گیاهم چشه؟',
+                  subtitle: 'بنویس چی شده، مثل وقتی به یه دوست می‌گی',
+                  leading: const RowIcon(Icons.chat_bubble_outline_rounded, Color(0xFFB07B2C)),
+                  onTap: () => openAsk(context),
+                ),
+                ListRow(
+                  title: 'تشخیص با عکس یا چند سؤال',
+                  subtitle: 'برگ زرد، لکه، آفت، پژمردگی',
+                  leading: const RowIcon(Icons.healing_rounded, Color(0xFFB4483A)),
                   onTap: () => openDiagnose(context),
                 ),
+                if (mine.isNotEmpty && !app.extras.onTrip)
+                  ListRow(
+                    title: 'دارم می‌رم سفر',
+                    subtitle: 'برنامه‌ی آب گیاه‌ها و پیام برای همسایه',
+                    leading: const RowIcon(Icons.luggage_rounded, Color(0xFF2F7FB8)),
+                    onTap: () => openTrip(context),
+                  ),
               ]),
             ),
             const SizedBox(height: 12),
@@ -349,7 +377,7 @@ class FinderEntryCard extends StatelessWidget {
       borderRadius: sectionRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => openFinder(context),
+        onTap: () => openAdvisor(context),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(children: [
@@ -364,8 +392,8 @@ class FinderEntryCard extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('گیاه مناسب من', style: T.headline),
-                Text('با چند سؤال، گیاه درست رو برای خونه یا محل کارت پیدا کن', style: T.footnote.copyWith(color: g.muted)),
+                const Text('مشاور خرید گیاه', style: T.headline),
+                Text('برای خونه، هدیه یا محل کار؛ با دلیل و بر اساس نور واقعی', style: T.footnote.copyWith(color: g.muted)),
               ]),
             ),
             ForwardChevron(color: g.muted.withOpacity(0.45)),
