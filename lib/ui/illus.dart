@@ -56,7 +56,6 @@ class Ill {
     Ph.bandaids: microscope,
     Ph.crownSimpleFill: sparkles,
     Ph.sun: sun,
-    Ph.sunFill: sun,
     Ph.dropFill: droplet,
     Ph.thermometerSimpleFill: thermometer,
     Ph.wind: leafWind,
