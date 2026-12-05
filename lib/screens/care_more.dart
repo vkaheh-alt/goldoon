@@ -8,6 +8,7 @@ import '../data/extras.dart';
 import '../data/watering.dart';
 import '../doctor.dart';
 import '../routes.dart';
+import '../ui/leaf.dart';
 import '../ui/mascot.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';

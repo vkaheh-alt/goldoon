@@ -5,6 +5,7 @@ import '../data/db.dart';
 import '../data/extras.dart';
 import '../data/plant.dart';
 import '../routes.dart';
+import '../ui/leaf.dart';
 import '../ui/mascot.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
