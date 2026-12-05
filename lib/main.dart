@@ -12,7 +12,7 @@ Future<void> main() async {
   await App.I.init();
   // مجوز منابع آزاد (در صفحه‌ی مجوزها دیده می‌شود)
   LicenseRegistry.addLicense(() async* {
-    for (final (name, file) in const [('Phosphor Icons', 'phosphor'), ('Fluent Emoji (Microsoft)', 'fluentui_emoji'), ('Vazirmatn', 'vazirmatn')]) {
+    for (final (name, file) in const [('Iconoir', 'iconoir'), ('Phosphor Icons', 'phosphor'), ('Fluent Emoji (Microsoft)', 'fluentui_emoji'), ('Vazirmatn', 'vazirmatn')]) {
       yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString('assets/licenses/$file.txt'));
     }
   });

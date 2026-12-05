@@ -33,6 +33,9 @@ flutter:
     - assets/illustrations/
     - assets/licenses/
   fonts:
+    - family: Iconoir
+      fonts:
+        - asset: assets/fonts/iconoir.ttf
     - family: Phosphor
       fonts:
         - asset: assets/fonts/phosphor_regular.ttf
