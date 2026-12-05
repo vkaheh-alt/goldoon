@@ -10,6 +10,7 @@ import 'home.dart';
 import 'library.dart';
 import 'lux.dart';
 import 'my_plants.dart';
+import '../ui/ph.dart';
 
 /// تب فعلی؛ صفحه‌ها می‌توانند تب را عوض کنند (مثلاً «همه‌ی گیاه‌ها» در خانه)
 final tabIndex = ValueNotifier<int>(0);
@@ -90,10 +91,10 @@ class _Tab {
 }
 
 const _tabs = [
-  _Tab('امروز', Icons.home_outlined, Icons.home_rounded),
-  _Tab('گیاه‌ها', Icons.eco_outlined, Icons.eco_rounded),
-  _Tab('دانشنامه', Icons.menu_book_outlined, Icons.menu_book_rounded),
-  _Tab('نور', Icons.light_mode_outlined, Icons.light_mode_rounded),
+  _Tab('امروز', Ph.house, Ph.houseFill),
+  _Tab('گیاه‌ها', Ph.leaf, Ph.leafFill),
+  _Tab('دانشنامه', Ph.bookOpenText, Ph.bookOpenTextFill),
+  _Tab('نور', Ph.sunDim, Ph.sunDimFill),
 ];
 
 /// تب‌بار شناور طراحی ۳: کپسول سفید با سایه‌ی نرم؛ تب فعال یک قرص زیتونی کم‌رنگ است که نامش با حرکت فنری باز می‌شود؛
@@ -164,7 +165,7 @@ class FloatingTabBar extends StatelessWidget {
             face: G.leaf,
             haptic: TapFeel.medium,
             onTap: () => openScan(context),
-            child: const Icon(Icons.center_focus_weak_rounded, color: Colors.white, size: 25),
+            child: const Icon(Ph.scan, color: Colors.white, size: 25),
           ),
           tab(2),
           tab(3),

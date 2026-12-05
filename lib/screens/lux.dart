@@ -13,6 +13,8 @@ import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import '../util/lux_math.dart';
+import '../ui/ph.dart';
+import '../ui/illus.dart';
 
 /// برای چه چیزی نور را می‌سنجیم
 class LuxSubject {
@@ -163,7 +165,7 @@ class _LuxScreenState extends State<LuxScreen> {
                   IconButton(
                     tooltip: 'بازگشت',
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: Icon(Icons.arrow_forward_rounded, color: g.ink),
+                    icon: Icon(Ph.arrowRight, color: g.ink),
                   ),
                   const SizedBox(width: 2),
                 ],
@@ -185,7 +187,7 @@ class _LuxScreenState extends State<LuxScreen> {
                   ]),
                 ),
                 const SizedBox(width: 6),
-                IconButton(tooltip: 'راهنما', onPressed: _guide, icon: Icon(Icons.help_outline_rounded, color: g.ink)),
+                IconButton(tooltip: 'راهنما', onPressed: _guide, icon: Icon(Ph.question, color: g.ink)),
               ]),
               const SizedBox(height: 10),
               // برای چه چیزی می‌سنجیم
@@ -205,7 +207,7 @@ class _LuxScreenState extends State<LuxScreen> {
                         child: Text(t == null ? subject.title : '${subject.title} · ${fa(t.min)}–${fa(t.max)}',
                             maxLines: 1, overflow: TextOverflow.ellipsis, style: T.footnote.copyWith(fontWeight: FontWeight.w700, color: g.ink)),
                       ),
-                      if (widget.plantId == null) Icon(Icons.expand_more_rounded, color: g.muted, size: 20),
+                      if (widget.plantId == null) Icon(Ph.caretDown, color: g.muted, size: 20),
                     ]),
                   ),
                 ),
@@ -218,11 +220,11 @@ class _LuxScreenState extends State<LuxScreen> {
               Row(children: [
                 Expanded(
                   child: SecondaryButton(held ? 'ادامه‌ی اندازه‌گیری' : 'ثابت کن', () => setState(() => held = !held),
-                      icon: held ? Icons.play_arrow_rounded : Icons.pause_rounded),
+                      icon: held ? Ph.playFill : Ph.pauseFill),
                 ),
                 if (widget.fromTab && subject.myPlantId != null) ...[
                   const SizedBox(width: 10),
-                  Expanded(child: PrimaryButton('ذخیره', canSave ? _save : null, icon: Icons.check_rounded)),
+                  Expanded(child: PrimaryButton('ذخیره', canSave ? _save : null, icon: Ph.check)),
                 ],
               ]),
               ..._fits(v),
@@ -262,7 +264,7 @@ class _LuxScreenState extends State<LuxScreen> {
             child: PrimaryButton(
               subject.myPlantId != null ? 'ذخیره برای ${subject.title}' : 'برای ذخیره، گیاه رو انتخاب کن',
               canSave ? _save : null,
-              icon: Icons.check_rounded,
+              icon: Ph.check,
             ),
           ),
       ]),
@@ -286,16 +288,16 @@ class _LuxScreenState extends State<LuxScreen> {
     final (label, bg, fg, icon) = v == null
         ? ('در حال خواندن…', g.fill, g.muted, null)
         : held
-            ? ('ثابت شد', g.fill, g.ink, Icons.pause_rounded)
+            ? ('ثابت شد', g.fill, g.ink, Ph.pauseFill)
             : !stable
                 ? ('گوشی رو ثابت نگه دار…', g.fill, g.muted, null)
                 : capped
                     ? ('بیشتر از سقف سنسور', g.fill, g.muted, null)
                     : switch (status) {
                         LuxStatus.dark => ('خیلی تاریکه؛ مناسب هیچ گیاهی نیست', LuxPalette.lowBg, LuxPalette.lowFg, null),
-                        LuxStatus.good => ('مناسبه، همین‌جا بمونه', LuxPalette.goodBg, LuxPalette.goodFg, Icons.check_rounded),
-                        LuxStatus.low => ('کم‌نوره', LuxPalette.lowBg, LuxPalette.lowFg, Icons.arrow_downward_rounded),
-                        LuxStatus.high => ('نور زیاده', LuxPalette.highBg, LuxPalette.highFg, Icons.arrow_upward_rounded),
+                        LuxStatus.good => ('مناسبه، همین‌جا بمونه', LuxPalette.goodBg, LuxPalette.goodFg, Ph.check),
+                        LuxStatus.low => ('کم‌نوره', LuxPalette.lowBg, LuxPalette.lowFg, Ph.arrowDown),
+                        LuxStatus.high => ('نور زیاده', LuxPalette.highBg, LuxPalette.highFg, Ph.arrowUp),
                         null => (LuxMath.categoryFa(v), g.mint, LuxPalette.goodFg, null),
                       };
     return Semantics(
@@ -529,7 +531,7 @@ class _CameraDenied extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(28),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.photo_camera_outlined, size: 48, color: LuxPalette.goodFg),
+          Illus(Ill.camera, size: 110, float: true),
           const SizedBox(height: 12),
           const Text('این گوشی سنسور نور نداره', style: T.title2, textAlign: TextAlign.center),
           const SizedBox(height: 6),

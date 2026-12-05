@@ -15,6 +15,7 @@ import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../ui/ph.dart';
 
 /// اتاق‌های پیش‌فرض (همان فهرست صفحه‌ی اضافه کردن)
 const defaultRooms = ['پذیرایی', 'آشپزخانه', 'اتاق خواب', 'حمام', 'بالکن', 'محل کار'];
@@ -232,7 +233,7 @@ class _SoilPanelState extends State<SoilPanel> {
         haptic: TapFeel.light,
         label: cta,
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (cur == Soil.dry) ...[const Icon(Icons.water_drop_rounded, size: 20, color: Colors.white), const SizedBox(width: 8)],
+          if (cur == Soil.dry) ...[const Icon(Ph.dropFill, size: 20, color: Colors.white), const SizedBox(width: 8)],
           Text(cta, style: T.headline.copyWith(color: cur == null ? g.muted : Colors.white, fontWeight: FontWeight.w700, height: 1.2)),
         ]),
       ),
@@ -261,7 +262,7 @@ Future<void> showHowToCheck(BuildContext context) {
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Padding(padding: const EdgeInsets.only(top: 9), child: Icon(Icons.circle, size: 7, color: g.tint)),
+            Padding(padding: const EdgeInsets.only(top: 9), child: Icon(Ph.circleFill, size: 7, color: g.tint)),
             const SizedBox(width: 10),
             Expanded(child: Text(s, style: T.callout)),
           ]),
@@ -333,10 +334,10 @@ Future<int?> pickPastDay(BuildContext context, {required int earliest, required 
           Text('یا', style: T.callout.copyWith(color: g.muted)),
           const Spacer(),
           IconButton.filledTonal(
-              tooltip: 'یک روز جلوتر', onPressed: day > 0 ? () => set(() => day--) : null, icon: const Icon(Icons.remove_rounded)),
+              tooltip: 'یک روز جلوتر', onPressed: day > 0 ? () => set(() => day--) : null, icon: const Icon(Ph.minus)),
           SizedBox(width: 110, child: Text(label(day), style: T.headline, textAlign: TextAlign.center)),
           IconButton.filledTonal(
-              tooltip: 'یک روز عقب‌تر', onPressed: day < maxBack ? () => set(() => day++) : null, icon: const Icon(Icons.add_rounded)),
+              tooltip: 'یک روز عقب‌تر', onPressed: day < maxBack ? () => set(() => day++) : null, icon: const Icon(Ph.plus)),
         ]),
       ],
       const SizedBox(height: 4),
@@ -381,7 +382,7 @@ Future<void> showLogSheet(BuildContext context, MyPlant m, CareLog l) async {
       Text('${relativeDayFa(l.at)} · ${shortDateFa(l.at)}', style: T.callout.copyWith(color: g.muted)),
       const SizedBox(height: 16),
       if (l.type == 'WATER') ...[
-        SecondaryButton('روزش رو عوض کن', () => Navigator.pop(c, 'move'), icon: Icons.event_rounded),
+        SecondaryButton('روزش رو عوض کن', () => Navigator.pop(c, 'move'), icon: Ph.calendarBlankFill),
         const SizedBox(height: 12),
       ],
       Tactile(
@@ -449,9 +450,9 @@ Future<bool> showEditPlantSheet(BuildContext context, MyPlant m) async {
                 textDirection: TextDirection.rtl,
                 child: SafeArea(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    ListTile(leading: const Icon(Icons.photo_camera_rounded), title: const Text('دوربین'),
+                    ListTile(leading: const Icon(Ph.cameraFill), title: const Text('دوربین'),
                         onTap: () => Navigator.pop(cc, ImageSource.camera)),
-                    ListTile(leading: const Icon(Icons.photo_library_rounded), title: const Text('گالری'),
+                    ListTile(leading: const Icon(Ph.imagesFill), title: const Text('گالری'),
                         onTap: () => Navigator.pop(cc, ImageSource.gallery)),
                   ]),
                 ),
@@ -473,7 +474,7 @@ Future<bool> showEditPlantSheet(BuildContext context, MyPlant m) async {
               PlantPhoto(m.speciesId, file: removePhoto ? null : photo, radius: leafRadiusSmall),
               Container(
                 decoration: BoxDecoration(borderRadius: leafRadiusSmall, color: const Color(0x66000000)),
-                child: const Icon(Icons.photo_camera_rounded, color: Colors.white),
+                child: const Icon(Ph.cameraFill, color: Colors.white),
               ),
             ]),
           ),
@@ -507,7 +508,7 @@ Future<bool> showEditPlantSheet(BuildContext context, MyPlant m) async {
         for (final r in rooms)
           ChoiceChip(label: Text(r), selected: room == r, onSelected: (_) => set(() => room = r)),
         ActionChip(
-          avatar: const Icon(Icons.add_rounded, size: 18),
+          avatar: const Icon(Ph.plus, size: 18),
           label: const Text('جدید'),
           onPressed: () async {
             final t = TextEditingController();
@@ -554,10 +555,10 @@ Future<bool> showEditPlantSheet(BuildContext context, MyPlant m) async {
       if (!auto)
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           IconButton.filledTonal(
-              tooltip: 'کمتر', onPressed: manual > 1 ? () => set(() => manual--) : null, icon: const Icon(Icons.remove_rounded)),
+              tooltip: 'کمتر', onPressed: manual > 1 ? () => set(() => manual--) : null, icon: const Icon(Ph.minus)),
           SizedBox(width: 130, child: Text('هر ${fa(manual)} روز', style: T.title2, textAlign: TextAlign.center)),
           IconButton.filledTonal(
-              tooltip: 'بیشتر', onPressed: manual < 90 ? () => set(() => manual++) : null, icon: const Icon(Icons.add_rounded)),
+              tooltip: 'بیشتر', onPressed: manual < 90 ? () => set(() => manual++) : null, icon: const Icon(Ph.plus)),
         ]),
       const SizedBox(height: 18),
       Row(children: [

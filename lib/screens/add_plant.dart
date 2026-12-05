@@ -8,6 +8,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import 'my_plant.dart';
+import '../ui/ph.dart';
 
 class AddPlantScreen extends StatefulWidget {
   final String speciesId;
@@ -108,9 +109,9 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(color: g.card, borderRadius: sectionRadius),
           child: Row(children: [
-            IconButton.filledTonal(onPressed: days > 1 ? () => setState(() => days--) : null, icon: const Icon(Icons.remove_rounded)),
+            IconButton.filledTonal(onPressed: days > 1 ? () => setState(() => days--) : null, icon: const Icon(Ph.minus)),
             Expanded(child: Text('${fa(days)} روز', style: T.title2, textAlign: TextAlign.center)),
-            IconButton.filledTonal(onPressed: days < 60 ? () => setState(() => days++) : null, icon: const Icon(Icons.add_rounded)),
+            IconButton.filledTonal(onPressed: days < 60 ? () => setState(() => days++) : null, icon: const Icon(Ph.plus)),
           ]),
         ),
         const SizedBox(height: 6),

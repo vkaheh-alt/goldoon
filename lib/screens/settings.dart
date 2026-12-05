@@ -9,6 +9,7 @@ import '../routes.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../ui/ph.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -113,7 +114,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 : Account.I.signedIn
                     ? toFa(Account.I.phone)
                     : 'پشتیبان گیاه‌ها روی حسابت؛ روی گوشی جدید هم برمی‌گردند',
-            leading: const RowIcon(Icons.account_circle_outlined, Color(0xFF3CF58C)),
+            leading: const RowIcon(Ph.userCircle, Color(0xFF3CF58C)),
             value: Account.I.signedIn ? 'پشتیبان روشن' : null,
             valueColor: g.tint,
             onTap: !Account.I.available
@@ -133,7 +134,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListRow(
             title: 'اعلان یادآور',
             subtitle: notifOk ? null : 'خاموشه؛ بدون اجازه‌ی اعلان، یادآور آب نمیاد',
-            leading: const RowIcon(Icons.notifications_rounded, Color(0xFFFF3B30)),
+            leading: const RowIcon(Ph.bellFill, Color(0xFFFF3B30)),
             value: notifOk ? 'روشن' : 'روشن کن',
             valueColor: notifOk ? null : g.dangerFg,
             onTap: () async {
@@ -146,7 +147,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListRow(
             title: 'ساعت اعلان',
             subtitle: 'روزی یک بار، فقط روزهایی که گیاهی نوبتشه',
-            leading: const RowIcon(Icons.schedule_rounded, Color(0xFF5E5CE6)),
+            leading: const RowIcon(Ph.clock, Color(0xFF5E5CE6)),
             value: toFa('${prefs.reminderHour}:${prefs.reminderMinute.toString().padLeft(2, '0')}'),
             onTap: () async {
               final t = await showTimePicker(
@@ -163,7 +164,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListRow(
             title: 'اول خاک رو بپرس',
             subtitle: prefs.askSoil ? 'قبل از آب دادن خاک رو چک می‌کنی و فاصله‌ی آب یاد گرفته می‌شه' : 'خاموش: مثل قبل، مستقیم «آب دادم»',
-            leading: const RowIcon(Icons.touch_app_rounded, Color(0xFF3CF58C)),
+            leading: const RowIcon(Ph.handPointing, Color(0xFF3CF58C)),
             trailing: Switch(
               value: prefs.askSoil,
               onChanged: (v) async {
@@ -176,7 +177,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListRow(
             title: 'نکته‌های فصل',
             subtitle: 'کارت روی صفحه‌ی امروز، فقط وقتی به گیاه‌هات ربط داره',
-            leading: const RowIcon(Icons.wb_twilight_rounded, Color(0xFFFFB547)),
+            leading: const RowIcon(Ph.sunHorizon, Color(0xFFFFB547)),
             trailing: Switch(
               value: prefs.seasonTips,
               onChanged: (v) {
@@ -187,7 +188,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           ListRow(
             title: 'گربه یا سگ دارم',
-            leading: const RowIcon(Icons.pets_rounded, Color(0xFF8E8E93)),
+            leading: const RowIcon(Ph.pawPrintFill, Color(0xFF8E8E93)),
             trailing: Switch(
               value: prefs.hasPets,
               onChanged: (v) => setState(() => prefs.hasPets = v),
@@ -199,7 +200,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListRow(
             title: 'شناسایی گیاه',
             subtitle: App.I.identifier.isDemo ? 'حالت نمایشی؛ نتیجه‌ها تصادفی‌اند' : 'Pl@ntNet',
-            leading: const RowIcon(Icons.center_focus_weak_rounded, Color(0xFF34C759)),
+            leading: const RowIcon(Ph.scan, Color(0xFF34C759)),
             value: App.I.identifier.isDemo ? 'کلید بذار' : 'فعال',
             valueColor: App.I.identifier.isDemo ? g.warnFg : g.tint,
             onTap: _editPlantNetKey,
@@ -207,20 +208,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListRow(
             title: 'سرویس تشخیص از روی عکس',
             subtitle: HealthService.available ? 'Plant.id' : 'بدون آن، تشخیص با سؤال کار می‌کند',
-            leading: const RowIcon(Icons.healing_rounded, Color(0xFFFF9F0A)),
+            leading: const RowIcon(Ph.bandaids, Color(0xFFFF9F0A)),
             value: HealthService.available ? 'فعال' : 'کلید بذار',
             valueColor: HealthService.available ? g.tint : g.warnFg,
             onTap: _editPlantIdKey,
           ),
           ListRow(
             title: 'کالیبره کردن لوکس‌متر',
-            leading: const RowIcon(Icons.tune_rounded, Color(0xFFFF9F0A)),
+            leading: const RowIcon(Ph.slidersHorizontal, Color(0xFFFF9F0A)),
             value: 'ضریب ${faFactor(prefs.calibration)}',
             onTap: () => openCalibration(context).then((_) => setState(() {})),
           ),
           ListRow(
             title: 'اشتراک گلدون',
-            leading: const RowIcon(Icons.workspace_premium_rounded, Color(0xFF34C759)),
+            leading: const RowIcon(Ph.crownSimpleFill, Color(0xFF34C759)),
             value: prefs.subscribed ? 'فعال' : 'رایگان',
             onTap: () => openPaywall(context, 'settings'),
           ),

@@ -14,6 +14,8 @@ import 'care_more.dart';
 import 'check_all.dart';
 import 'my_plants.dart';
 import 'shell.dart';
+import '../ui/ph.dart';
+import '../ui/illus.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -97,17 +99,17 @@ class HomeScreen extends StatelessWidget {
                   TwoWeight(greet, 'بخیر', size: 32),
                 ]),
               ),
-              FillIconButton(Icons.tune_rounded, 'تنظیمات', () => openSettings(context)),
+              FillIconButton(Ph.slidersHorizontal, 'تنظیمات', () => openSettings(context)),
             ]),
             if (app.extras.onTrip) ...[
               const SizedBox(height: 12),
-              BannerBox('حالت سفر روشنه؛ تا ${shortDateFa(app.extras.tripBack)} یادآوری نمی‌فرستیم.', Icons.luggage_rounded, BannerKind.neutral,
+              BannerBox('حالت سفر روشنه؛ تا ${shortDateFa(app.extras.tripBack)} یادآوری نمی‌فرستیم.', Ph.suitcaseRolling, BannerKind.neutral,
                   action: 'برگشتم', onAction: () => endTrip(context)),
             ],
             for (final id in app.extras.propReminders)
               if (DateTime.now().month >= 6 && DateTime.now().month <= 9 && app.plants.byId(id) != null) ...[
                 const SizedBox(height: 12),
-                BannerBox('تابستونه؛ وقت قلمه‌ی ${app.plants.byId(id)!.nameFa}', Icons.content_cut_rounded, BannerKind.neutral,
+                BannerBox('تابستونه؛ وقت قلمه‌ی ${app.plants.byId(id)!.nameFa}', Ph.scissors, BannerKind.neutral,
                     action: 'راهنما', onAction: () {
                   app.extras.propReminders = [for (final x in app.extras.propReminders) if (x != id) x];
                   openPropagate(context, id);
@@ -115,7 +117,7 @@ class HomeScreen extends StatelessWidget {
               ],
             if (pending > 0) ...[
               const SizedBox(height: 12),
-              BannerBox('${fa(pending)} عکس در صف شناسایی؛ با اتصال به اینترنت دوباره امتحان می‌کنیم', Icons.hourglass_top_rounded,
+              BannerBox('${fa(pending)} عکس در صف شناسایی؛ با اتصال به اینترنت دوباره امتحان می‌کنیم', Ph.hourglassHigh,
                   BannerKind.neutral),
             ],
             const SizedBox(height: 18),
@@ -159,20 +161,20 @@ class HomeScreen extends StatelessWidget {
                 ListRow(
                   title: 'گیاهم چشه؟',
                   subtitle: 'بنویس چی شده، مثل وقتی به یه دوست می‌گی',
-                  leading: const RowIcon(Icons.chat_bubble_outline_rounded, Color(0xFFB07B2C)),
+                  leading: const RowIcon(Ph.chatCircleDots, Color(0xFFB07B2C)),
                   onTap: () => openAsk(context),
                 ),
                 ListRow(
                   title: 'تشخیص با عکس یا چند سؤال',
                   subtitle: 'برگ زرد، لکه، آفت، پژمردگی',
-                  leading: const RowIcon(Icons.healing_rounded, Color(0xFFB4483A)),
+                  leading: const RowIcon(Ph.bandaids, Color(0xFFB4483A)),
                   onTap: () => openDiagnose(context),
                 ),
                 if (mine.isNotEmpty && !app.extras.onTrip)
                   ListRow(
                     title: 'دارم می‌رم سفر',
                     subtitle: 'برنامه‌ی آب گیاه‌ها و پیام برای همسایه',
-                    leading: const RowIcon(Icons.luggage_rounded, Color(0xFF2F7FB8)),
+                    leading: const RowIcon(Ph.suitcaseRolling, Color(0xFF2F7FB8)),
                     onTap: () => openTrip(context),
                   ),
               ]),
@@ -248,7 +250,7 @@ class _HeroPlantCard extends StatelessWidget {
               Text(cta, style: T.footnote.copyWith(color: g.muted, fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),
               PulseButton(
-                icon: Icons.arrow_back_rounded,
+                icon: Ph.arrowLeft,
                 label: cta,
                 pulsing: due,
                 size: 72,
@@ -293,7 +295,7 @@ class _EmptyHero extends StatelessWidget {
           right: 22,
           bottom: 22,
           child: PulseButton(
-            icon: Icons.center_focus_weak_rounded,
+            icon: Ph.scan,
             label: 'شناسایی با دوربین',
             size: 72,
             color: G.leaf,
@@ -428,10 +430,11 @@ class _TipCard extends StatelessWidget {
         decoration: BoxDecoration(color: g.tint, borderRadius: BorderRadius.circular(26)),
         child: Row(children: [
           Container(
-            width: 44,
-            height: 44,
-            decoration: const BoxDecoration(color: Color(0x26FFFFFF), shape: BoxShape.circle),
-            child: Icon(tip.id == 'summer_sun' ? Icons.wb_sunny_rounded : Icons.ac_unit_rounded, size: 22, color: Colors.white),
+            width: 48,
+            height: 48,
+            padding: const EdgeInsets.all(7),
+            decoration: const BoxDecoration(color: Color(0x33FFFFFF), shape: BoxShape.circle),
+            child: Illus(tip.id == 'summer_sun' ? Ill.sun : Ill.snowflake, size: 34),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -445,7 +448,7 @@ class _TipCard extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: const BoxDecoration(color: G.leafDeep, shape: BoxShape.circle),
-            child: const Icon(Icons.arrow_back_rounded, size: 18, color: Colors.white),
+            child: const Icon(Ph.arrowLeft, size: 18, color: Colors.white),
           ),
         ]),
       ),

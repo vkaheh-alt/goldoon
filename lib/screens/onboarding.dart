@@ -16,6 +16,7 @@ import '../ui/widgets.dart';
 import '../util/fa.dart';
 import 'scan.dart';
 import 'shell.dart';
+import '../ui/ph.dart';
 
 /// انبوردینگ ۷ قدمی: هر امکان با یک کار کوچک یاد داده می‌شود (نه با متن).
 /// سلام ← خاک ← نور ← شناسایی ← گیاه‌هات ← یادآور ← باغچه‌ت آماده‌ست
@@ -180,7 +181,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _cta() {
     final g = G.of(context);
-    Widget main(String text, VoidCallback? onTap, {Color? color, IconData icon = Icons.arrow_back_rounded}) => Tactile(
+    Widget main(String text, VoidCallback? onTap, {Color? color, IconData icon = Ph.arrowLeft}) => Tactile(
           onTap: onTap,
           width: double.infinity,
           face: color ?? g.tint,
@@ -205,14 +206,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ? main('آب بده', () {
                   HapticFeedback.mediumImpact();
                   setState(() => watered = true);
-                }, color: G.water, icon: Icons.water_drop_rounded)
+                }, color: G.water, icon: Ph.dropFill)
               : main('بعدی', _next),
           4 => main(
               picked.isEmpty ? 'هیچ‌کدوم، با عکس اضافه می‌کنم' : '${fa(picked.length)} گیاه به باغچه‌م اضافه کن',
               _next,
               color: picked.isEmpty ? g.ink : g.tint),
           5 => Column(mainAxisSize: MainAxisSize.min, children: [
-              main('یادآور رو روشن کن', _enableReminders, icon: Icons.notifications_active_rounded),
+              main('یادآور رو روشن کن', _enableReminders, icon: Ph.bellRingingFill),
               secondary('بعداً', _next),
             ]),
           6 => Column(mainAxisSize: MainAxisSize.min, children: [
@@ -609,7 +610,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(color: G.leaf, borderRadius: BorderRadius.circular(12)),
-                    child: const Icon(Icons.eco_rounded, color: Colors.white, size: 22),
+                    child: const Icon(Ph.leafFill, color: Colors.white, size: 22),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -802,7 +803,7 @@ class _PickTile extends StatelessWidget {
                     width: 24,
                     height: 24,
                     decoration: BoxDecoration(color: g.tint, shape: BoxShape.circle),
-                    child: const Icon(Icons.check_rounded, size: 15, color: Colors.white),
+                    child: const Icon(Ph.check, size: 15, color: Colors.white),
                   ),
                 ),
               ),

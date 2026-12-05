@@ -30,7 +30,15 @@ flutter:
     - assets/photo_credits.json
     - assets/photos/
     - assets/cutouts/
+    - assets/illustrations/
+    - assets/licenses/
   fonts:
+    - family: Phosphor
+      fonts:
+        - asset: assets/fonts/phosphor_regular.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/phosphor_fill.ttf
     - family: Vazirmatn
       fonts:
         - asset: assets/fonts/vazirmatn_extralight.ttf

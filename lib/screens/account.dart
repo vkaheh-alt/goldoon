@@ -8,6 +8,7 @@ import '../ui/leaf.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../ui/ph.dart';
 
 /// ورود با شماره موبایل و کد پیامکی (اختیاری). بعد از ورود، داده‌ها روی سرور پشتیبان‌گیری می‌شوند.
 class LoginScreen extends StatefulWidget {
@@ -119,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
         const Positioned(top: -40, left: -90, child: GrowthRings()),
         ListView(padding: EdgeInsets.fromLTRB(20, top + 10, 20, 40), children: [
           Row(children: [
-            FillIconButton(Icons.arrow_forward_rounded, 'بازگشت', () {
+            FillIconButton(Ph.arrowRight, 'بازگشت', () {
               if (codeSent) {
                 setState(() {
                   codeSent = false;
@@ -141,7 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 borderRadius: leafRadius(42, 14),
                 boxShadow: [BoxShadow(color: g.tint.withOpacity(0.25), blurRadius: 40)],
               ),
-              child: Icon(codeSent ? Icons.sms_outlined : Icons.cloud_done_outlined, size: 40, color: g.tint),
+              child: Icon(codeSent ? Ph.chatText : Ph.cloudCheck, size: 40, color: g.tint),
             ),
           ),
           const SizedBox(height: 20),
@@ -183,7 +184,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           if (error != null) ...[
             const SizedBox(height: 12),
-            BannerBox(error!, Icons.error_outline_rounded, BannerKind.danger),
+            BannerBox(error!, Ph.warningCircle, BannerKind.danger),
           ],
           const SizedBox(height: 20),
           PrimaryButton(
@@ -192,7 +193,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ? (toLatin(_code.text).trim().length == 5 ? _verify : null)
                 : (_phoneOk ? _send : null),
             loading: busy,
-            icon: codeSent ? Icons.login_rounded : Icons.sms_outlined,
+            icon: codeSent ? Ph.signIn : Ph.chatText,
           ),
           if (codeSent) ...[
             const SizedBox(height: 8),
@@ -291,11 +292,11 @@ class AccountScreen extends StatelessWidget {
               ListRow(
                 title: toFa(a.phone),
                 subtitle: 'شماره‌ی ورود',
-                leading: const RowIcon(Icons.phone_iphone_rounded, Color(0xFF3CF58C)),
+                leading: const RowIcon(Ph.deviceMobile, Color(0xFF3CF58C)),
               ),
               ListRow(
                 title: 'آخرین پشتیبان',
-                leading: const RowIcon(Icons.cloud_done_outlined, Color(0xFF5CC8FF)),
+                leading: const RowIcon(Ph.cloudCheck, Color(0xFF5CC8FF)),
                 value: a.syncing ? 'در حال ذخیره…' : (last == 0 ? 'هنوز نه' : relativeDayFa(last)),
               ),
             ]),
@@ -309,7 +310,7 @@ class AccountScreen extends StatelessWidget {
                     } on AccountError catch (e) {
                       if (context.mounted) showToast(context, e.message);
                     }
-                  }, icon: Icons.cloud_upload_outlined),
+                  }, icon: Ph.cloudArrowUp),
             const SizedBox(height: 24),
             TextButton(
               onPressed: () async {

@@ -11,6 +11,7 @@ import '../util/fa.dart';
 import '../util/lux_math.dart';
 import 'theme.dart';
 import 'widgets.dart';
+import 'ph.dart';
 
 /*
  * گرافیک‌های طراحی ۳: گیاه بدون زمینه، خط زمان آب، ریتم آبیاری، صفحه‌ی نیم‌دایره‌ی نور،
@@ -164,7 +165,7 @@ class WaterTimeline extends StatelessWidget {
           decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(28)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
-              const Icon(Icons.water_drop_rounded, size: 18, color: G.water),
+              const Icon(Ph.dropFill, size: 18, color: G.water),
               const SizedBox(width: 6),
               Text('آب بعدی', style: T.overline.copyWith(color: g.muted)),
               const Spacer(),
@@ -677,7 +678,7 @@ class _SoilSliderState extends State<SoilSlider> {
                       boxShadow: [BoxShadow(color: Color(0x2E000000), blurRadius: 14, offset: Offset(0, 6))],
                     ),
                     child: Icon(
-                      shown == Soil.dry ? Icons.grain_rounded : Icons.water_drop_rounded,
+                      shown == Soil.dry ? Ph.grains : Ph.dropFill,
                       size: 20,
                       color: SoilSlider.colorOf(shown),
                     ),

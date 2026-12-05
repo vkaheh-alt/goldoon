@@ -8,6 +8,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import 'library.dart';
+import '../ui/ph.dart';
 
 /*
  * «گیاه مناسب من» — پیشنهاد خرید گیاه با چهار سؤال.
@@ -117,7 +118,7 @@ class _FinderScreenState extends State<FinderScreen> {
             ),
             TextButton.icon(
               onPressed: () => openLux(context),
-              icon: Icon(Icons.wb_sunny_outlined, color: g.tint),
+              icon: Icon(Ph.sun, color: g.tint),
               label: Text('نور اون‌جا رو نمی‌دونی؟ با لوکس‌متر بسنج', style: T.callout.copyWith(color: g.tint, fontWeight: FontWeight.w600)),
             ),
           ],
@@ -127,7 +128,7 @@ class _FinderScreenState extends State<FinderScreen> {
           left: 16,
           right: 16,
           child: Row(children: [
-            GlassIconButton(icon: Icons.close_rounded, label: 'بستن', onTap: () => Navigator.of(context).pop()),
+            GlassIconButton(icon: Ph.x, label: 'بستن', onTap: () => Navigator.of(context).pop()),
             const Spacer(),
             Glass(
               child: Material(
@@ -252,7 +253,7 @@ class FinderResultsScreen extends StatelessWidget {
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.only(top: 40),
-                child: StateMessage(Icons.tune_rounded, 'گیاهی پیدا نشد', 'یکی از شرایط رو تغییر بده؛ مثلاً نور رو یک درجه بیشتر بگیر.'),
+                child: StateMessage(Ph.slidersHorizontal, 'گیاهی پیدا نشد', 'یکی از شرایط رو تغییر بده؛ مثلاً نور رو یک درجه بیشتر بگیر.'),
               ),
             ),
           SliverPadding(
@@ -276,7 +277,7 @@ class FinderResultsScreen extends StatelessWidget {
         Positioned(
           top: top + 12,
           right: 16,
-          child: GlassIconButton(icon: Icons.arrow_back_rounded, label: 'بازگشت', onTap: () => Navigator.of(context).pop()),
+          child: GlassIconButton(icon: Ph.arrowRight, label: 'بازگشت', onTap: () => Navigator.of(context).pop()),
         ),
         Positioned(
           left: 0,
@@ -289,7 +290,7 @@ class FinderResultsScreen extends StatelessWidget {
                 child: Text('روی هر گیاه بزن تا راهنمای کاملش رو ببینی', style: T.footnote.copyWith(color: g.muted)),
               ),
             ),
-            TintedCapsule(text: 'تغییر شرایط', icon: Icons.tune_rounded, onTap: () => Navigator.of(context).pop()),
+            TintedCapsule(text: 'تغییر شرایط', icon: Ph.slidersHorizontal, onTap: () => Navigator.of(context).pop()),
           ]),
         ),
       ]),

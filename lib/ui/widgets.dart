@@ -5,6 +5,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/app.dart';
 import '../data/plant.dart';
+import 'illus.dart';
+import 'ph.dart';
 import 'theme.dart';
 
 /*
@@ -126,12 +128,25 @@ class RowIcon extends StatelessWidget {
   const RowIcon(this.icon, this.bg, {super.key});
 
   @override
-  Widget build(BuildContext context) => Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(color: bg.withOpacity(0.13), borderRadius: BorderRadius.circular(14)),
-        child: Icon(icon, size: 21, color: Color.lerp(bg, Colors.black, 0.32)),
+  Widget build(BuildContext context) {
+    final ill = Ill.forRow[icon];
+    if (ill != null) {
+      // تصویر سه‌بعدی روی کاشی روشن
+      return Container(
+        width: 42,
+        height: 42,
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(color: bg.withOpacity(0.10), borderRadius: BorderRadius.circular(14)),
+        child: Illus(ill, size: 30),
       );
+    }
+    return Container(
+      width: 42,
+      height: 42,
+      decoration: BoxDecoration(color: bg.withOpacity(0.13), borderRadius: BorderRadius.circular(14)),
+      child: Icon(icon, size: 21, color: Color.lerp(bg, Colors.black, 0.32)),
+    );
+  }
 }
 
 /// ردیف استاندارد: leading + عنوان/زیرعنوان + مقدار یا trailing (شِورون اگر قابل لمس است)
@@ -268,7 +283,7 @@ class PlantPhoto extends StatelessWidget {
       alignment: Alignment.center,
       child: LayoutBuilder(builder: (c, box) {
         final s = (box.maxHeight.isFinite ? box.maxHeight : 80) * 0.45;
-        return Icon(Icons.local_florist_rounded, size: s.clamp(16, 120).toDouble(), color: g.tint.withOpacity(0.55));
+        return Icon(Ph.flowerFill, size: s.clamp(16, 120).toDouble(), color: g.tint.withOpacity(0.55));
       }),
     );
     if (file != null && File(file!).existsSync()) {
@@ -351,7 +366,11 @@ class StateMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final g = G.of(context);
+    final ill = Ill.forState[icon];
     return Column(mainAxisSize: MainAxisSize.min, children: [
+      if (ill != null)
+        Illus(ill, size: 130, float: true)
+      else
       Container(
         width: 120,
         height: 120,
@@ -595,7 +614,7 @@ void showToast(BuildContext context, String text, {String? action, VoidCallback?
   m.hideCurrentSnackBar();
   m.showSnackBar(SnackBar(
     content: Row(children: [
-      const Icon(Icons.check_circle_rounded, size: 20, color: Color(0xFFB9D38F)),
+      const Icon(Ph.checkCircleFill, size: 20, color: Color(0xFFB9D38F)),
       const SizedBox(width: 10),
       Expanded(child: Text(text, style: T.callout.copyWith(color: Colors.white, height: 1.4))),
     ]),
@@ -661,6 +680,6 @@ class ForwardChevron extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Directionality(
         textDirection: TextDirection.ltr,
-        child: Icon(Icons.chevron_left_rounded, size: size, color: color ?? G.of(context).muted),
+        child: Icon(Ph.caretLeft, size: size, color: color ?? G.of(context).muted),
       );
 }

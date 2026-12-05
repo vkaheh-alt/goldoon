@@ -12,6 +12,7 @@ import '../util/lux_math.dart';
 import 'care_more.dart';
 import 'care_sheets.dart';
 import 'my_plants.dart';
+import '../ui/ph.dart';
 
 class MyPlantScreen extends StatefulWidget {
   final int id;
@@ -62,7 +63,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
         if (m == null) {
           return Scaffold(
             appBar: AppBar(),
-            body: const Center(child: StateMessage(Icons.spa_outlined, 'این گیاه حذف شده', 'از فهرست گیاه‌های من دوباره انتخاب کن.')),
+            body: const Center(child: StateMessage(Ph.plant, 'این گیاه حذف شده', 'از فهرست گیاه‌های من دوباره انتخاب کن.')),
           );
         }
         final p = App.I.plants.byId(m.speciesId);
@@ -85,13 +86,13 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                     tooltip: 'بازگشت',
                     iconSize: 26,
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: Icon(Icons.arrow_forward_rounded, color: g.ink),
+                    icon: Icon(Ph.arrowRight, color: g.ink),
                   ),
                   const Spacer(),
                   IconButton(
                     tooltip: 'ویرایش گیاه',
                     onPressed: () => _edit(m),
-                    icon: Icon(Icons.edit_outlined, color: g.ink),
+                    icon: Icon(Ph.pencilSimple, color: g.ink),
                   ),
                 ]),
               ),
@@ -132,7 +133,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                     Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Expanded(
                         child: _PanelStat(
-                          icon: Icons.water_drop_outlined,
+                          icon: Ph.drop,
                           title: 'آب',
                           value: 'هر ${fa(m.interval)} روز${m.autoWater && App.I.canLearn(m) ? ' (${winter ? 'زمستون' : 'تابستون'})' : ''}',
                           onTap: () => _edit(m),
@@ -140,7 +141,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                       ),
                       Expanded(
                         child: _PanelStat(
-                          icon: Icons.wb_sunny_outlined,
+                          icon: Ph.sun,
                           title: 'نور',
                           value: m.lastLux != null
                               ? '${m.lastLuxEstimated ? '≈' : ''}${fa(m.lastLux!)} لوکس · $lightText'
@@ -154,7 +155,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                       if (p != null && p.tempMinC != null)
                         Expanded(
                           child: _PanelStat(
-                            icon: Icons.thermostat_outlined,
+                            icon: Ph.thermometerSimple,
                             title: 'دما',
                             value: 'نه کمتر از ${fa(p.tempMinC ?? 0)}°',
                             onTap: () => openSpecies(context, p.id),
@@ -211,7 +212,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                       alignment: AlignmentDirectional.centerStart,
                       child: TextButton.icon(
                         onPressed: () => showWhenSheet(context, m),
-                        icon: Icon(Icons.water_drop_outlined, size: 18, color: g.tint),
+                        icon: Icon(Ph.drop, size: 18, color: g.tint),
                         label: Text('بدون چک کردن خاک، فقط ثبت کن آب دادم', style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w700)),
                       ),
                     )
@@ -223,33 +224,33 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                     ListRow(
                       title: 'گیاهم چشه؟',
                       subtitle: 'بنویس چی شده؛ از بین مشکل‌های منبع‌دار حدس می‌زنم',
-                      leading: const RowIcon(Icons.chat_bubble_outline_rounded, Color(0xFFB07B2C)),
+                      leading: const RowIcon(Ph.chatCircleDots, Color(0xFFB07B2C)),
                       onTap: () => openAsk(context, myPlantId: m.id),
                     ),
                     ListRow(
                       title: 'گیاهم مریضه',
                       subtitle: 'تشخیص با عکس یا چند سؤال، همراه درمان',
-                      leading: const RowIcon(Icons.healing_rounded, Color(0xFFB07B2C)),
+                      leading: const RowIcon(Ph.bandaids, Color(0xFFB07B2C)),
                       onTap: () => openDiagnose(context, myPlantId: m.id),
                     ),
                     ListRow(
                       title: 'از گیاه‌پزشک بپرس',
                       subtitle: 'برگ زرد، لکه، پژمردگی… با عکس بپرس',
-                      leading: const RowIcon(Icons.medical_services_outlined, Color(0xFFB4483A)),
+                      leading: const RowIcon(Ph.firstAidKit, Color(0xFFB4483A)),
                       onTap: () => openDoctor(context, myPlantId: m.id),
                     ),
                     if (p != null && p.propagationFa != null)
                       ListRow(
                         title: 'تکثیرش کن',
                         subtitle: p.propagationFa,
-                        leading: const RowIcon(Icons.content_cut_rounded, Color(0xFF5E7A3E)),
+                        leading: const RowIcon(Ph.scissors, Color(0xFF5E7A3E)),
                         onTap: () => openPropagate(context, p.id, parentName: m.nickname),
                       ),
                     if (p != null)
                       ListRow(
                         title: 'راهنمای نگهداری',
                         subtitle: 'نور، آب، خاک، کود',
-                        leading: const RowIcon(Icons.menu_book_rounded, Color(0xFF5E7A3E)),
+                        leading: const RowIcon(Ph.bookOpenTextFill, Color(0xFF5E7A3E)),
                         onTap: () => openSpecies(context, p.id),
                       ),
                   ]),
@@ -292,10 +293,10 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                                     ),
                                     child: Icon(
                                       switch (l.type) {
-                                        'WATER' => Icons.water_drop_rounded,
-                                        'LUX' => Icons.wb_sunny_rounded,
-                                        'SOIL' => Icons.touch_app_rounded,
-                                        _ => Icons.circle,
+                                        'WATER' => Ph.dropFill,
+                                        'LUX' => Ph.sunFill,
+                                        'SOIL' => Ph.handPointing,
+                                        _ => Ph.circleFill,
                                       },
                                       size: 16,
                                       color: switch (l.type) {

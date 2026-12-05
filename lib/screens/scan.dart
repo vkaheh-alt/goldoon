@@ -13,6 +13,7 @@ import '../ui/glass.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../ui/ph.dart';
 
 /// شناسایی گیاه با عکس: گرفتن عکس → «در حال شناسایی» → نتیجه (مطمئن / نامطمئن / گیاه نیست / آفلاین / خطای سرور)
 class ScanScreen extends StatefulWidget {
@@ -83,7 +84,7 @@ class _ScanScreenState extends State<ScanScreen> {
           top: top + 12,
           right: 16,
           child: GlassIconButton(
-              icon: Icons.close_rounded, label: 'بستن', variant: GlassVariant.clear, onTap: () => Navigator.of(context).pop()),
+              icon: Ph.x, label: 'بستن', variant: GlassVariant.clear, onTap: () => Navigator.of(context).pop()),
         ),
         if (photo == null) _intro(context),
         if (busy) const Center(child: _LeafFrame(scanning: true)),
@@ -106,7 +107,7 @@ class _ScanScreenState extends State<ScanScreen> {
         child: Padding(
           padding: const EdgeInsets.all(28),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const _LeafFrame(scanning: false, child: Icon(Icons.eco_outlined, size: 64, color: Color(0x803CF58C))),
+            const _LeafFrame(scanning: false, child: Icon(Ph.leaf, size: 64, color: Color(0x803CF58C))),
             const SizedBox(height: 20),
             Text(cameraDenied ? 'برای عکس گرفتن، اجازه‌ی دوربین لازمه' : 'یه برگ یا کل گیاه رو وسط کادر بگیر',
                 style: T.title2.copyWith(color: Colors.white), textAlign: TextAlign.center),
@@ -121,7 +122,7 @@ class _ScanScreenState extends State<ScanScreen> {
             if (App.I.identifier.isDemo) ...[
               const SizedBox(height: 14),
               BannerBox('شناسایی واقعی هنوز روشن نیست و نتیجه‌ها نمایشی‌اند. کلید رایگان Pl@ntNet رو در تنظیمات وارد کن.',
-                  Icons.science_outlined, BannerKind.warning, action: 'تنظیمات', onAction: () => openSettings(context)),
+                  Ph.flask, BannerKind.warning, action: 'تنظیمات', onAction: () => openSettings(context)),
             ],
             if (cameraDenied)
               TextButton(onPressed: openAppSettings, child: Text('باز کردن تنظیمات', style: T.callout.copyWith(color: G.darkMode.tint))),
@@ -146,7 +147,7 @@ class _ScanScreenState extends State<ScanScreen> {
         top: false,
         minimum: const EdgeInsets.fromLTRB(30, 0, 30, 34),
         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          GlassIconButton(icon: Icons.photo_library_outlined, label: 'انتخاب از گالری', dark: true, size: 56, onTap: () => _pick(ImageSource.gallery)),
+          GlassIconButton(icon: Ph.images, label: 'انتخاب از گالری', dark: true, size: 56, onTap: () => _pick(ImageSource.gallery)),
           Pressable(
             label: photo == null ? 'عکس بگیر' : 'دوباره عکس بگیر',
             scale: 0.9,
@@ -162,11 +163,11 @@ class _ScanScreenState extends State<ScanScreen> {
                   color: G.darkMode.tint,
                   boxShadow: [BoxShadow(color: G.darkMode.tint.withOpacity(0.5), blurRadius: 24)],
                 ),
-                child: Icon(Icons.photo_camera_rounded, color: G.darkMode.onTint, size: 30),
+                child: Icon(Ph.cameraFill, color: G.darkMode.onTint, size: 30),
               ),
             ),
           ),
-          GlassIconButton(icon: Icons.tune_rounded, label: 'تنظیمات شناسایی', dark: true, size: 56, onTap: () => openSettings(context)),
+          GlassIconButton(icon: Ph.slidersHorizontal, label: 'تنظیمات شناسایی', dark: true, size: 56, onTap: () => openSettings(context)),
         ]),
       );
 
@@ -178,14 +179,14 @@ class _ScanScreenState extends State<ScanScreen> {
         body = [
           if (s.demo)
             BannerBox('نتیجه‌ی نمایشی و تصادفیه، نه شناسایی واقعی. برای شناسایی واقعی کلید Pl@ntNet رو در تنظیمات بذار.',
-                Icons.science_outlined, BannerKind.warning, action: 'تنظیمات', onAction: () => openSettings(context)),
+                Ph.flask, BannerKind.warning, action: 'تنظیمات', onAction: () => openSettings(context)),
           if (s.demo) const SizedBox(height: 10),
           Text(s.isConfident ? 'شناسایی شد' : 'مطمئن نیستیم؛ کدومه؟', style: T.footnote.copyWith(color: g.muted)),
           const SizedBox(height: 8),
           for (final sug in (s.isConfident ? [best] : s.suggestions)) _suggestion(context, g, sug),
           const SizedBox(height: 8),
           if (s.isConfident && best.plant != null && best.exactMatch)
-            PrimaryButton('افزودن به گیاه‌های من', () => openAddPlant(context, best.plant!.id), icon: Icons.add_rounded),
+            PrimaryButton('افزودن به گیاه‌های من', () => openAddPlant(context, best.plant!.id), icon: Ph.plus),
           if (s.remainingToday != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -195,16 +196,16 @@ class _ScanScreenState extends State<ScanScreen> {
           TextButton(onPressed: () => _pick(ImageSource.camera), child: Text('عکس دیگه', style: T.callout.copyWith(color: g.tint))),
         ];
       case IdNoPlant _:
-        body = _message(g, Icons.search_off_rounded, 'گیاهی پیدا نکردیم',
+        body = _message(g, Ph.binoculars, 'گیاهی پیدا نکردیم',
             'از نزدیک‌تر و با نور بیشتر عکس بگیر؛ یه برگ کامل توی کادر باشه. از سهمیه‌ات کم نشد.');
       case IdOffline _:
-        body = _message(g, Icons.wifi_off_rounded, 'اینترنت وصل نیست',
+        body = _message(g, Ph.wifiSlash, 'اینترنت وصل نیست',
             'عکس رو نگه داشتیم؛ وقتی وصل شدی از صفحه‌ی «امروز» دوباره امتحان کن. تا اون موقع از دانشنامه پیداش کن.');
       case IdServerDown _:
-        body = _message(g, Icons.cloud_off_rounded, 'سرور شناسایی در دسترس نیست',
+        body = _message(g, Ph.cloudSlash, 'سرور شناسایی در دسترس نیست',
             'چند دقیقه دیگه دوباره امتحان کن. اگه از ایران وصل می‌شی و باز نشد، با VPN امتحان کن. از سهمیه‌ات کم نشد.');
       case IdServiceProblem e:
-        body = _message(g, Icons.key_off_rounded, 'شناسایی انجام نشد', e.message);
+        body = _message(g, Ph.key, 'شناسایی انجام نشد', e.message);
     }
     return SafeArea(
       top: false,
@@ -226,7 +227,7 @@ class _ScanScreenState extends State<ScanScreen> {
         const SizedBox(height: 6),
         Text(text, style: T.callout.copyWith(color: g.muted)),
         const SizedBox(height: 12),
-        PrimaryButton('دوباره عکس بگیر', () => _pick(ImageSource.camera), icon: Icons.photo_camera_rounded),
+        PrimaryButton('دوباره عکس بگیر', () => _pick(ImageSource.camera), icon: Ph.cameraFill),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text('جستجو در دانشنامه', style: T.callout.copyWith(color: g.tint)),

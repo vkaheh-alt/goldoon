@@ -7,6 +7,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import 'home.dart';
+import '../ui/ph.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
@@ -47,16 +48,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
             decoration: InputDecoration(
               hintText: 'اسم فارسی، محلی یا علمی…',
               hintStyle: T.callout.copyWith(color: g.muted),
-              prefixIcon: Icon(Icons.search_rounded, color: g.muted),
+              prefixIcon: Icon(Ph.magnifyingGlass, color: g.muted),
               suffixIcon: _q.text.isEmpty
                   ? IconButton(
                       tooltip: 'جستجو با دوربین',
                       onPressed: () => openScan(context),
-                      icon: Icon(Icons.photo_camera_outlined, color: g.tint))
+                      icon: Icon(Ph.camera, color: g.tint))
                   : IconButton(
                       tooltip: 'پاک کردن',
                       onPressed: () => setState(_q.clear),
-                      icon: Icon(Icons.close_rounded, color: g.muted)),
+                      icon: Icon(Ph.x, color: g.muted)),
               filled: true,
               fillColor: g.fill,
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
@@ -81,7 +82,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 Text(_q.text.isNotEmpty ? '«${_q.text}» پیدا نشد' : 'گیاهی با این فیلتر نیست', style: T.headline, textAlign: TextAlign.center),
                 Text('املای دیگه رو امتحان کن یا با دوربین بشناس', style: T.footnote.copyWith(color: g.muted)),
                 const SizedBox(height: 10),
-                SecondaryButton('اسکن با دوربین', () => openScan(context), icon: Icons.photo_camera_outlined),
+                SecondaryButton('اسکن با دوربین', () => openScan(context), icon: Ph.camera),
               ]),
             ),
         ]),

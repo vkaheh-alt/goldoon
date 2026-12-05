@@ -15,6 +15,8 @@ import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import 'check_all.dart';
+import '../ui/ph.dart';
+import '../ui/illus.dart';
 
 // ───────────── دو هفته‌ی اول ─────────────
 
@@ -39,6 +41,8 @@ class _NewPlantCardState extends State<NewPlantCard> {
       decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(28)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
+          Illus(Ill.seedling, size: 40),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('روز ${fa(day)} از ${fa(newPlantDays)}', style: T.caption.copyWith(color: g.tint, fontWeight: FontWeight.w800)),
@@ -77,7 +81,7 @@ class _NewPlantCardState extends State<NewPlantCard> {
                       color: done.contains(i) ? g.tint : Colors.transparent,
                       border: Border.all(color: done.contains(i) ? g.tint : const Color(0xFFCFCFCA), width: 2),
                     ),
-                    child: done.contains(i) ? const Icon(Icons.check_rounded, size: 16, color: Colors.white) : null,
+                    child: done.contains(i) ? const Icon(Ph.check, size: 16, color: Colors.white) : null,
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -196,7 +200,10 @@ class _TripScreenState extends State<TripScreen> {
       backgroundColor: g.ground,
       appBar: AppBar(backgroundColor: g.ground, title: Text('حالت سفر', style: T.headline.copyWith(fontWeight: FontWeight.w800))),
       body: ListView(padding: EdgeInsets.fromLTRB(20, 0, 20, 24 + MediaQuery.of(context).padding.bottom), children: [
-        const TwoWeight('نیستی؟', 'چند روز', boldFirst: true, size: 28),
+        Row(children: [
+          const Expanded(child: TwoWeight('نیستی؟', 'چند روز', boldFirst: true, size: 28)),
+          Illus(Ill.luggage, size: 72, float: true),
+        ]),
         Text('برای هر گیاه می‌گم قبل از رفتن چی کار کنی.', style: T.callout.copyWith(color: g.muted)),
         const SizedBox(height: 14),
         Container(
@@ -204,14 +211,14 @@ class _TripScreenState extends State<TripScreen> {
           decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(26)),
           child: Column(children: [
             Row(children: [
-              _round(Icons.remove_rounded, days > 1 ? () => _setDays(days - 1) : null),
+              _round(Ph.minus, days > 1 ? () => _setDays(days - 1) : null),
               Expanded(
                 child: Column(children: [
                   Text(fa(days), style: T.number.copyWith(fontSize: 46, height: 1.15)),
                   Text('روز', style: T.caption.copyWith(color: g.muted)),
                 ]),
               ),
-              _round(Icons.add_rounded, days < 60 ? () => _setDays(days + 1) : null),
+              _round(Ph.plus, days < 60 ? () => _setDays(days + 1) : null),
             ]),
             const SizedBox(height: 8),
             Text('می‌رم ${shortDateFa(_leave)} · برمی‌گردم ${shortDateFa(_leave + days * dayMs)}',
@@ -230,18 +237,18 @@ class _TripScreenState extends State<TripScreen> {
             days > 30
                 ? 'سفر طولانیه؛ برای همه‌ی گیاه‌ها بهتره یکی بهشون سر بزنه.'
                 : 'تابستون خاک گلدون‌ها زودتر خشک می‌شه؛ گلدون‌ها رو از پنجره‌ی آفتابی دور کن (RHS).',
-            Icons.wb_sunny_rounded,
+            Ph.sunFill,
             BannerKind.warning,
           ),
         ] else ...[
           const SizedBox(height: 10),
-          BannerBox('زمستون اگه خونه خنک بمونه، خیلی از گیاه‌ها یکی دو هفته بی‌آب دووم میارن (RHS).', Icons.ac_unit_rounded,
+          BannerBox('زمستون اگه خونه خنک بمونه، خیلی از گیاه‌ها یکی دو هفته بی‌آب دووم میارن (RHS).', Ph.snowflake,
               BannerKind.neutral),
         ],
         if (app.myPlants.isEmpty)
           const Padding(
             padding: EdgeInsets.only(top: 30),
-            child: StateMessage(Icons.spa_outlined, 'هنوز گیاهی نداری', 'اول گیاه‌هات رو اضافه کن.'),
+            child: StateMessage(Ph.plant, 'هنوز گیاهی نداری', 'اول گیاه‌هات رو اضافه کن.'),
           ),
         if (mid.isNotEmpty) ...[
           const SizedBox(height: 18),
@@ -291,7 +298,7 @@ class _TripScreenState extends State<TripScreen> {
         ],
         const SizedBox(height: 18),
         PrimaryButton(mid.isNotEmpty ? 'روشن کن و پیام رو بفرست' : 'حالت سفر رو روشن کن', app.myPlants.isEmpty ? null : () => _start(plan),
-            icon: Icons.luggage_rounded),
+            icon: Ph.suitcaseRolling),
         const SizedBox(height: 6),
         Text('تا روز برگشت یادآوری نمی‌فرستیم؛ روز برگشت، چک خاک گیاه‌ها رو پیشنهاد می‌دیم.',
             textAlign: TextAlign.center, style: T.caption.copyWith(color: g.muted)),
@@ -304,7 +311,7 @@ class _TripScreenState extends State<TripScreen> {
     return Pressable(
       onTap: onTap,
       scale: 0.9,
-      label: icon == Icons.add_rounded ? 'یک روز بیشتر' : 'یک روز کمتر',
+      label: icon == Ph.plus ? 'یک روز بیشتر' : 'یک روز کمتر',
       child: Container(
         width: 52,
         height: 52,
@@ -350,7 +357,7 @@ class _TripScreenState extends State<TripScreen> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Padding(padding: EdgeInsets.only(top: 8), child: Icon(Icons.circle, size: 7, color: G.leaf)),
+                    const Padding(padding: EdgeInsets.only(top: 8), child: Icon(Ph.circleFill, size: 7, color: G.leaf)),
                     const SizedBox(width: 10),
                     Expanded(child: Text(s, style: T.callout)),
                   ]),
@@ -411,7 +418,7 @@ class PropagateScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(22)),
           child: Row(children: [
-            Icon(Icons.content_cut_rounded, color: g.tint),
+            Icon(Ph.scissors, color: g.tint),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -423,7 +430,7 @@ class PropagateScreen extends StatelessWidget {
         ),
         if (offSeason) ...[
           const SizedBox(height: 10),
-          BannerBox('منبع قلمه‌ی ${p.nameFa} رو برای تابستون می‌گه؛ می‌تونم یادت بندازم.', Icons.wb_sunny_rounded, BannerKind.warning),
+          BannerBox('منبع قلمه‌ی ${p.nameFa} رو برای تابستون می‌گه؛ می‌تونم یادت بندازم.', Ph.sunFill, BannerKind.warning),
         ],
         const SizedBox(height: 16),
         if (stem) ...[
@@ -462,7 +469,7 @@ class PropagateScreen extends StatelessWidget {
           app.touch();
           showToast(context, 'هر هفته یه بار می‌پرسم ریشه داده یا نه');
           Navigator.of(context).pop();
-        }, icon: Icons.eco_rounded),
+        }, icon: Ph.leafFill),
         if (offSeason) ...[
           const SizedBox(height: 8),
           SecondaryButton('تابستون یادم بنداز', () {
@@ -471,7 +478,7 @@ class PropagateScreen extends StatelessWidget {
             app.extras.propReminders = l;
             showToast(context, 'تابستون توی صفحه‌ی امروز یادت می‌ندازم');
             Navigator.of(context).pop();
-          }, icon: Icons.alarm_rounded),
+          }, icon: Ph.alarm),
         ],
       ]),
     );
@@ -488,7 +495,7 @@ class CuttingsSection extends StatelessWidget {
     if (list.isEmpty) return const SizedBox.shrink();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: 8),
-      const SectionTitle('قلمه‌ها'),
+      Row(children: [Illus(Ill.scissors, size: 30), const SizedBox(width: 8), const Expanded(child: SectionTitle('قلمه‌ها'))]),
       const SizedBox(height: 8),
       for (final c in list) _CuttingCard(c),
     ]);
@@ -671,7 +678,7 @@ class _AskScreenState extends State<AskScreen> {
             p == null
                 ? 'اگه حیوون یا بچه گیاهی رو خورده، همین الان با دامپزشک یا پزشک تماس بگیر.'
                 : '${p.nameFa}: ${p.toxicityFa}. اگه حیوون یا بچه خورده، همین الان با دامپزشک یا پزشک تماس بگیر.',
-            Icons.warning_amber_rounded,
+            Ph.warning,
             BannerKind.danger,
           ),
         ],
@@ -679,7 +686,7 @@ class _AskScreenState extends State<AskScreen> {
         PrimaryButton('بگو چشه', text.length < 4 ? null : () {
           FocusScope.of(context).unfocus();
           setState(() => asked = true);
-        }, icon: Icons.search_rounded),
+        }, icon: Ph.magnifyingGlass),
         if (asked) ...[
           const SizedBox(height: 18),
           if (found.isNotEmpty) ...[
@@ -706,7 +713,7 @@ class _AskScreenState extends State<AskScreen> {
                 Text('از متنت مطمئن نشدم', style: T.headline.copyWith(fontWeight: FontWeight.w800)),
                 Text('چند سؤال کوتاه جواب بده یا عکس بگیر تا دقیق‌تر بگم.', style: T.footnote.copyWith(color: g.muted)),
                 const SizedBox(height: 10),
-                SecondaryButton('تشخیص با چند سؤال', () => openDiagnose(context, myPlantId: widget.myPlantId), icon: Icons.checklist_rounded),
+                SecondaryButton('تشخیص با چند سؤال', () => openDiagnose(context, myPlantId: widget.myPlantId), icon: Ph.listChecks),
               ]),
             )
           else ...[

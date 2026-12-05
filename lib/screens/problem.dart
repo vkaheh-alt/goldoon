@@ -6,6 +6,7 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import '../routes.dart';
+import '../ui/ph.dart';
 
 /// صفحه‌ی یک آفت/بیماری/مشکل: نشانه‌ها، راه اطمینان، قدم‌های درمان، محصولات با روش مصرف، پیشگیری، منابع
 class ProblemScreen extends StatelessWidget {
@@ -20,7 +21,7 @@ class ProblemScreen extends StatelessWidget {
     if (p == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const Center(child: StateMessage(Icons.help_outline_rounded, 'پیدا نشد', '')),
+        body: const Center(child: StateMessage(Ph.question, 'پیدا نشد', '')),
       );
     }
     final remedies = [for (final r in p.remedies) if (repo.remedies[r] case final x?) x];
@@ -43,7 +44,7 @@ class ProblemScreen extends StatelessWidget {
         Text(p.summary, style: T.callout),
         if (p.note != null) ...[
           const SizedBox(height: 12),
-          BannerBox(p.note!, Icons.info_outline_rounded, BannerKind.neutral),
+          BannerBox(p.note!, Ph.info, BannerKind.neutral),
         ],
         const SizedBox(height: 22),
         const SectionTitle('نشانه‌ها'),
@@ -69,7 +70,7 @@ class ProblemScreen extends StatelessWidget {
           if (hasPets && remedies.any((r) => r.kind == 'product')) ...[
             const SizedBox(height: 10),
             const BannerBox('حیوان خانگی داری: بعد از هر سم‌پاشی، تا خشک شدن گیاه را دور از دسترسش بگذار و آب زیر گلدان را دور بریز.',
-                Icons.pets_rounded, BannerKind.warning),
+                Ph.pawPrintFill, BannerKind.warning),
           ],
           const SizedBox(height: 10),
           for (final r in remedies) ...[_RemedyCard(r), const SizedBox(height: 8)],
@@ -83,7 +84,7 @@ class ProblemScreen extends StatelessWidget {
           ListRow(
             title: 'از گیاه‌پزشک بپرس',
             subtitle: 'سؤال یا عکس درباره‌ی ${p.nameFa}',
-            leading: const RowIcon(Icons.medical_services_outlined, Color(0xFFFF375F)),
+            leading: const RowIcon(Ph.firstAidKit, Color(0xFFFF375F)),
             onTap: () => openDoctor(context),
           ),
         ]),
@@ -92,7 +93,7 @@ class ProblemScreen extends StatelessWidget {
         const SizedBox(height: 10),
         GroupedSection(dividerInset: 16, rows: [
           for (final s in p.sources)
-            ListRow(title: s.title, onTap: () => openUrl(s.url), trailing: Icon(Icons.open_in_new_rounded, size: 18, color: g.muted)),
+            ListRow(title: s.title, onTap: () => openUrl(s.url), trailing: Icon(Ph.arrowSquareOut, size: 18, color: g.muted)),
         ]),
         const SizedBox(height: 12),
         Text('این راهنما جای کارشناس را نمی‌گیرد. هر سم یا کودی را فقط طبق برچسب خودش مصرف کن.',
@@ -171,9 +172,9 @@ class _RemedyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final g = G.of(context);
     final (icon, color) = switch (r.kind) {
-      'product' => (Icons.sanitizer_outlined, const Color(0xFFFF9F0A)),
-      'fertilizer' => (Icons.science_outlined, const Color(0xFF34C759)),
-      _ => (Icons.handyman_outlined, const Color(0xFF0A84FF)),
+      'product' => (Ph.sprayBottle, const Color(0xFFFF9F0A)),
+      'fertilizer' => (Ph.flask, const Color(0xFF34C759)),
+      _ => (Ph.wrench, const Color(0xFF0A84FF)),
     };
     return Material(
       color: g.card,
@@ -196,7 +197,7 @@ class _RemedyCard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(color: g.mint, borderRadius: BorderRadius.circular(14)),
                 child: Row(children: [
-                  Icon(Icons.straighten_rounded, size: 18, color: g.tint),
+                  Icon(Ph.ruler, size: 18, color: g.tint),
                   const SizedBox(width: 8),
                   Expanded(child: Text('مقدار: ${r.dose}', style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w700))),
                 ]),

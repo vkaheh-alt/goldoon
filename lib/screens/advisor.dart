@@ -12,6 +12,8 @@ import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import 'my_plant.dart';
+import '../ui/ph.dart';
+import '../ui/illus.dart';
 
 /// انتخاب جا: جاهایی که نورشان سنجیده شده، یا تخمین (که در نتیجه «تخمینی» گفته می‌شود)
 class PlacePicker extends StatelessWidget {
@@ -43,7 +45,7 @@ class PlacePicker extends StatelessWidget {
                 border: Border.all(color: on ? G.leaf : Colors.transparent, width: 2),
               ),
               child: Row(children: [
-                Icon(p.estimated && p.measuredAt == null ? Icons.wb_twilight_rounded : Icons.wb_sunny_rounded,
+                Icon(p.estimated && p.measuredAt == null ? Ph.sunHorizon : Ph.sunFill,
                     color: on ? g.tint : g.warnFg, size: 22),
                 const SizedBox(width: 12),
                 Expanded(
@@ -52,7 +54,7 @@ class PlacePicker extends StatelessWidget {
                     Text(sub, style: T.caption.copyWith(color: g.muted)),
                   ]),
                 ),
-                if (on) Icon(Icons.check_circle_rounded, color: g.tint),
+                if (on) Icon(Ph.checkCircleFill, color: g.tint),
               ]),
             ),
           ),
@@ -75,7 +77,7 @@ class PlacePicker extends StatelessWidget {
       const SizedBox(height: 4),
       TextButton.icon(
         onPressed: () => openLux(context),
-        icon: Icon(Icons.light_mode_outlined, size: 18, color: g.tint),
+        icon: Icon(Ph.sunDim, size: 18, color: g.tint),
         label: Text('همین الان نور جای جدید رو بسنج', style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w700)),
       ),
     ]);
@@ -126,14 +128,14 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
         backgroundColor: g.ground,
         appBar: AppBar(
           backgroundColor: g.ground,
-          leading: IconButton(tooltip: 'بازگشت', onPressed: _back, icon: const Icon(Icons.arrow_forward_rounded)),
+          leading: IconButton(tooltip: 'بازگشت', onPressed: _back, icon: const Icon(Ph.arrowRight)),
           title: Text('مشاور خرید', style: T.headline.copyWith(fontWeight: FontWeight.w800)),
           actions: [
             if (App.I.extras.wishlist.isNotEmpty)
               IconButton(
                 tooltip: 'فهرست خرید',
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const WishlistScreen())),
-                icon: const Icon(Icons.bookmark_rounded),
+                icon: const Icon(Ph.bookmarkSimpleFill),
               ),
           ],
         ),
@@ -159,11 +161,11 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
 
   Widget _purpose() {
     final g = G.of(context);
-    const opts = [
-      (Purpose.home, Icons.home_rounded, 'خونه‌ی خودم', 'با نور همون اتاق'),
-      (Purpose.gift, Icons.card_giftcard_rounded, 'هدیه', 'کم‌دردسر و بی‌خطر برای هر کسی'),
-      (Purpose.office, Icons.work_rounded, 'محل کار', 'آخر هفته‌ها بی‌آب'),
-      (Purpose.sunny, Icons.wb_sunny_rounded, 'کنار پنجره‌ی آفتابی', 'آفتاب مستقیم'),
+    final opts = [
+      (Purpose.home, Ill.house, 'خونه‌ی خودم', 'با نور همون اتاق'),
+      (Purpose.gift, Ill.gift, 'هدیه', 'کم‌دردسر و بی‌خطر برای هر کسی'),
+      (Purpose.office, Ill.office, 'محل کار', 'آخر هفته‌ها بی‌آب'),
+      (Purpose.sunny, Ill.sun, 'کنار پنجره‌ی آفتابی', 'آفتاب مستقیم'),
     ];
     return _frame(
       cta: 'ادامه',
@@ -197,7 +199,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
                       borderRadius: BorderRadius.circular(24),
                     ),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Icon(icon, color: purpose == k ? Colors.white : g.tint, size: 26),
+                      Illus(icon, size: 44),
                       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(title, style: T.callout.copyWith(fontWeight: FontWeight.w800, color: purpose == k ? Colors.white : g.ink)),
                         Text(sub, style: T.caption.copyWith(fontSize: 11, color: purpose == k ? Colors.white : g.muted)),
@@ -308,11 +310,11 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
       ]),
       if (relaxed) ...[
         const SizedBox(height: 10),
-        BannerBox('با همه‌ی شرط‌ها گیاهی جور نشد؛ نور «سخت» یا آبیاری کوتاه‌تر رو هم راه دادم.', Icons.info_outline_rounded, BannerKind.warning),
+        BannerBox('با همه‌ی شرط‌ها گیاهی جور نشد؛ نور «سخت» یا آبیاری کوتاه‌تر رو هم راه دادم.', Ph.info, BannerKind.warning),
       ],
       const SizedBox(height: 14),
       if (list.isEmpty)
-        const StateMessage(Icons.spa_outlined, 'گیاهی پیدا نشد', 'جای پرنورتری رو امتحان کن یا نور رو بسنج.')
+        const StateMessage(Ph.plant, 'گیاهی پیدا نشد', 'جای پرنورتری رو امتحان کن یا نور رو بسنج.')
       else
         for (var i = 0; i < shown.length; i++)
           StaggerIn(index: i, child: Padding(padding: const EdgeInsets.only(bottom: 12), child: _SuggestionCard(shown[i], best: i == 0, place: pl))),
@@ -337,7 +339,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text(text, style: T.caption.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(width: 4),
-          Icon(Icons.edit_rounded, size: 13, color: g.muted),
+          Icon(Ph.pencilSimpleFill, size: 13, color: g.muted),
         ]),
       ),
     );
@@ -378,7 +380,7 @@ class _SuggestionCard extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 2),
                       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Padding(padding: const EdgeInsets.only(top: 5), child: Icon(Icons.check_rounded, size: 14, color: g.tint)),
+                        Padding(padding: const EdgeInsets.only(top: 5), child: Icon(Ph.check, size: 14, color: g.tint)),
                         const SizedBox(width: 4),
                         Expanded(child: Text(r, style: T.caption.copyWith(color: g.muted, height: 1.6))),
                       ]),
@@ -400,7 +402,7 @@ class _SuggestionCard extends StatelessWidget {
                         App.I.extras.toggleWish(p.id);
                         App.I.touch();
                       },
-                      icon: Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, color: g.tint),
+                      icon: Icon(saved ? Ph.bookmarkSimpleFill : Ph.bookmarkSimple, color: g.tint),
                     ),
                   ]),
                 ]),
@@ -428,7 +430,7 @@ class WishlistScreen extends StatelessWidget {
           backgroundColor: g.ground,
           appBar: AppBar(backgroundColor: g.ground, title: Text('فهرست خرید', style: T.headline.copyWith(fontWeight: FontWeight.w800))),
           body: ids.isEmpty
-              ? const Center(child: StateMessage(Icons.bookmark_border_rounded, 'فهرست خالیه', 'از مشاور خرید، گیاه‌های دلخواهت رو ذخیره کن.'))
+              ? const Center(child: StateMessage(Ph.bookmarkSimple, 'فهرست خالیه', 'از مشاور خرید، گیاه‌های دلخواهت رو ذخیره کن.'))
               : ListView(padding: const EdgeInsets.all(20), children: [
                   GroupedSection(dividerInset: 76, rows: [
                     for (final id in ids)
@@ -444,7 +446,7 @@ class WishlistScreen extends StatelessWidget {
                               App.I.extras.toggleWish(p.id);
                               App.I.touch();
                             },
-                            icon: Icon(Icons.close_rounded, color: g.muted),
+                            icon: Icon(Ph.x, color: g.muted),
                           ),
                         ),
                   ]),
@@ -479,7 +481,7 @@ class _SurviveScreenState extends State<SurviveScreen> {
         leading: IconButton(
           tooltip: 'بازگشت',
           onPressed: () => place == null ? Navigator.of(context).pop() : setState(() => place = null),
-          icon: const Icon(Icons.arrow_forward_rounded),
+          icon: const Icon(Ph.arrowRight),
         ),
         title: Text('زنده می‌مونه؟', style: T.headline.copyWith(fontWeight: FontWeight.w800)),
       ),
@@ -556,7 +558,7 @@ class _SurviveScreenState extends State<SurviveScreen> {
         decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Icon(Icons.wb_sunny_rounded, color: g.warnFg, size: 20),
+            Icon(Ph.sunFill, color: g.warnFg, size: 20),
             const SizedBox(width: 8),
             Expanded(child: Text('نور', style: T.callout.copyWith(fontWeight: FontWeight.w800))),
             Tag(verdictFa(v), v == LightVerdict.good ? g.mint : g.warnBg, v == LightVerdict.good ? const Color(0xFF4E6B2E) : g.warnFg),
@@ -571,13 +573,13 @@ class _SurviveScreenState extends State<SurviveScreen> {
         const SizedBox(height: 10),
         BannerBox(
           toxic ? 'برای سگ و گربه سمیه (ASPCA). جایی بذار که دستش نرسه.' : 'سمی بودنش برای حیوون معلوم نیست؛ احتیاط کن.',
-          Icons.pets_rounded,
+          Ph.pawPrintFill,
           toxic ? BannerKind.danger : BannerKind.warning,
         ),
       ],
       if (better.isNotEmpty) ...[
         const SizedBox(height: 10),
-        BannerBox('${better.first.name} مناسبه؛ ${fa(better.first.lux.round())} لوکس سنجیدی که توی بازه‌ی مناسبشه.', Icons.place_rounded,
+        BannerBox('${better.first.name} مناسبه؛ ${fa(better.first.lux.round())} لوکس سنجیدی که توی بازه‌ی مناسبشه.', Ph.mapPinFill,
             BannerKind.neutral),
       ],
       const SizedBox(height: 16),
@@ -595,13 +597,13 @@ class _SurviveScreenState extends State<SurviveScreen> {
         app.extras.startNewPlant(id);
         if (!context.mounted) return;
         Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => MyPlantScreen(id: id)));
-      }, icon: Icons.add_rounded),
+      }, icon: Ph.plus),
       const SizedBox(height: 8),
       SecondaryButton(app.extras.wishlist.contains(p.id) ? 'توی فهرست خریده' : 'ذخیره برای بعد', () {
         if (!app.extras.wishlist.contains(p.id)) app.extras.toggleWish(p.id);
         setState(() {});
         showToast(context, '${p.nameFa} به فهرست خرید اضافه شد');
-      }, icon: Icons.bookmark_border_rounded),
+      }, icon: Ph.bookmarkSimple),
       if (alternatives.isNotEmpty) ...[
         const SizedBox(height: 20),
         SectionTitle('گیاه مناسب ${pl.name}؟'),

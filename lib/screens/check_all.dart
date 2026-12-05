@@ -8,6 +8,7 @@ import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import 'care_sheets.dart';
+import '../ui/ph.dart';
 
 /// چک کردن خاک چند گیاه پشت سر هم (از کارت امروز یا دکمه‌ی «چک می‌کنم» اعلان)
 class CheckAllScreen extends StatefulWidget {
@@ -51,7 +52,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
         padding: EdgeInsets.fromLTRB(16, top + 12, 16, 0),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            FillIconButton(Icons.close_rounded, 'بستن', () => Navigator.of(context).pop()),
+            FillIconButton(Ph.x, 'بستن', () => Navigator.of(context).pop()),
             const SizedBox(width: 12),
             Expanded(
               child: Semantics(
@@ -78,7 +79,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
           ]),
           Expanded(
             child: queue.isEmpty
-                ? const Center(child: StateMessage(Icons.check_circle_outline_rounded, 'امروز گیاهی نوبتش نیست', 'همه سیراب‌اند.'))
+                ? const Center(child: StateMessage(Ph.checkCircle, 'امروز گیاهی نوبتش نیست', 'همه سیراب‌اند.'))
                 : AnimatedSwitcher(
                     duration: Motion.d(context, Motion.medium),
                     child: done ? _summary(context) : _card(context, App.I.myPlant(queue[i].id) ?? queue[i]),
@@ -145,7 +146,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
               shape: BoxShape.circle,
               color: g.mint,
             ),
-            child: Icon(Icons.check_rounded, size: 48, color: g.tint),
+            child: Icon(Ph.check, size: 48, color: g.tint),
           ),
         ),
         const SizedBox(height: 18),

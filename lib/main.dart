@@ -9,6 +9,12 @@ import 'ui/theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await App.I.init();
+  // مجوز منابع آزاد (در صفحه‌ی مجوزها دیده می‌شود)
+  LicenseRegistry.addLicense(() async* {
+    for (final (name, file) in const [('Phosphor Icons', 'phosphor'), ('Fluent Emoji (Microsoft)', 'fluentui_emoji'), ('Vazirmatn', 'vazirmatn')]) {
+      yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString('assets/licenses/$file.txt'));
+    }
+  });
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,

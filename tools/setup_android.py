@@ -64,7 +64,7 @@ print("✓ کدهای بومی در", os.path.relpath(kotlin_dir, ROOT))
 # ---------------------------------------------------------------- آیکون برنامه و اعلان
 import shutil
 res_src = os.path.join(ROOT, "native", "res")
-for path in glob.glob(os.path.join(res_src, "**", "*.xml"), recursive=True):
+for path in glob.glob(os.path.join(res_src, "**", "*.*"), recursive=True):
     dst = os.path.join(APP, "src", "main", "res", os.path.relpath(path, res_src))
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copy(path, dst)

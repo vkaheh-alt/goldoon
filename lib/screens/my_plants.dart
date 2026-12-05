@@ -14,6 +14,7 @@ import 'care_more.dart';
 import 'care_sheets.dart';
 import 'home.dart';
 import 'shell.dart';
+import '../ui/ph.dart';
 
 /// متن و وضعیت نور ثبت‌شده‌ی یک گیاه
 (String, LuxStatus?) lightLabel(MyPlant m) {
@@ -69,11 +70,11 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
               const Align(alignment: AlignmentDirectional.centerStart, child: Text('گیاه‌های من', style: T.largeTitle)),
               const Expanded(
                 child: Center(
-                  child: StateMessage(Icons.spa_outlined, 'هنوز گیاهی اضافه نکردی',
+                  child: StateMessage(Ph.plant, 'هنوز گیاهی اضافه نکردی',
                       'از گیاهت عکس بگیر تا بشناسیمش، برنامه‌ی آب‌دهی بسازیم و جای مناسبش رو پیدا کنیم.'),
                 ),
               ),
-              PrimaryButton('اسکن اولین گیاه', () => openScan(context), icon: Icons.center_focus_weak_rounded),
+              PrimaryButton('اسکن اولین گیاه', () => openScan(context), icon: Ph.scan),
               TextButton(
                 onPressed: () => tabIndex.value = 2,
                 child: Text('یا از دانشنامه انتخاب کن', style: T.callout.copyWith(color: g.tint, fontWeight: FontWeight.w600)),
@@ -122,7 +123,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
                   width: 46,
                   height: 46,
                   decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: G.softShadow),
-                  child: Icon(Icons.add_rounded, color: g.ink, size: 24),
+                  child: Icon(Ph.plus, color: g.ink, size: 24),
                 ),
               ),
             ]),
@@ -139,7 +140,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
             ),
             if (Account.I.available && !Account.I.signedIn) ...[
               const SizedBox(height: 14),
-              BannerBox('با ورود، از گیاه‌ها و تاریخچه‌شون پشتیبان بگیر تا با عوض کردن گوشی گم نشن.', Icons.cloud_upload_outlined,
+              BannerBox('با ورود، از گیاه‌ها و تاریخچه‌شون پشتیبان بگیر تا با عوض کردن گوشی گم نشن.', Ph.cloudArrowUp,
                   BannerKind.neutral, action: 'ورود', onAction: () => openLogin(context)),
             ],
             const SizedBox(height: 10),
@@ -243,7 +244,7 @@ class _PlantCard extends StatelessWidget {
                       width: 38,
                       height: 38,
                       decoration: BoxDecoration(color: due ? G.water : g.ink, shape: BoxShape.circle),
-                      child: const Icon(Icons.water_drop_rounded, size: 17, color: Colors.white),
+                      child: const Icon(Ph.dropFill, size: 17, color: Colors.white),
                     ),
                   ),
                 ),

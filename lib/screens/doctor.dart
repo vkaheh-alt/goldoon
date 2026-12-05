@@ -13,6 +13,7 @@ import '../ui/glass.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../ui/ph.dart';
 
 /// گیاه‌پزشک: گفتگو درباره‌ی یک گیاه، با امکان فرستادن عکس.
 /// همراه هر سؤال اطلاعات دانشنامه و (اگر گیاه خود کاربر باشد) نور و تاریخچه‌ی آب‌دهی فرستاده می‌شود.
@@ -124,7 +125,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
       ),
       body: !DoctorService.available
           ? const Center(
-              child: StateMessage(Icons.medical_services_outlined, 'گیاه‌پزشک هنوز وصل نیست',
+              child: StateMessage(Ph.firstAidKit, 'گیاه‌پزشک هنوز وصل نیست',
                   'برای فعال شدن، سرور واسط گلدون باید راه‌اندازی بشه. راهنما در فایل README پروژه هست.'),
             )
           : Column(children: [
@@ -134,7 +135,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   children: [
                     BannerBox('جواب‌ها رو هوش مصنوعی می‌ده و ممکنه اشتباه باشه. برای مشکل جدی با گل‌فروش یا کارشناس گیاه‌پزشکی مشورت کن.',
-                        Icons.info_outline_rounded, BannerKind.neutral),
+                        Ph.info, BannerKind.neutral),
                     const SizedBox(height: 14),
                     if (_messages.isEmpty) ...[
                       Text('درباره‌ی ${title ?? 'گیاهت'} چی می‌خوای بدونی؟ می‌تونی عکس هم بفرستی.',
@@ -157,7 +158,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                       ),
                     if (_error != null) ...[
                       const SizedBox(height: 8),
-                      BannerBox(_error!, Icons.error_outline_rounded, BannerKind.danger),
+                      BannerBox(_error!, Ph.warningCircle, BannerKind.danger),
                     ],
                   ],
                 ),
@@ -170,7 +171,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                     const SizedBox(width: 8),
                     Text('عکس همراه سؤال فرستاده می‌شه', style: T.footnote.copyWith(color: g.muted)),
                     const Spacer(),
-                    IconButton(tooltip: 'حذف عکس', onPressed: () => setState(() => _photo = null), icon: const Icon(Icons.close_rounded)),
+                    IconButton(tooltip: 'حذف عکس', onPressed: () => setState(() => _photo = null), icon: const Icon(Ph.x)),
                   ]),
                 ),
               SafeArea(
@@ -182,7 +183,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                   child: Row(children: [
                     PopupMenuButton<ImageSource>(
                       tooltip: 'افزودن عکس',
-                      icon: Icon(Icons.add_a_photo_outlined, color: g.ink),
+                      icon: Icon(Ph.cameraPlus, color: g.ink),
                       onSelected: _pickPhoto,
                       itemBuilder: (_) => const [
                         PopupMenuItem(value: ImageSource.camera, child: Text('دوربین')),
@@ -209,7 +210,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                       tooltip: 'فرستادن',
                       onPressed: _busy ? null : () => _send(),
                       style: IconButton.styleFrom(backgroundColor: g.tint, foregroundColor: g.dark ? Colors.black : Colors.white),
-                      icon: const Icon(Icons.arrow_upward_rounded),
+                      icon: const Icon(Ph.arrowUp),
                     ),
                   ]),
                 ),

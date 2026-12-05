@@ -7,6 +7,7 @@ import '../ui/glass.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../ui/ph.dart';
 
 class SpeciesScreen extends StatelessWidget {
   final String id;
@@ -19,7 +20,7 @@ class SpeciesScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(),
         body: const Center(
-          child: StateMessage(Icons.air_rounded, 'این گیاه در دانشنامه نیست', 'شاید از نسخه‌ی جدید دانشنامه حذف شده. از جستجو پیداش کن.'),
+          child: StateMessage(Ph.wind, 'این گیاه در دانشنامه نیست', 'شاید از نسخه‌ی جدید دانشنامه حذف شده. از جستجو پیداش کن.'),
         ),
       );
     }
@@ -41,17 +42,17 @@ class _SpeciesBody extends StatelessWidget {
     final care = <Widget>[
       ListRow(
           title: 'نور',
-          leading: const RowIcon(Icons.wb_sunny_outlined, Color(0xFFFF9F0A)),
+          leading: const RowIcon(Ph.sun, Color(0xFFFF9F0A)),
           value: '${fa(p.luxTargetMin)} تا ${fa(p.luxTargetMax)} لوکس'),
-      ListRow(title: 'آب', leading: const RowIcon(Icons.water_drop_rounded, Color(0xFF0A84FF)), value: p.waterShortFa),
+      ListRow(title: 'آب', leading: const RowIcon(Ph.dropFill, Color(0xFF0A84FF)), value: p.waterShortFa),
       ListRow(
           title: 'دما',
-          leading: const RowIcon(Icons.thermostat_rounded, Color(0xFFFF453A)),
+          leading: const RowIcon(Ph.thermometerSimpleFill, Color(0xFFFF453A)),
           value: p.tempMinC != null ? 'حداقل ${fa(p.tempMinC!)}°' : (p.tempNoteFa.isNotEmpty ? p.tempNoteFa.replaceFirst('دمای مناسب: ', '') : 'دمای معمول خانه')),
-      ListRow(title: 'رطوبت', leading: const RowIcon(Icons.air_rounded, Color(0xFF64D2FF)), value: p.humidityFa ?? '—'),
+      ListRow(title: 'رطوبت', leading: const RowIcon(Ph.wind, Color(0xFF64D2FF)), value: p.humidityFa ?? '—'),
       ListRow(
         title: 'حیوانات خانگی',
-        leading: const RowIcon(Icons.pets_rounded, Color(0xFF8E8E93)),
+        leading: const RowIcon(Ph.pawPrintFill, Color(0xFF8E8E93)),
         value: switch (p.petToxicity) { 'TOXIC' => 'سمی', 'NON_TOXIC' => 'ایمن', _ => 'بررسی نشده' },
         valueColor: switch (p.petToxicity) { 'TOXIC' => g.dangerFg, 'NON_TOXIC' => g.tint, _ => g.warnFg },
       ),
@@ -156,7 +157,7 @@ class _SpeciesBody extends StatelessWidget {
                 ),
                 if (hasPets && p.petToxicity != 'NON_TOXIC') ...[
                   const SizedBox(height: 12),
-                  BannerBox(p.petToxicityNoteFa, Icons.pets_rounded, p.toxicPets ? BannerKind.danger : BannerKind.warning),
+                  BannerBox(p.petToxicityNoteFa, Ph.pawPrintFill, p.toxicPets ? BannerKind.danger : BannerKind.warning),
                 ],
                 const SizedBox(height: 12),
                 Wrap(spacing: 8, runSpacing: 8, children: [
@@ -177,13 +178,13 @@ class _SpeciesBody extends StatelessWidget {
                   ListRow(
                     title: 'تشخیص بیماری و آفت',
                     subtitle: 'با عکس یا چند سؤال؛ همراه روش درمان',
-                    leading: const RowIcon(Icons.healing_rounded, Color(0xFFFF9F0A)),
+                    leading: const RowIcon(Ph.bandaids, Color(0xFFFF9F0A)),
                     onTap: () => openDiagnose(context, speciesId: p.id),
                   ),
                   ListRow(
                     title: 'از گیاه‌پزشک بپرس',
                     subtitle: 'سؤالت درباره‌ی ${p.nameFa} رو با عکس بپرس',
-                    leading: const RowIcon(Icons.medical_services_outlined, Color(0xFFFF375F)),
+                    leading: const RowIcon(Ph.firstAidKit, Color(0xFFFF375F)),
                     onTap: () => openDoctor(context, speciesId: p.id),
                   ),
                 ]),
@@ -204,7 +205,7 @@ class _SpeciesBody extends StatelessWidget {
           top: top + 12,
           right: 16,
           child: GlassIconButton(
-            icon: Icons.arrow_back_rounded,
+            icon: Ph.arrowRight,
             label: 'بازگشت',
             variant: GlassVariant.clear,
             onTap: () => Navigator.of(context).pop(),
@@ -218,13 +219,13 @@ class _SpeciesBody extends StatelessWidget {
             Expanded(
               child: TintedCapsule(
                 text: 'تو خونه‌م زنده می‌مونه؟',
-                icon: Icons.home_rounded,
+                icon: Ph.houseFill,
                 expand: true,
                 onTap: () => openSurvive(context, p.id),
               ),
             ),
             const SizedBox(width: 8),
-            FillCircleButton(icon: Icons.add_rounded, label: 'افزودن به گیاه‌های من', onTap: () => openAddPlant(context, p.id)),
+            FillCircleButton(icon: Ph.plus, label: 'افزودن به گیاه‌های من', onTap: () => openAddPlant(context, p.id)),
           ]),
         ),
       ]),
@@ -263,7 +264,7 @@ class _ExpandableState extends State<_Expandable> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(children: [
               Expanded(child: Text(widget.title, style: T.bodyMedium)),
-              Icon(open ? Icons.expand_less_rounded : Icons.expand_more_rounded, color: g.muted),
+              Icon(open ? Ph.caretUp : Ph.caretDown, color: g.muted),
             ]),
           ),
         ),

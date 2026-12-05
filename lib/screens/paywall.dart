@@ -5,6 +5,7 @@ import '../data/app.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../ui/ph.dart';
 
 /// سقف رایگان / اشتراک. پرداخت درون‌برنامه‌ای کافه‌بازار هنوز وصل نشده.
 class PaywallScreen extends StatelessWidget {
@@ -35,7 +36,7 @@ class PaywallScreen extends StatelessWidget {
             width: 88,
             height: 88,
             decoration: BoxDecoration(color: g.tint, shape: BoxShape.circle),
-            child: Icon(Icons.eco_rounded, size: 40, color: g.dark ? Colors.black : Colors.white),
+            child: Icon(Ph.leafFill, size: 40, color: g.dark ? Colors.black : Colors.white),
           ),
         ),
         const SizedBox(height: 16),
@@ -45,7 +46,7 @@ class PaywallScreen extends StatelessWidget {
         const SizedBox(height: 20),
         GroupedSection(dividerInset: 16, rows: [
           for (final t in ['شناسایی نامحدود', if (freeMaxPlants > 0) 'گیاه‌های من بدون سقف', 'گیاه‌پزشک بدون سقف روزانه', 'یادآور کوددهی و تعویض گلدان (به‌زودی)'])
-            ListRow(title: t, leading: Icon(Icons.check_rounded, color: g.tint)),
+            ListRow(title: t, leading: Icon(Ph.check, color: g.tint)),
         ]),
         const SizedBox(height: 20),
         PrimaryButton('خرید اشتراک (به‌زودی از کافه‌بازار)', null),

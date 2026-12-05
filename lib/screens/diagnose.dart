@@ -14,6 +14,7 @@ import '../ui/leaf.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../ui/ph.dart';
 
 enum _Step { intro, photo, areas, signs, conditions, results }
 
@@ -116,11 +117,11 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
               GroupedSection(color: g.ground, rows: [
                 ListRow(
                     title: 'دوربین',
-                    leading: const RowIcon(Icons.photo_camera_rounded, Color(0xFF0A84FF)),
+                    leading: const RowIcon(Ph.cameraFill, Color(0xFF0A84FF)),
                     onTap: () => Navigator.pop(c, ImageSource.camera)),
                 ListRow(
                     title: 'گالری',
-                    leading: const RowIcon(Icons.photo_library_rounded, Color(0xFF5E5CE6)),
+                    leading: const RowIcon(Ph.imagesFill, Color(0xFF5E5CE6)),
                     onTap: () => Navigator.pop(c, ImageSource.gallery)),
               ]),
             ]),
@@ -158,7 +159,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
             Padding(
               padding: EdgeInsets.fromLTRB(16, top + 10, 16, 0),
               child: Row(children: [
-                FillIconButton(Icons.arrow_forward_rounded, 'بازگشت', _back),
+                FillIconButton(Ph.arrowRight, 'بازگشت', _back),
                 const SizedBox(width: 12),
                 Expanded(
                   child: progress == 0
@@ -185,7 +186,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
                         ),
                 ),
                 const SizedBox(width: 12),
-                FillIconButton(Icons.home_outlined, 'صفحه‌ی اصلی', () => Navigator.of(context).popUntil((r) => r.isFirst)),
+                FillIconButton(Ph.house, 'صفحه‌ی اصلی', () => Navigator.of(context).popUntil((r) => r.isFirst)),
               ]),
             ),
             Padding(
@@ -244,7 +245,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
         final n = picked.where((id) => repo.signs.any((s) => s.id == id)).length;
         return PrimaryButton(n == 0 ? 'دست‌کم یک نشانه را انتخاب کن' : 'ادامه · ${fa(n)} نشانه', n == 0 ? null : () => _go(_Step.conditions));
       case _Step.conditions:
-        return PrimaryButton('نشانم بده', () => _go(_Step.results), icon: Icons.search_rounded);
+        return PrimaryButton('نشانم بده', () => _go(_Step.results), icon: Ph.magnifyingGlass);
       default:
         return null;
     }
@@ -296,7 +297,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
       StaggerIn(
         index: i++,
         child: _ModeCard(
-          icon: Icons.checklist_rounded,
+          icon: Ph.listChecks,
           title: 'با چند سؤال',
           body: 'کجای گیاه، چه نشانه‌ای، چه شرایطی. بدون اینترنت، حدود یک دقیقه.',
           tag: 'پیشنهادی',
@@ -307,7 +308,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
       StaggerIn(
         index: i++,
         child: _ModeCard(
-          icon: Icons.photo_camera_rounded,
+          icon: Ph.cameraFill,
           title: 'از روی عکس',
           body: photoOk
               ? 'از بخش بیمار عکس بگیر؛ بعد با چند سؤال دقیق‌ترش می‌کنیم.'
@@ -331,7 +332,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
         ListRow(
           title: 'همه‌ی آفت‌ها و بیماری‌ها',
           subtitle: '${fa(repo.problems.length)} مشکل رایج گیاهان آپارتمانی',
-          leading: const RowIcon(Icons.menu_book_rounded, Color(0xFF3CF58C)),
+          leading: const RowIcon(Ph.bookOpenTextFill, Color(0xFF3CF58C)),
           onTap: () => openProblems(context),
         ),
       ]),
@@ -353,7 +354,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
           Text('در حال بررسی عکس…', style: T.callout.copyWith(color: g.muted)),
         ]),
       if (photoError != null) ...[
-        BannerBox(photoError!, Icons.error_outline_rounded, BannerKind.danger, action: 'عکس دیگر', onAction: _photoSheet),
+        BannerBox(photoError!, Ph.warningCircle, BannerKind.danger, action: 'عکس دیگر', onAction: _photoSheet),
         const SizedBox(height: 12),
         Text('می‌توانی بدون عکس، با چند سؤال ادامه بدهی.', style: T.footnote.copyWith(color: g.muted)),
         const SizedBox(height: 12),
@@ -361,11 +362,11 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
       ],
       if (h != null) ...[
         if (!h.isPlant)
-          const BannerBox('در عکس گیاهی پیدا نشد. از نزدیک‌تر و در نور بهتر عکس بگیر.', Icons.image_not_supported_outlined,
+          const BannerBox('در عکس گیاهی پیدا نشد. از نزدیک‌تر و در نور بهتر عکس بگیر.', Ph.imageBroken,
               BannerKind.warning),
         if (h.isPlant && h.looksHealthy)
           BannerBox('گیاه احتمالاً سالم است (${fa((h.healthyProbability * 100).round())}٪). اگر نشانه‌ای می‌بینی، با سؤال‌ها بررسی کن.',
-              Icons.check_circle_outline_rounded, BannerKind.neutral),
+              Ph.checkCircle, BannerKind.neutral),
         if (h.suggestions.isNotEmpty) ...[
           const SizedBox(height: 16),
           const SectionTitle('عکس به این‌ها شبیه است'),
@@ -383,7 +384,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
         const SizedBox(height: 16),
         Text('تشخیص از روی عکس قطعی نیست. با چند سؤال کوتاه نتیجه را دقیق‌تر کن.', style: T.footnote.copyWith(color: g.muted)),
         const SizedBox(height: 12),
-        PrimaryButton('چند سؤال برای اطمینان', () => _go(_Step.areas), icon: Icons.checklist_rounded),
+        PrimaryButton('چند سؤال برای اطمینان', () => _go(_Step.areas), icon: Ph.listChecks),
         const SizedBox(height: 8),
         SecondaryButton('عکس دیگر', _photoSheet),
       ],
@@ -409,11 +410,11 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
   }
 
   static IconData _areaIcon(String id) => switch (id) {
-        'leaf' => Icons.eco_outlined,
-        'bugs' => Icons.bug_report_outlined,
-        'stem' => Icons.grass_rounded,
-        'soil' => Icons.layers_outlined,
-        _ => Icons.sentiment_dissatisfied_outlined,
+        'leaf' => Ph.leaf,
+        'bugs' => Ph.bug,
+        'stem' => Ph.plantFill,
+        'soil' => Ph.stack,
+        _ => Ph.smileySad,
       };
 
   Widget _signs(BuildContext context) {
@@ -447,7 +448,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
         const SizedBox(height: 12),
         BannerBox(
             'آخرین نور ثبت‌شده: ${fa(m.lastLux!)} لوکس؛ این گیاه ${fa(plant!.luxTargetMin)} تا ${fa(plant!.luxTargetMax)} لوکس می‌خواهد.',
-            Icons.wb_sunny_outlined,
+            Ph.sun,
             BannerKind.neutral),
       ],
       const SizedBox(height: 12),
@@ -468,7 +469,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
     final matches = repo.diagnose(picked, photoBoost: photoBoost);
     return ListView(padding: EdgeInsets.fromLTRB(16, 8, 16, 32 + MediaQuery.of(context).padding.bottom), children: [
       if (matches.isEmpty)
-        const StateMessage(Icons.search_off_rounded, 'تشخیص روشنی پیدا نشد',
+        const StateMessage(Ph.binoculars, 'تشخیص روشنی پیدا نشد',
             'نشانه‌های دیگری را امتحان کن یا از گیاه‌پزشک بپرس.')
       else ...[
         Text('روی هر مورد بزن تا ببینی چطور مطمئن شوی و چه کار کنی.', style: T.callout.copyWith(color: g.muted)),
@@ -480,12 +481,12 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
         ListRow(
           title: 'از گیاه‌پزشک بپرس',
           subtitle: 'اگر مطمئن نیستی، با عکس بپرس',
-          leading: const RowIcon(Icons.medical_services_outlined, Color(0xFFFF375F)),
+          leading: const RowIcon(Ph.firstAidKit, Color(0xFFFF375F)),
           onTap: () => openDoctor(context, speciesId: plant?.id, myPlantId: widget.myPlantId),
         ),
         ListRow(
           title: 'از اول',
-          leading: const RowIcon(Icons.restart_alt_rounded, Color(0xFF8E8E93)),
+          leading: const RowIcon(Ph.arrowCounterClockwise, Color(0xFF8E8E93)),
           onTap: () => setState(() {
             areas.clear();
             picked.clear();
@@ -602,7 +603,7 @@ class _CheckTile extends StatelessWidget {
                   color: selected ? g.tint : Colors.transparent,
                   border: Border.all(color: selected ? g.tint : const Color(0xFFD5D5D0), width: 1.5),
                 ),
-                child: selected ? Icon(Icons.check_rounded, size: 18, color: g.onTint) : null,
+                child: selected ? Icon(Ph.check, size: 18, color: g.onTint) : null,
               ),
               const Spacer(),
               if (icon != null) Icon(icon, size: 22, color: selected ? g.tint : g.muted),
