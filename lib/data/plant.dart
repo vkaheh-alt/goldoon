@@ -163,6 +163,11 @@ class PlantRepository {
   PhotoCredit? credit(String id) => _credits[id];
   static String photoAsset(String id) => 'assets/photos/$id.jpg';
 
+  /// گیاه‌هایی که تصویر بدون زمینه (استودیویی) دارند؛ با اضافه شدن تصویر تازه این فهرست هم به‌روز می‌شود
+  static const cutouts = {'crassula-ovata', 'zamioculcas-zamiifolia', 'rhapis-excelsa'};
+  static bool hasCutout(String? id) => id != null && cutouts.contains(id);
+  static String cutoutAsset(String id) => 'assets/cutouts/$id.webp';
+
   /// تطبیق نام علمی شناسایی با دانشنامه.
   /// اول جنس + گونه (نام اصلی یا مترادف)، بعد فقط جنس اگر در دانشنامه یکتا باشد.
   PlantMatch? match(String name) {

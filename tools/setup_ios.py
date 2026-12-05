@@ -33,7 +33,7 @@ pl["CFBundleLocalizations"] = ["fa"]
 pl["NSCameraUsageDescription"] = "برای شناسایی گیاه با عکس و تخمین نور جای گلدون از دوربین استفاده می‌شه."
 pl["NSPhotoLibraryUsageDescription"] = "برای انتخاب عکس گیاه از گالری."
 pl["ITSAppUsesNonExemptEncryption"] = False
-pl["UIStatusBarStyle"] = "UIStatusBarStyleLightContent"
+pl["UIStatusBarStyle"] = "UIStatusBarStyleDarkContent"
 pl["UIViewControllerBasedStatusBarAppearance"] = True
 # فقط حالت عمودی روی آیفون (طرح‌ها عمودی‌اند)
 pl["UISupportedInterfaceOrientations"] = ["UIInterfaceOrientationPortrait"]
@@ -99,14 +99,14 @@ shutil.rmtree(icon_dst, ignore_errors=True)
 shutil.copytree(os.path.join(ROOT, "native", "ios", "AppIcon.appiconset"), icon_dst)
 print("✓ آیکون")
 
-# ---------------------------------------------------------------- رنگ صفحه‌ی شروع (همان زمینه‌ی تیره‌ی اپ)
+# ---------------------------------------------------------------- رنگ صفحه‌ی شروع (همان زمینه‌ی روشن اپ)
 ls_path = os.path.join(RUNNER, "Base.lproj", "LaunchScreen.storyboard")
 if os.path.exists(ls_path):
     ls = open(ls_path, encoding="utf-8").read()
     ls = re.sub(
         r'<color key="backgroundColor"[^/]*/>',
-        '<color key="backgroundColor" red="0.0431" green="0.0667" blue="0.0549" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>',
+        '<color key="backgroundColor" red="0.9255" green="0.9255" blue="0.9176" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>',
         ls,
     )
     open(ls_path, "w", encoding="utf-8").write(ls)
-    print("✓ صفحه‌ی شروع تیره")
+    print("✓ صفحه‌ی شروع روشن")

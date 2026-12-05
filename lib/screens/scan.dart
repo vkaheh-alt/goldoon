@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -64,7 +65,9 @@ class _ScanScreenState extends State<ScanScreen> {
   Widget build(BuildContext context) {
     final g = G.of(context);
     final top = MediaQuery.of(context).padding.top;
-    return Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
       backgroundColor: Colors.black,
       body: Stack(children: [
         Positioned.fill(
@@ -96,7 +99,7 @@ class _ScanScreenState extends State<ScanScreen> {
                   : const SizedBox(),
         ),
       ]),
-    );
+    ));
   }
 
   Widget _intro(BuildContext context) => Center(

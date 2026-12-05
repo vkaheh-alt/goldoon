@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../data/app.dart';
 import '../data/db.dart';
 import '../data/watering.dart';
-import '../ui/leaf.dart';
 import '../ui/theme.dart';
+import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import 'care_sheets.dart';
@@ -33,7 +32,6 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
     if (s == null) {
       results[m.id] = 'رد شد · امروز می‌مونه';
     } else {
-      if (s == Soil.dry) HapticFeedback.mediumImpact();
       final (_, r) = await App.I.soilCheck(m, s);
       results[m.id] = r.watered
           ? 'آب خورد · هر ${fa(r.after)} روز'
@@ -67,7 +65,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
                         height: 6,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(3),
-                          color: k < i ? g.tint : (k == i ? const Color(0xFF7CFAB2) : g.line),
+                          color: k < i ? g.tint : (k == i ? G.leaf.withOpacity(0.45) : const Color(0xFFDADAD6)),
                         ),
                       ),
                     ),
@@ -94,64 +92,42 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
   Widget _card(BuildContext context, MyPlant m) {
     final g = G.of(context);
     final p = App.I.plants.byId(m.speciesId);
-    final copy = soilCopy(p);
-    final wc = p?.waterClass ?? 'CUSTOM';
-    String again(Soil s) {
-      final d = askAgainDays(wc, s);
-      return d == 1 ? 'فردا می‌پرسم' : '${fa(d)} روز دیگه می‌پرسم';
-    }
-
-    return LayoutBuilder(
+    return SingleChildScrollView(
       key: ValueKey(m.id),
-      builder: (context, box) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const SizedBox(height: 20),
-            SizedBox(
-              height: (box.maxHeight * 0.36).clamp(180, 300).toDouble(),
-              child: Stack(fit: StackFit.expand, children: [
-                LeafPhoto(m.speciesId, big: 120, small: 32, file: m.photoPath),
-                const IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        stops: [0.4, 1],
-                        colors: [Color(0x000B110E), Color(0xEB0B110E)],
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  right: 20,
-                  left: 20,
-                  bottom: 16,
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(m.nickname, style: T.title1),
-                    Text('${p?.nameFa ?? ''} · ${m.room} · آخرین آب ${relativeDayFa(m.lastWateredAt)}',
-                        maxLines: 1, overflow: TextOverflow.ellipsis, style: T.footnote.copyWith(color: const Color(0xFFC7D2CB))),
-                  ]),
-                ),
-              ]),
+      padding: EdgeInsets.only(top: 16, bottom: MediaQuery.of(context).padding.bottom + 12),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Container(
+          height: 200,
+          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(32)),
+          clipBehavior: Clip.antiAlias,
+          child: Row(children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, 20, 20, 20),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.end, children: [
+                  Text(m.room, style: T.caption.copyWith(color: g.tint, fontWeight: FontWeight.w800)),
+                  Text(m.nickname, maxLines: 2, overflow: TextOverflow.ellipsis, style: T.title2.copyWith(fontSize: 24, height: 1.3)),
+                  Text('${p?.nameFa ?? ''} · آخرین آب ${relativeDayFa(m.lastWateredAt)}',
+                      maxLines: 2, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: G.faint)),
+                ]),
+              ),
             ),
-            const SizedBox(height: 16),
-            Text(copy.q, style: T.title2),
-            Text(soilHint(p), style: T.callout.copyWith(color: g.muted)),
-            const SizedBox(height: 18),
-            PrimaryButton(copy.dry, () => _answer(Soil.dry), icon: Icons.water_drop_rounded),
-            const SizedBox(height: 12),
-            Row(children: [
-              Expanded(child: SoilChoice(copy.damp, again(Soil.damp), () => _answer(Soil.damp))),
-              const SizedBox(width: 10),
-              Expanded(child: SoilChoice(copy.wet, again(Soil.wet), () => _answer(Soil.wet))),
-            ]),
-            TextButton(onPressed: () => _answer(null), child: Text('رد کن، بعداً', style: T.callout.copyWith(color: g.muted))),
-            SizedBox(height: MediaQuery.of(context).padding.bottom + 12),
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: SizedBox(width: 140, child: PlantFigure(m.speciesId, file: m.photoPath, radius: BorderRadius.circular(24))),
+            ),
           ]),
         ),
-      ),
+        const SizedBox(height: 20),
+        SoilPanel(
+          key: ValueKey('soil-${m.id}'),
+          m: m,
+          showFigure: false,
+          onConfirm: _answer,
+          onLater: () => _answer(null),
+          laterText: 'رد کن، بعداً',
+        ),
+      ]),
     );
   }
 
@@ -167,8 +143,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
             height: 96,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: g.tint.withOpacity(0.14),
-              boxShadow: [BoxShadow(color: g.tint.withOpacity(0.3), blurRadius: 40)],
+              color: g.mint,
             ),
             child: Icon(Icons.check_rounded, size: 48, color: g.tint),
           ),

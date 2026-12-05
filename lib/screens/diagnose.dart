@@ -600,7 +600,7 @@ class _CheckTile extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: selected ? g.tint : Colors.transparent,
-                  border: Border.all(color: selected ? g.tint : const Color(0xFF3A4A41), width: 1.5),
+                  border: Border.all(color: selected ? g.tint : const Color(0xFFD5D5D0), width: 1.5),
                 ),
                 child: selected ? Icon(Icons.check_rounded, size: 18, color: g.onTint) : null,
               ),
@@ -649,7 +649,7 @@ class _ModeCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: muted ? g.fill : g.tint,
               borderRadius: BorderRadius.circular(20),
-              boxShadow: muted ? const [] : const [BoxShadow(color: Seed.edge, offset: Offset(0, 4))],
+              
             ),
             child: Icon(icon, size: 28, color: muted ? g.muted : g.onTint),
           ),

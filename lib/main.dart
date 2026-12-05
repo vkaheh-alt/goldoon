@@ -11,9 +11,10 @@ Future<void> main() async {
   await App.I.init();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.light,
-    systemNavigationBarColor: Color(0xFF0B110E),
-    systemNavigationBarIconBrightness: Brightness.light,
+    statusBarIconBrightness: Brightness.dark,
+    statusBarBrightness: Brightness.light,
+    systemNavigationBarColor: Color(0xFFECECEA),
+    systemNavigationBarIconBrightness: Brightness.dark,
   ));
   runApp(const GoldoonApp());
 }
@@ -28,7 +29,7 @@ class GoldoonApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.light,
       // کل اپ راست‌به‌چپ است، حتی اگر زبان گوشی انگلیسی باشد
       builder: (context, child) => Directionality(textDirection: TextDirection.rtl, child: child ?? const SizedBox()),
       home: App.I.prefs.onboarded ? const Shell() : const OnboardingScreen(),

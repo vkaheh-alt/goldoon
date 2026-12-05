@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 import '../data/app.dart';
 import '../data/db.dart';
 import '../routes.dart';
-import '../ui/glass.dart';
+import '../data/watering.dart';
 import '../ui/theme.dart';
+import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import '../util/lux_math.dart';
@@ -67,235 +68,273 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
         final (lightText, lightStatus) = lightLabel(m);
         final top = MediaQuery.of(context).padding.top;
         final due = m.isDueToday;
+        final cut = PlantFigure.isCutout(m.speciesId, m.photoPath);
+        final together = ((startOfDay(nowMs()) - startOfDay(m.createdAt)) / dayMs).round();
+        final winter = isWinterMonth(DateTime.now().month);
 
         return Scaffold(
           backgroundColor: g.ground,
-          body: Stack(children: [
-            ListView(
-              padding: EdgeInsets.only(bottom: 130 + MediaQuery.of(context).padding.bottom),
-              children: [
-                SizedBox(
-                  height: 380 + top,
-                  child: Stack(fit: StackFit.expand, children: [
-                    Hero(
-                      tag: 'plant-${m.id}',
-                      child: PlantPhoto(m.speciesId, file: m.photoPath, radius: const BorderRadius.only(bottomLeft: Radius.circular(140))),
-                    ),
-                    const IgnorePointer(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.only(bottomLeft: Radius.circular(140)),
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            stops: [0, 0.28, 0.55, 1],
-                            colors: [Color(0x590B110E), Color(0x000B110E), Color(0x000B110E), Color(0xEB0B110E)],
-                          ),
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      right: 20,
-                      left: 120,
-                      bottom: 22,
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                        Text(m.room, style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w700)),
-                        Text(m.nickname, maxLines: 2, overflow: TextOverflow.ellipsis, style: T.title1.copyWith(color: g.ink, height: 1.2)),
-                        if (p != null)
-                          LtrText(p.scientificName,
-                              style: T.footnote.copyWith(color: const Color(0xFFC7D2CB), fontStyle: FontStyle.italic)),
-                      ]),
-                    ),
-                  ]),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Row(children: [
-                      Expanded(
-                        child: _Stat(
-                          icon: Icons.water_drop_rounded,
-                          color: g.waterFg,
-                          value: due ? 'امروز' : relativeDayFa(m.nextWaterAt),
-                          label: 'هر ${fa(m.interval)} روز${m.autoWater && App.I.canLearn(m) ? ' · خودکار' : ''}',
-                          onTap: () => _edit(m),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _Stat(
-                          icon: Icons.wb_sunny_rounded,
-                          color: g.warnFg,
-                          value: m.lastLux == null ? 'بسنج' : '${m.lastLuxEstimated ? '≈' : ''}${fa(m.lastLux!)}',
-                          label: m.lastLux == null ? 'نور ثبت نشده' : 'لوکس · $lightText',
-                          valueColor: lightStatus == null || lightStatus == LuxStatus.good ? null : g.warnFg,
-                          onTap: () => openLux(context, plantId: m.id),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: _Stat(
-                          icon: Icons.air_rounded,
-                          color: g.tint,
-                          value: p?.humidityFa == null ? '—' : _short(p!.humidityFa!),
-                          label: 'رطوبت هوا',
-                          onTap: p == null ? null : () => openSpecies(context, p.id),
-                        ),
-                      ),
-                    ]),
-                    const SizedBox(height: 12),
-                    Row(children: [
-                      Expanded(child: SecondaryButton('خاک رو چک کن', () => showSoilSheet(context, m), icon: Icons.touch_app_rounded)),
-                      if (due) ...[
-                        const SizedBox(width: 10),
-                        SizedBox(width: 110, child: SecondaryButton('فردا', () => _snooze(m))),
-                      ],
-                    ]),
-                    const SizedBox(height: 14),
-                    GroupedSection(dividerInset: 68, rows: [
-                      ListRow(
-                        title: 'گیاهم مریضه',
-                        subtitle: 'تشخیص با عکس یا چند سؤال، همراه درمان',
-                        leading: const RowIcon(Icons.healing_rounded, Color(0xFFFFB547)),
-                        onTap: () => openDiagnose(context, myPlantId: m.id),
-                      ),
-                      ListRow(
-                        title: 'از گیاه‌پزشک بپرس',
-                        subtitle: 'برگ زرد، لکه، پژمردگی… با عکس بپرس',
-                        leading: const RowIcon(Icons.medical_services_outlined, Color(0xFFFF7B9C)),
-                        onTap: () => openDoctor(context, myPlantId: m.id),
-                      ),
-                      if (p != null)
-                        ListRow(
-                          title: 'راهنمای نگهداری',
-                          subtitle: 'نور، آب، خاک، کود',
-                          leading: const RowIcon(Icons.menu_book_rounded, Color(0xFF3CF58C)),
-                          onTap: () => openSpecies(context, p.id),
-                        ),
-                    ]),
-                    const SizedBox(height: 22),
-                    const SectionTitle('تاریخچه'),
-                    if (logs.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
-                        child: Text('روی هر ردیف بزن تا روزش رو عوض کنی یا حذفش کنی', style: T.caption.copyWith(color: g.muted)),
-                      ),
-                    const SizedBox(height: 4),
-                    if (logs.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: Text('هنوز کاری ثبت نشده', style: T.callout.copyWith(color: g.muted)),
-                      )
-                    else
-                      for (final l in logs.take(12))
-                        InkWell(
-                          borderRadius: BorderRadius.circular(14),
-                          onTap: () => showLogSheet(context, m, l),
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 48),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-                              child: Row(children: [
-                                Container(
-                                  width: 10,
-                                  height: 10,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: switch (l.type) {
-                                      'WATER' => g.waterFg,
-                                      'LUX' => g.warnFg,
-                                      'SOIL' => g.tint,
-                                      _ => g.muted,
-                                    },
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(child: Text(logTitle(l), style: T.callout.copyWith(color: const Color(0xFFC7D2CB)))),
-                                Text(relativeDayFa(l.at), style: T.footnote.copyWith(color: g.muted)),
-                              ]),
-                            ),
-                          ),
-                        ),
-                  ]),
-                ),
-              ],
-            ),
-            Positioned(
-              top: top + 12,
-              right: 16,
-              child: GlassIconButton(icon: Icons.arrow_back_rounded, label: 'بازگشت', size: 46, onTap: () => Navigator.of(context).pop()),
-            ),
-            Positioned(
-              top: top + 12,
-              left: 16,
-              child: GlassIconButton(icon: Icons.edit_rounded, label: 'ویرایش گیاه', size: 46, onTap: () => _edit(m)),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: SafeArea(
-                top: false,
-                minimum: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          body: ListView(
+            padding: EdgeInsets.fromLTRB(0, top + 8, 0, 32 + MediaQuery.of(context).padding.bottom),
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Row(children: [
-                  Expanded(
-                    child: PrimaryButton('آب دادم', () => showWhenSheet(context, m), icon: Icons.water_drop_rounded),
+                  IconButton(
+                    tooltip: 'بازگشت',
+                    iconSize: 26,
+                    onPressed: () => Navigator.of(context).pop(),
+                    icon: Icon(Icons.arrow_forward_rounded, color: g.ink),
                   ),
-                  const SizedBox(width: 10),
-                  Pressable(
-                    label: 'سنجش نور',
-                    scale: 0.9,
-                    onTap: () => openLux(context, plantId: m.id),
-                    child: Container(
-                      width: 58,
-                      height: 58,
-                      decoration: BoxDecoration(color: g.card, shape: BoxShape.circle, border: Border.all(color: g.line)),
-                      child: Icon(Icons.wb_sunny_outlined, color: g.warnFg),
-                    ),
+                  const Spacer(),
+                  IconButton(
+                    tooltip: 'ویرایش گیاه',
+                    onPressed: () => _edit(m),
+                    icon: Icon(Icons.edit_outlined, color: g.ink),
                   ),
                 ]),
               ),
-            ),
-          ]),
+              // گیاه، بزرگ و وسط
+              Center(
+                child: SizedBox(
+                  width: cut ? 250 : 260,
+                  height: cut ? 300 : 280,
+                  child: Hero(
+                    tag: 'plant-${m.id}',
+                    child: PlantFigure(m.speciesId, file: m.photoPath, radius: BorderRadius.circular(36)),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(28, 18, 28, 0),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(together > 0 ? '${m.room} · ${fa(together)} روز با هم' : m.room,
+                      style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w700)),
+                  Text(m.nickname, maxLines: 2, overflow: TextOverflow.ellipsis, style: T.title1.copyWith(fontSize: 30, fontWeight: FontWeight.w800, height: 1.3)),
+                  if (p != null) ...[
+                    if (p.nameFa != m.nickname) Text(p.nameFa, style: T.footnote.copyWith(color: g.muted)),
+                    const SizedBox(height: 6),
+                    if (p.waterRuleFa.isNotEmpty) Text(p.waterRuleFa, style: T.callout.copyWith(color: g.muted, height: 1.8)),
+                    const SizedBox(height: 10),
+                    Wrap(spacing: 6, runSpacing: 6, children: plantTags(context, p, long: true)),
+                  ],
+                ]),
+              ),
+              const SizedBox(height: 20),
+              // پنل سبز: سه عدد اصلی + آب بعدی + چک کردن خاک
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
+                  decoration: BoxDecoration(color: g.tint, borderRadius: BorderRadius.circular(36)),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Expanded(
+                        child: _PanelStat(
+                          icon: Icons.water_drop_outlined,
+                          title: 'آب',
+                          value: 'هر ${fa(m.interval)} روز${m.autoWater && App.I.canLearn(m) ? ' (${winter ? 'زمستون' : 'تابستون'})' : ''}',
+                          onTap: () => _edit(m),
+                        ),
+                      ),
+                      Expanded(
+                        child: _PanelStat(
+                          icon: Icons.wb_sunny_outlined,
+                          title: 'نور',
+                          value: m.lastLux != null
+                              ? '${m.lastLuxEstimated ? '≈' : ''}${fa(m.lastLux!)} لوکس · $lightText'
+                              : p != null
+                                  ? '${fa(p.luxTargetMin)} لوکس به بالا'
+                                  : 'بسنج',
+                          warn: lightStatus != null && lightStatus != LuxStatus.good,
+                          onTap: () => openLux(context, plantId: m.id),
+                        ),
+                      ),
+                      if (p != null && p.tempMinC != null)
+                        Expanded(
+                          child: _PanelStat(
+                            icon: Icons.thermostat_outlined,
+                            title: 'دما',
+                            value: 'نه کمتر از ${fa(p.tempMinC ?? 0)}°',
+                            onTap: () => openSpecies(context, p.id),
+                          ),
+                        ),
+                    ]),
+                    const SizedBox(height: 20),
+                    Row(children: [
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('آب بعدی', style: T.footnote.copyWith(color: Colors.white)),
+                          Text(due ? 'امروز' : relativeDayFa(m.nextWaterAt),
+                              style: T.title2.copyWith(color: Colors.white, fontWeight: FontWeight.w800, height: 1.3)),
+                        ]),
+                      ),
+                      if (due) ...[
+                        Tactile(
+                          onTap: () => _snooze(m),
+                          label: 'فردا یادم بنداز',
+                          height: 58,
+                          width: 64,
+                          radius: BorderRadius.circular(20),
+                          face: const Color(0x26FFFFFF),
+                          glow: false,
+                          child: Text('فردا', style: T.callout.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      Tactile(
+                        onTap: () => App.I.prefs.askSoil ? showSoilSheet(context, m) : showWhenSheet(context, m),
+                        label: App.I.prefs.askSoil ? 'خاک رو چک کن' : 'آب دادم',
+                        height: 58,
+                        radius: BorderRadius.circular(20),
+                        face: G.leafDeep,
+                        glow: false,
+                        haptic: TapFeel.medium,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: Text(App.I.prefs.askSoil ? 'خاک رو چک کن' : 'آب دادم',
+                              style: T.callout.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
+                        ),
+                      ),
+                    ]),
+                  ]),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  WaterTimeline(m),
+                  if (App.I.prefs.askSoil)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton.icon(
+                        onPressed: () => showWhenSheet(context, m),
+                        icon: Icon(Icons.water_drop_outlined, size: 18, color: g.tint),
+                        label: Text('بدون چک کردن خاک، فقط ثبت کن آب دادم', style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w700)),
+                      ),
+                    )
+                  else
+                    const SizedBox(height: 12),
+                  WaterRhythm(logs: logs, interval: m.interval),
+                  if (WaterRhythm.gaps(logs).length >= 2) const SizedBox(height: 12),
+                  GroupedSection(dividerInset: 68, rows: [
+                    ListRow(
+                      title: 'گیاهم مریضه',
+                      subtitle: 'تشخیص با عکس یا چند سؤال، همراه درمان',
+                      leading: const RowIcon(Icons.healing_rounded, Color(0xFFB07B2C)),
+                      onTap: () => openDiagnose(context, myPlantId: m.id),
+                    ),
+                    ListRow(
+                      title: 'از گیاه‌پزشک بپرس',
+                      subtitle: 'برگ زرد، لکه، پژمردگی… با عکس بپرس',
+                      leading: const RowIcon(Icons.medical_services_outlined, Color(0xFFB4483A)),
+                      onTap: () => openDoctor(context, myPlantId: m.id),
+                    ),
+                    if (p != null)
+                      ListRow(
+                        title: 'راهنمای نگهداری',
+                        subtitle: 'نور، آب، خاک، کود',
+                        leading: const RowIcon(Icons.menu_book_rounded, Color(0xFF5E7A3E)),
+                        onTap: () => openSpecies(context, p.id),
+                      ),
+                  ]),
+                  const SizedBox(height: 22),
+                  const SectionTitle('تاریخچه'),
+                  if (logs.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 2, 4, 6),
+                      child: Text('روی هر ردیف بزن تا روزش رو عوض کنی یا حذفش کنی', style: T.caption.copyWith(color: g.muted)),
+                    ),
+                  if (logs.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                      child: Text('هنوز کاری ثبت نشده', style: T.callout.copyWith(color: g.muted)),
+                    )
+                  else
+                    Container(
+                      decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      child: Column(children: [
+                        for (final l in logs.take(12))
+                          InkWell(
+                            onTap: () => showLogSheet(context, m, l),
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: 50),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                                child: Row(children: [
+                                  Container(
+                                    width: 30,
+                                    height: 30,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: switch (l.type) {
+                                        'WATER' => g.waterBg,
+                                        'LUX' => g.warnBg,
+                                        'SOIL' => g.mint,
+                                        _ => g.fill,
+                                      },
+                                    ),
+                                    child: Icon(
+                                      switch (l.type) {
+                                        'WATER' => Icons.water_drop_rounded,
+                                        'LUX' => Icons.wb_sunny_rounded,
+                                        'SOIL' => Icons.touch_app_rounded,
+                                        _ => Icons.circle,
+                                      },
+                                      size: 16,
+                                      color: switch (l.type) {
+                                        'WATER' => G.water,
+                                        'LUX' => g.warnFg,
+                                        'SOIL' => g.tint,
+                                        _ => g.muted,
+                                      },
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(child: Text(logTitle(l), style: T.callout)),
+                                  Text(relativeDayFa(l.at), style: T.footnote.copyWith(color: g.muted)),
+                                ]),
+                              ),
+                            ),
+                          ),
+                      ]),
+                    ),
+                ]),
+              ),
+            ],
+          ),
         );
       },
     );
   }
-
-  /// متن رطوبت دانشنامه را به یک واژه‌ی کوتاه برای کاشی تبدیل می‌کند
-  static String _short(String h) {
-    if (h.contains('زیاد') || h.contains('بالا')) return 'زیاد';
-    if (h.contains('کم') || h.contains('خشک')) return 'کم';
-    return 'متوسط';
-  }
 }
 
-class _Stat extends StatelessWidget {
+/// یک عدد در پنل سبز: آیکون، عنوان، مقدار
+class _PanelStat extends StatelessWidget {
   final IconData icon;
-  final Color color;
-  final String value, label;
-  final Color? valueColor;
+  final String title, value;
+  final bool warn;
   final VoidCallback? onTap;
-  const _Stat({required this.icon, required this.color, required this.value, required this.label, this.valueColor, this.onTap});
+  const _PanelStat({required this.icon, required this.title, required this.value, this.warn = false, this.onTap});
 
   @override
-  Widget build(BuildContext context) {
-    final g = G.of(context);
-    return Pressable(
-      onTap: onTap,
-      scale: 0.95,
-      child: Container(
-        height: 112,
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(22)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Icon(icon, size: 21, color: color),
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: T.headline.copyWith(fontSize: 18, fontWeight: FontWeight.w800, height: 1.3, color: valueColor)),
-            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: g.muted, fontSize: 11)),
+  Widget build(BuildContext context) => Pressable(
+        onTap: onTap,
+        scale: 0.94,
+        label: '$title: $value',
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Column(children: [
+            Icon(icon, size: 28, color: Colors.white),
+            const SizedBox(height: 4),
+            Text(title, style: T.callout.copyWith(color: Colors.white, fontWeight: FontWeight.w700, height: 1.3)),
+            const SizedBox(height: 2),
+            Text(value,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: T.caption.copyWith(color: warn ? const Color(0xFFFFE2A8) : Colors.white, fontSize: 11.5, height: 1.4)),
           ]),
-        ]),
-      ),
-    );
-  }
+        ),
+      );
 }

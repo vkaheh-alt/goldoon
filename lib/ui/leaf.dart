@@ -77,7 +77,7 @@ class WaterSegments extends StatelessWidget {
             width: 8,
             height: 18,
             decoration: BoxDecoration(
-              color: i < filled ? (color ?? g.tint) : const Color(0xFF2B3A32),
+              color: i < filled ? (color ?? g.tint) : const Color(0xFFE6E6E2),
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -110,8 +110,8 @@ class LightDial extends StatelessWidget {
           value: lux == null ? null : v,
           from: target == null ? null : LuxMath.barPosition(target!.min.toDouble()),
           to: target == null ? null : LuxMath.barPosition(target!.max.toDouble()),
-          track: g.line,
-          accent: g.tint,
+          track: g.fill,
+          accent: G.leaf,
           knob: g.ink,
           ground: g.card,
           stroke: stroke,
@@ -242,7 +242,7 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                     width: widget.size,
                     height: widget.size,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(widget.size * 0.36),
+                      shape: BoxShape.circle,
                       border: Border.all(color: bg.withOpacity((1 - t) * 0.7), width: 2),
                     ),
                   ),
@@ -254,10 +254,9 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
           onTap: widget.onTap,
           label: widget.label,
           width: widget.size,
-          height: widget.size - 5,
-          radius: BorderRadius.circular(widget.size * 0.36),
+          height: widget.size,
+          radius: BorderRadius.circular(widget.size / 2),
           face: bg,
-          edge: widget.color == null ? Seed.edge : Color.lerp(bg, Colors.black, 0.45)!,
           haptic: TapFeel.medium,
           child: AnimatedSwitcher(
             duration: Motion.d(context, Motion.medium),
@@ -270,7 +269,7 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
   }
 }
 
-/// کارت تیره‌ی کوچک آمار
+/// کارت کوچک آمار
 class StatTile extends StatelessWidget {
   final String value, label;
   final VoidCallback? onTap;
@@ -321,7 +320,6 @@ class GlowCount extends StatelessWidget {
           fontSize: size,
           height: 0.95,
           color: g.tint,
-          shadows: [Shadow(color: g.tint.withOpacity(0.45), blurRadius: 36)],
         ),
       ),
     );

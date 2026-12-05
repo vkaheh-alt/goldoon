@@ -5,6 +5,7 @@ import '../data/db.dart';
 import '../routes.dart';
 import '../ui/leaf.dart';
 import '../ui/theme.dart';
+import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import '../data/season_tips.dart';
@@ -51,210 +52,181 @@ class HomeScreen extends StatelessWidget {
             ListRow(
               title: m.nickname,
               subtitle: 'امروز آب · ${m.room}',
-              leading: LeafPhoto(m.speciesId, width: 48, height: 48, big: 22, small: 8, file: m.photoPath),
+              leading: PlantFigure(m.speciesId, file: m.photoPath, width: 46, height: 50, radius: BorderRadius.circular(14), shadow: false),
               onTap: () => openMyPlant(context, m.id),
               trailing: RowCapsule(app.prefs.askSoil ? 'چک کن' : 'آب دادم', () => waterTap(context, m)),
+            ),
+          for (final m in upcoming.where((m) => !m.isDueToday && m.id != hero?.id && !noLight.contains(m)).take(3))
+            ListRow(
+              title: m.nickname,
+              subtitle: m.room,
+              leading: PlantFigure(m.speciesId, file: m.photoPath, width: 46, height: 50, radius: BorderRadius.circular(14), shadow: false),
+              onTap: () => openMyPlant(context, m.id),
+              value: relativeDayFa(m.nextWaterAt),
+              valueColor: g.ink,
             ),
           for (final m in noLight)
             ListRow(
               title: m.nickname,
               subtitle: 'نور جای گلدان ثبت نشده',
-              leading: LeafPhoto(m.speciesId, width: 48, height: 48, big: 22, small: 8, file: m.photoPath),
+              leading: PlantFigure(m.speciesId, file: m.photoPath, width: 46, height: 50, radius: BorderRadius.circular(14), shadow: false),
               onTap: () => openMyPlant(context, m.id),
               trailing: RowCapsule('بسنج', () => openLux(context, plantId: m.id)),
             ),
         ];
 
-        final (countText, line1, line2) = mine.isEmpty
-            ? ('۰', 'هنوز گیاهی', 'اضافه نکردی')
-            : due.isEmpty
-                ? ('۰', 'همه سیراب‌اند', 'امروز کاری نیست')
-                : (fa(due.length), 'گیاه امروز', 'تشنه‌ست');
+        final hour = DateTime.now().hour;
+        final greet = hour < 5 ? 'شب' : hour < 12 ? 'صبح' : hour < 17 ? 'ظهر' : hour < 20 ? 'عصر' : 'شب';
+        void startCheck() {
+          if (app.prefs.askSoil && due.length >= 2) {
+            Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CheckAllScreen()));
+          } else if (hero != null) {
+            waterTap(context, hero);
+          }
+        }
 
         var i = 0;
-        return Stack(children: [
-          const Positioned(top: -40, left: -90, child: GrowthRings()),
-          ListView(
-            padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 14, 20, tabBarSpace(context)),
-            children: [
-              Row(children: [
-                Expanded(child: Text(todayFa(), style: T.footnote.copyWith(color: g.muted, fontWeight: FontWeight.w600))),
-                Icon(Icons.eco_rounded, size: 18, color: g.tint),
-                const SizedBox(width: 4),
-                Text('گلدون', style: T.headline.copyWith(fontWeight: FontWeight.w900)),
-                const SizedBox(width: 12),
-                FillIconButton(Icons.tune_rounded, 'تنظیمات', () => openSettings(context)),
-              ]),
+        return ListView(
+          padding: EdgeInsets.fromLTRB(22, MediaQuery.of(context).padding.top + 14, 22, tabBarSpace(context)),
+          children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(todayFa(), style: T.footnote.copyWith(color: g.muted)),
+                  TwoWeight(greet, 'بخیر', size: 32),
+                ]),
+              ),
+              FillIconButton(Icons.tune_rounded, 'تنظیمات', () => openSettings(context)),
+            ]),
+            if (pending > 0) ...[
               const SizedBox(height: 12),
-              StaggerIn(
-                index: i++,
-                child: SizedBox(
-                  height: 104,
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                    GlowCount(countText),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Text.rich(
-                          TextSpan(children: [
-                            TextSpan(text: '$line1\n', style: T.title2),
-                            TextSpan(text: line2, style: T.title2.copyWith(color: g.muted)),
-                          ]),
-                        ),
-                      ),
-                    ),
-                  ]),
-                ),
-              ),
-              if (pending > 0) ...[
-                const SizedBox(height: 12),
-                BannerBox('${fa(pending)} عکس در صف شناسایی؛ با اتصال به اینترنت دوباره امتحان می‌کنیم', Icons.hourglass_top_rounded,
-                    BannerKind.neutral),
-              ],
-              const SizedBox(height: 16),
-              StaggerIn(
-                index: i++,
-                child: hero != null
-                    ? _HeroPlantCard(hero, onWater: () {
-                        if (app.prefs.askSoil && due.length >= 2) {
-                          Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CheckAllScreen()));
-                        } else {
-                          waterTap(context, hero);
-                        }
-                      })
-                    : _EmptyHero(featured?.id),
-              ),
-              if (app.prefs.askSoil && due.length >= 2) ...[
-                const SizedBox(height: 12),
-                SecondaryButton('خاک ${fa(due.length)} گیاه رو پشت سر هم چک کن',
-                    () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CheckAllScreen())),
-                    icon: Icons.touch_app_rounded),
-              ],
-              if (tip != null) ...[
-                const SizedBox(height: 12),
-                StaggerIn(index: i++, child: _TipCard(tip.$1, tip.$2)),
-              ],
-              const SizedBox(height: 12),
-              StaggerIn(
-                index: i++,
-                child: IntrinsicHeight(
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Expanded(child: _LightCard(lastLuxPlant)),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(children: [
-                        Expanded(
-                          child: StatTile(
-                            value: fa(mine.length),
-                            label: 'گیاه من',
-                            icon: Icons.eco_outlined,
-                            onTap: () => tabIndex.value = 1,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Expanded(
-                          child: StatTile(
-                            value: '',
-                            label: 'گیاهم مریضه',
-                            icon: Icons.healing_rounded,
-                            iconColor: g.warnFg,
-                            onTap: () => openDiagnose(context),
-                          ),
-                        ),
-                      ]),
-                    ),
-                  ]),
-                ),
-              ),
-              if (others.isNotEmpty) ...[
-                const SizedBox(height: 22),
-                const SectionTitle('بعدی‌ها'),
-                const SizedBox(height: 10),
-                StaggerIn(index: i++, child: GroupedSection(rows: others, dividerInset: 76)),
-              ],
-              const SizedBox(height: 22),
-              StaggerIn(index: i++, child: const FinderEntryCard()),
+              BannerBox('${fa(pending)} عکس در صف شناسایی؛ با اتصال به اینترنت دوباره امتحان می‌کنیم', Icons.hourglass_top_rounded,
+                  BannerKind.neutral),
             ],
-          ),
-        ]);
+            const SizedBox(height: 18),
+            StaggerIn(
+              index: i++,
+              child: hero != null ? _HeroPlantCard(hero, dueCount: due.length, onCheck: startCheck) : _EmptyHero(featured?.id),
+            ),
+            if (tip != null) ...[
+              const SizedBox(height: 12),
+              StaggerIn(index: i++, child: _TipCard(tip.$1, tip.$2)),
+            ],
+            const SizedBox(height: 12),
+            StaggerIn(
+              index: i++,
+              child: IntrinsicHeight(
+                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Expanded(
+                    child: _NumberCard(
+                      label: 'گیاه‌های من',
+                      value: fa(mine.length),
+                      foot: mine.isEmpty ? 'هنوز هیچی' : due.isEmpty ? 'همه سیراب‌ان' : '${fa(due.length)} گیاه امروز نوبتشه',
+                      footColor: due.isEmpty ? g.tint : G.water,
+                      onTap: () => tabIndex.value = 1,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: _LightCard(lastLuxPlant)),
+                ]),
+              ),
+            ),
+            if (others.isNotEmpty) ...[
+              const SizedBox(height: 22),
+              const SectionTitle('بعدی‌ها'),
+              const SizedBox(height: 8),
+              StaggerIn(index: i++, child: GroupedSection(rows: others, dividerInset: 74)),
+            ],
+            const SizedBox(height: 12),
+            StaggerIn(
+              index: i++,
+              child: GroupedSection(dividerInset: 68, rows: [
+                ListRow(
+                  title: 'گیاهم مریضه',
+                  subtitle: 'تشخیص با عکس یا چند سؤال',
+                  leading: const RowIcon(Icons.healing_rounded, Color(0xFFB07B2C)),
+                  onTap: () => openDiagnose(context),
+                ),
+              ]),
+            ),
+            const SizedBox(height: 12),
+            StaggerIn(index: i++, child: const FinderEntryCard()),
+          ],
+        );
       },
     );
   }
 }
 
-/// کارت برگ‌شکل گیاهی که امروز (یا زودتر از بقیه) آب می‌خواهد
+/// کارت بزرگ سفید: گیاهی که امروز (یا زودتر از بقیه) آب می‌خواهد؛ دکمه‌ی گرد زیتونی = چک کردن خاک
 class _HeroPlantCard extends StatelessWidget {
   final MyPlant m;
-  final VoidCallback onWater;
-  const _HeroPlantCard(this.m, {required this.onWater});
+  final int dueCount;
+  final VoidCallback onCheck;
+  const _HeroPlantCard(this.m, {required this.dueCount, required this.onCheck});
 
   @override
   Widget build(BuildContext context) {
     final g = G.of(context);
-    final p = App.I.plants.byId(m.speciesId);
-    final left = HomeScreen.waterLeft(m);
     final due = m.isDueToday;
+    final askSoil = App.I.prefs.askSoil;
+    final cut = PlantFigure.isCutout(m.speciesId, m.photoPath);
+    final cta = !due
+        ? 'زودتر چک کن'
+        : dueCount >= 2 && askSoil
+            ? 'خاک ${fa(dueCount)} گیاه رو چک کن'
+            : askSoil
+                ? 'خاکش رو چک کن'
+                : 'آب دادم';
     return Pressable(
       onTap: () => openMyPlant(context, m.id),
       scale: 0.98,
       haptic: false,
-      child: SizedBox(
-        height: 268,
-        child: Stack(fit: StackFit.expand, children: [
-          Hero(tag: 'plant-${m.id}', child: LeafPhoto(m.speciesId, big: 120, small: 32, file: m.photoPath)),
-          IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: leafRadius(120, 32),
-                gradient: const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0.35, 1],
-                  colors: [Color(0x000B110E), Color(0xE60B110E)],
-                ),
-              ),
+      label: m.nickname,
+      child: Container(
+        height: 300,
+        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(32)),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(children: [
+          // گیاه در پایین سمت چپ
+          Positioned(
+            left: cut ? 10 : 18,
+            bottom: cut ? 8 : 18,
+            width: cut ? 178 : 150,
+            height: cut ? 228 : 190,
+            child: Hero(
+              tag: 'plant-${m.id}',
+              child: PlantFigure(m.speciesId, file: m.photoPath, radius: BorderRadius.circular(24)),
             ),
           ),
           Positioned(
-            top: 18,
-            right: 18,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(18),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                color: const Color(0xB30B110E),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                  Text('تا آب بعدی', style: T.caption.copyWith(color: const Color(0xFFC7D2CB), fontSize: 11)),
-                  const SizedBox(height: 4),
-                  Row(mainAxisSize: MainAxisSize.min, children: [
-                    WaterSegments(left, color: due ? g.waterFg : g.tint),
-                    const SizedBox(width: 8),
-                    Text(due ? 'امروز' : relativeDayFa(m.nextWaterAt), style: T.footnote.copyWith(fontWeight: FontWeight.w800, color: g.ink)),
-                  ]),
-                ]),
-              ),
-            ),
+            top: 20,
+            right: 22,
+            left: cut ? 150 : 176,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(due ? 'امروز نوبتشه' : 'آب بعدی ${relativeDayFa(m.nextWaterAt)}',
+                  style: T.caption.copyWith(color: due ? G.water : g.tint, fontWeight: FontWeight.w800)),
+              Text(m.nickname, maxLines: 2, overflow: TextOverflow.ellipsis, style: T.title2.copyWith(fontSize: 24, height: 1.3)),
+              Text('${m.room} · آخرین آب ${relativeDayFa(m.lastWateredAt)}',
+                  maxLines: 2, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: G.faint)),
+              const SizedBox(height: 12),
+              WaterSegments(HomeScreen.waterLeft(m), color: due ? G.water : G.leaf),
+            ]),
           ),
           Positioned(
             right: 22,
-            left: 18,
-            bottom: 18,
-            child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                  Text(m.nickname, maxLines: 1, overflow: TextOverflow.ellipsis, style: T.title2.copyWith(color: g.ink)),
-                  Text('${m.room} · ${p?.nameFa ?? ''}', maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: T.footnote.copyWith(color: const Color(0xFFC7D2CB))),
-                ]),
-              ),
-              const SizedBox(width: 12),
+            bottom: 22,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(cta, style: T.footnote.copyWith(color: g.muted, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 8),
               PulseButton(
-                icon: Icons.water_drop_rounded,
-                label: App.I.prefs.askSoil ? 'خاک رو چک کن' : 'آب دادم',
+                icon: Icons.arrow_back_rounded,
+                label: cta,
                 pulsing: due,
-                color: due ? null : g.ink,
-                onTap: onWater,
+                size: 72,
+                color: G.leaf,
+                iconColor: Colors.white,
+                onTap: onCheck,
               ),
             ]),
           ),
@@ -264,7 +236,7 @@ class _HeroPlantCard extends StatelessWidget {
   }
 }
 
-/// وقتی هنوز گیاهی نیست: کارت برگ‌شکل «گیاه امروز» از دانشنامه + دعوت به اسکن
+/// وقتی هنوز گیاهی نیست: «گیاه امروز» از دانشنامه + دعوت به اسکن
 class _EmptyHero extends StatelessWidget {
   final String? speciesId;
   const _EmptyHero(this.speciesId);
@@ -272,39 +244,63 @@ class _EmptyHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final g = G.of(context);
-    return SizedBox(
-      height: 268,
-      child: Stack(fit: StackFit.expand, children: [
-        LeafPhoto(speciesId, big: 120, small: 32),
-        IgnorePointer(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: leafRadius(120, 32),
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: [0.3, 1],
-                colors: [Color(0x000B110E), Color(0xF00B110E)],
-              ),
-            ),
-          ),
+    return Container(
+      height: 300,
+      decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(32)),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(children: [
+        Positioned(left: 18, bottom: 18, width: 150, height: 200, child: PlantFigure(speciesId, radius: BorderRadius.circular(24))),
+        Positioned(
+          top: 22,
+          right: 22,
+          left: 180,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('شروع', style: T.caption.copyWith(color: g.tint, fontWeight: FontWeight.w800)),
+            const TwoWeight('گیاهت', 'اولین', boldFirst: true, size: 26),
+            const SizedBox(height: 4),
+            Text('ازش عکس بگیر تا بشناسیمش و یادت بندازیم کی آب بدی', style: T.footnote.copyWith(color: g.muted)),
+          ]),
         ),
         Positioned(
           right: 22,
-          left: 18,
-          bottom: 18,
-          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Text('اولین گیاهت', style: T.title2.copyWith(color: g.ink)),
-                Text('ازش عکس بگیر تا بشناسیمش و یادت بندازیم کی آب بدی', style: T.footnote.copyWith(color: const Color(0xFFC7D2CB))),
-              ]),
-            ),
-            const SizedBox(width: 12),
-            PulseButton(icon: Icons.center_focus_weak_rounded, label: 'شناسایی با دوربین', onTap: () => openScan(context)),
-          ]),
+          bottom: 22,
+          child: PulseButton(
+            icon: Icons.center_focus_weak_rounded,
+            label: 'شناسایی با دوربین',
+            size: 72,
+            color: G.leaf,
+            iconColor: Colors.white,
+            onTap: () => openScan(context),
+          ),
         ),
       ]),
+    );
+  }
+}
+
+/// کارت عدد ساده (طراحی ۳)
+class _NumberCard extends StatelessWidget {
+  final String label, value, foot;
+  final Color footColor;
+  final VoidCallback onTap;
+  const _NumberCard({required this.label, required this.value, required this.foot, required this.footColor, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final g = G.of(context);
+    return Pressable(
+      onTap: onTap,
+      scale: 0.96,
+      label: '$label: $value',
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Text(label, style: T.caption.copyWith(color: G.faint)),
+          Text(value, style: T.number.copyWith(fontSize: 34, height: 1.25)),
+          Text(foot, style: T.caption.copyWith(color: footColor, fontWeight: FontWeight.w700, fontSize: 11)),
+        ]),
+      ),
     );
   }
 }
@@ -323,14 +319,18 @@ class _LightCard extends StatelessWidget {
     return Pressable(
       onTap: () => tabIndex.value = 3,
       scale: 0.96,
+      label: lux == null ? 'نورسنج' : 'آخرین نور سنجیده: ${fa(lux)} لوکس',
       child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 14, 12, 12),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(26)),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          LightDial(lux: lux, target: p?.target),
-          const SizedBox(height: 2),
-          Text(lux == null ? 'بسنج' : fa(lux), style: T.title2.copyWith(height: 1.2)),
-          Text(lux == null ? 'نور همین‌جا' : 'لوکس · $status', style: T.caption.copyWith(color: g.muted)),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(lux == null ? 'نورسنج' : 'آخرین نور سنجیده', style: T.caption.copyWith(color: G.faint)),
+          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Expanded(child: Text(lux == null ? 'بسنج' : fa(lux), style: T.number.copyWith(fontSize: 34, height: 1.25))),
+            LightDial(lux: lux, target: p?.target, width: 54, stroke: 6),
+          ]),
+          Text(lux == null ? 'نور جای گلدون' : 'لوکس · ${m!.room} · $status',
+              maxLines: 1, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: G.faint, fontSize: 11)),
         ]),
       ),
     );
@@ -396,49 +396,29 @@ class _TipCard extends StatelessWidget {
       scale: 0.98,
       onTap: () => showTipSheet(context, tip, plants),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-        decoration: BoxDecoration(
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(32),
-            topRight: Radius.circular(32),
-            bottomRight: Radius.circular(32),
-            bottomLeft: Radius.circular(56),
+        padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+        decoration: BoxDecoration(color: g.tint, borderRadius: BorderRadius.circular(26)),
+        child: Row(children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: const BoxDecoration(color: Color(0x26FFFFFF), shape: BoxShape.circle),
+            child: Icon(tip.id == 'summer_sun' ? Icons.wb_sunny_rounded : Icons.ac_unit_rounded, size: 22, color: Colors.white),
           ),
-          border: Border.all(color: g.warnFg.withOpacity(0.28)),
-          gradient: LinearGradient(
-            begin: Alignment.topRight,
-            end: Alignment.bottomLeft,
-            stops: const [0, 0.6],
-            colors: [g.warnFg.withOpacity(0.12), g.card],
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('نکته‌ی فصل · ${fa(plants.length)} گیاهت', style: T.caption.copyWith(color: Colors.white, fontSize: 11)),
+              Text(tip.title, style: T.callout.copyWith(color: Colors.white, fontWeight: FontWeight.w700, height: 1.5)),
+            ]),
           ),
-        ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Icon(tip.id == 'summer_sun' ? Icons.wb_sunny_rounded : Icons.ac_unit_rounded, size: 16, color: g.warnFg),
-            const SizedBox(width: 6),
-            Text(tip.badge, style: T.caption.copyWith(color: g.warnFg, fontWeight: FontWeight.w800)),
-          ]),
-          const SizedBox(height: 6),
-          Text(tip.title, style: T.title2.copyWith(fontSize: 19, height: 1.5)),
-          const SizedBox(height: 2),
-          Text('${fa(plants.length)} تا از گیاه‌هات درگیرن. ${tip.summary}', style: T.footnote.copyWith(color: const Color(0xFFC7D2CB))),
-          const SizedBox(height: 10),
-          Row(children: [
-            for (var k = 0; k < plants.length && k < 3; k++)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: 4),
-                child: PlantBubble(plants[k].speciesId, 30),
-              ),
-            if (plants.length > 3) Text('+${fa(plants.length - 3)}', style: T.caption.copyWith(color: g.muted)),
-            const Spacer(),
-            Container(
-              height: 36,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: g.warnFg.withOpacity(0.16), borderRadius: BorderRadius.circular(18)),
-              child: Text('چی کار کنم؟', style: T.footnote.copyWith(color: g.warnFg, fontWeight: FontWeight.w800)),
-            ),
-          ]),
+          const SizedBox(width: 8),
+          Container(
+            width: 36,
+            height: 36,
+            decoration: const BoxDecoration(color: G.leafDeep, shape: BoxShape.circle),
+            child: const Icon(Icons.arrow_back_rounded, size: 18, color: Colors.white),
+          ),
         ]),
       ),
     );

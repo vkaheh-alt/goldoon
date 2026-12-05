@@ -64,7 +64,7 @@ class _PressableState extends State<Pressable> {
 }
 
 /// فاصله‌ی ته محتوای صفحه‌های تب‌دار تا زیر تب‌بار شناور نماند
-double tabBarSpace(BuildContext context) => 126 + MediaQuery.of(context).padding.bottom;
+double tabBarSpace(BuildContext context) => 112 + MediaQuery.of(context).padding.bottom;
 
 Future<void> openUrl(String url) async {
   try {
@@ -129,8 +129,8 @@ class RowIcon extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: 40,
         height: 40,
-        decoration: BoxDecoration(color: bg.withOpacity(0.16), borderRadius: BorderRadius.circular(14)),
-        child: Icon(icon, size: 21, color: Color.lerp(bg, Colors.white, 0.15)),
+        decoration: BoxDecoration(color: bg.withOpacity(0.13), borderRadius: BorderRadius.circular(14)),
+        child: Icon(icon, size: 21, color: Color.lerp(bg, Colors.black, 0.32)),
       );
 }
 
@@ -376,35 +376,33 @@ class StateMessage extends StatelessWidget {
 /// دکمه‌ی اصلی تمام‌عرض (برای صفحه‌هایی که نوار شیشه‌ای ندارند)
 /// رنگ‌ها و سایه‌های مشترک دکمه‌های «دانه»
 class Seed {
-  static const top = Color(0xFF6BFFAA);
-  static const mid = Color(0xFF3CF58C);
-  static const bottom = Color(0xFF1FD070);
-  static const core = Color(0xFF04160C);
-  /// لبه‌ی زیرین دکمه‌های برجسته
-  static const edge = Color(0xFF17A955);
+  static const top = Color(0xFF8AA864);
+  static const mid = Color(0xFF5E7A3E);
+  static const bottom = Color(0xFF4B6431);
+  static const core = Colors.white;
+  /// (قدیمی) لبه‌ی زیرین؛ در طراحی ۳ دکمه‌ها تخت‌اند
+  static const edge = Color(0xFF4B6431);
 
   static const gradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    stops: [0, 0.45, 1],
-    colors: [top, mid, bottom],
+    colors: [Color(0xFF86A55E), Color(0xFF7C9A55)],
   );
 
-  /// گوی سبز (دکمه‌ی گرد اصلی)
+  /// دکمه‌ی گرد اصلی
   static const orb = RadialGradient(
     center: Alignment(-0.3, -0.4),
     radius: 0.9,
-    stops: [0, 0.45, 1],
-    colors: [Color(0xFF9BFFC6), mid, Color(0xFF14B85E)],
+    colors: [Color(0xFF8DAA66), Color(0xFF7C9A55)],
   );
 
   static List<BoxShadow> glow({double strength = 1}) => [
-        BoxShadow(color: mid.withOpacity(0.7 * strength), blurRadius: 32, offset: const Offset(0, 14), spreadRadius: -12),
+        BoxShadow(color: const Color(0xFF7C9A55).withOpacity(0.55 * strength), blurRadius: 26, offset: const Offset(0, 12), spreadRadius: -10),
       ];
 }
 
-/// پایه‌ی دکمه‌های «برجسته»: یک رویه که روی لبه‌ی تیره‌تر زیرینش نشسته؛
-/// با فشار، رویه واقعاً پایین می‌رود و لبه پنهان می‌شود (لمسی و به‌یادماندنی).
+/// پایه‌ی دکمه‌ها در طراحی ۳: سطح تخت با گوشه‌ی گرد؛ با فشار نرم کوچک می‌شود و فنری برمی‌گردد.
+/// (پارامترهای lip و edge از نسخه‌ی قبلی مانده‌اند و دیگر اثری ندارند.)
 class Tactile extends StatefulWidget {
   final Widget child;
   final VoidCallback? onTap;
@@ -416,20 +414,22 @@ class Tactile extends StatefulWidget {
   final bool glow;
   final String? label;
   final TapFeel haptic;
+  final BoxBorder? border;
 
   const Tactile({
     super.key,
     required this.child,
     required this.onTap,
-    this.height = 60,
+    this.height = 62,
     this.width,
-    this.lip = 5,
-    this.radius = const BorderRadius.all(Radius.circular(20)),
+    this.lip = 0,
+    this.radius = const BorderRadius.all(Radius.circular(22)),
     this.face = Seed.mid,
     this.edge = Seed.edge,
     this.glow = true,
     this.label,
     this.haptic = TapFeel.light,
+    this.border,
   });
 
   @override
@@ -449,9 +449,9 @@ class _TactileState extends State<Tactile> {
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onTap != null;
-    final lip = widget.lip;
-    final pressed = _down || !enabled;
-    final dur = Motion.reduced(context) ? Duration.zero : const Duration(milliseconds: 80);
+    final reduced = Motion.reduced(context);
+    final face = enabled ? widget.face : const Color(0xFFE2E2DE);
+    final showGlow = enabled && widget.glow && !_down && face.computeLuminance() < 0.6;
     return Semantics(
       button: true,
       enabled: enabled,
@@ -467,43 +467,33 @@ class _TactileState extends State<Tactile> {
                 widget.haptic == TapFeel.medium ? HapticFeedback.mediumImpact() : HapticFeedback.lightImpact();
                 widget.onTap!();
               },
-        child: Stack(children: [
-          // لبه‌ی زیرین
-          Positioned(
-            left: 0,
-            right: 0,
-            top: lip,
-            bottom: 0,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: enabled ? widget.edge : const Color(0xFF151C18),
-                borderRadius: widget.radius,
-                boxShadow: enabled && widget.glow && !_down
-                    ? [BoxShadow(color: widget.face.withOpacity(0.55), blurRadius: 24, offset: const Offset(0, 8), spreadRadius: -10)]
-                    : const [],
-              ),
+        child: AnimatedScale(
+          scale: _down && !reduced ? 0.96 : 1,
+          duration: _down ? Motion.fast : Motion.medium,
+          curve: _down ? Curves.easeOut : Motion.spring,
+          child: AnimatedContainer(
+            duration: reduced ? Duration.zero : Motion.medium,
+            curve: Motion.out,
+            width: widget.width,
+            height: widget.height,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: _down ? Color.lerp(face, Colors.black, 0.06) : face,
+              borderRadius: widget.radius,
+              border: widget.border,
+              boxShadow: showGlow
+                  ? [BoxShadow(color: face.withOpacity(0.45), blurRadius: 22, offset: const Offset(0, 10), spreadRadius: -10)]
+                  : const [],
             ),
+            child: widget.child,
           ),
-          // رویه: با فشار به اندازه‌ی لبه پایین می‌رود
-          AnimatedPadding(
-            duration: dur,
-            curve: Curves.easeOut,
-            padding: EdgeInsets.only(top: pressed ? lip : 0, bottom: pressed ? 0 : lip),
-            child: Container(
-              width: widget.width,
-              height: widget.height,
-              decoration: BoxDecoration(color: enabled ? widget.face : const Color(0xFF1C2621), borderRadius: widget.radius),
-              alignment: Alignment.center,
-              child: widget.child,
-            ),
-          ),
-        ]),
+        ),
       ),
     );
   }
 }
 
-/// دکمه‌ی اصلی «برجسته»: سبز درخشان روی لبه‌ی سبز تیره
+/// دکمه‌ی اصلی: زیتونی با متن سفید
 class PrimaryButton extends StatelessWidget {
   final String text;
   final VoidCallback? onTap;
@@ -522,7 +512,7 @@ class PrimaryButton extends StatelessWidget {
       haptic: TapFeel.medium,
       label: text,
       child: loading
-          ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 3, color: g.ink))
+          ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
           : Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -531,7 +521,7 @@ class PrimaryButton extends StatelessWidget {
                   child: Text(text,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: T.headline.copyWith(height: 1.2, color: fg, fontWeight: FontWeight.w900)),
+                      style: T.headline.copyWith(height: 1.2, color: fg, fontWeight: FontWeight.w700)),
                 ),
               ]),
             ),
@@ -539,7 +529,7 @@ class PrimaryButton extends StatelessWidget {
   }
 }
 
-/// دکمه‌ی دوم «برجسته»: تیره روی لبه‌ی تیره‌تر
+/// دکمه‌ی دوم: سفید با خط دور نازک (روی زمینه و روی برگه هر دو دیده می‌شود)
 class SecondaryButton extends StatelessWidget {
   final String text;
   final VoidCallback? onTap;
@@ -551,12 +541,11 @@ class SecondaryButton extends StatelessWidget {
     final g = G.of(context);
     return Tactile(
       onTap: onTap,
-      height: 54,
-      lip: 4,
-      radius: BorderRadius.circular(18),
+      height: 56,
+      radius: BorderRadius.circular(20),
       width: double.infinity,
-      face: const Color(0xFF1C2621),
-      edge: const Color(0xFF0E1512),
+      face: Colors.white,
+      border: Border.all(color: const Color(0xFFE2E2DE)),
       glow: false,
       label: text,
       child: Padding(
@@ -564,7 +553,7 @@ class SecondaryButton extends StatelessWidget {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) ...[Icon(icon, size: 20, color: g.tint), const SizedBox(width: 8)],
           Flexible(
-            child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: T.headline.copyWith(height: 1.2, color: g.ink, fontSize: 15, fontWeight: FontWeight.w800)),
+            child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: T.headline.copyWith(height: 1.2, color: g.ink, fontSize: 15, fontWeight: FontWeight.w700)),
           ),
         ]),
       ),
@@ -587,13 +576,12 @@ class FillIconButton extends StatelessWidget {
       label: label,
       scale: 0.9,
       child: Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
+        width: 46,
+        height: 46,
+        decoration: const BoxDecoration(
           shape: BoxShape.circle,
-          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF1E2823), Color(0xFF121915)]),
-          border: Border.all(color: g.line),
-          boxShadow: const [BoxShadow(color: Color(0xCC000000), blurRadius: 18, offset: Offset(0, 8), spreadRadius: -10)],
+          color: Colors.white,
+          boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 6), spreadRadius: -8)],
         ),
         child: Icon(icon, size: 22, color: g.ink),
       ),
@@ -603,14 +591,13 @@ class FillIconButton extends StatelessWidget {
 
 /// پیام کوتاه پایین صفحه، با دکمه‌ی اختیاری (مثلاً «برگرداندن»)
 void showToast(BuildContext context, String text, {String? action, VoidCallback? onAction, double bottom = 0}) {
-  final g = G.of(context);
   final m = ScaffoldMessenger.of(context);
   m.hideCurrentSnackBar();
   m.showSnackBar(SnackBar(
     content: Row(children: [
-      Icon(Icons.check_circle_rounded, size: 20, color: g.tint),
+      const Icon(Icons.check_circle_rounded, size: 20, color: Color(0xFFB9D38F)),
       const SizedBox(width: 10),
-      Expanded(child: Text(text, style: T.callout.copyWith(color: g.ink, height: 1.4))),
+      Expanded(child: Text(text, style: T.callout.copyWith(color: Colors.white, height: 1.4))),
     ]),
     duration: const Duration(seconds: 4),
     // پیام‌های دکمه‌دار در فلاتر جدید به‌طور پیش‌فرض ماندگارند؛ این‌جا باید خودش برود
@@ -618,13 +605,13 @@ void showToast(BuildContext context, String text, {String? action, VoidCallback?
     // بالاتر از تب‌بار یا نوار پایین صفحه، تا روی دکمه‌ها نیفتد
     margin: EdgeInsets.fromLTRB(16, 0, 16, bottom > 0 ? bottom + 28 : 16),
     padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 4, 6),
-    backgroundColor: const Color(0xFF1C2621),
+    backgroundColor: const Color(0xFF1B1B1B),
     elevation: 0,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: g.line)),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
     dismissDirection: DismissDirection.down,
     showCloseIcon: true,
-    closeIconColor: g.muted,
-    action: action == null ? null : SnackBarAction(label: action, textColor: g.tint, onPressed: onAction ?? () {}),
+    closeIconColor: const Color(0xFFBDBDB8),
+    action: action == null ? null : SnackBarAction(label: action, textColor: const Color(0xFFB9D38F), onPressed: onAction ?? () {}),
   ));
 }
 
@@ -641,7 +628,7 @@ Future<bool> confirmDialog(BuildContext context, String title, String body, Stri
         TextButton(onPressed: () => Navigator.pop(c, false), child: Text('انصراف', style: TextStyle(color: g.ink))),
         FilledButton(
           onPressed: () => Navigator.pop(c, true),
-          style: FilledButton.styleFrom(backgroundColor: destructive ? g.dangerFg : g.tint, foregroundColor: destructive ? Colors.black : g.onTint),
+          style: FilledButton.styleFrom(backgroundColor: destructive ? g.dangerFg : g.tint, foregroundColor: Colors.white),
           child: Text(confirm),
         ),
       ],
