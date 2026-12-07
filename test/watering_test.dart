@@ -94,8 +94,8 @@ void main() {
       final first = DateTime.fromMillisecondsSinceEpoch(plan.first['at'] as int);
       expect(first, DateTime(2026, 12, 5, 9, 30));
       expect(plan.length, 14 - 3);
-      expect(plan.first['title'], 'امروز خاک ۱ گیاه رو چک کن');
-      expect(plan.first['body'], 'مونی');
+      expect(plan.first['title'], 'مونی عزیزت شاید تشنه باشه');
+      expect(plan.first['body'], contains('خاکش'));
     });
 
     test('ساعت امروز گذشته باشد، امروز اعلان ندارد', () {
@@ -108,7 +108,7 @@ void main() {
         askSoil: false,
       );
       expect(DateTime.fromMillisecondsSinceEpoch(plan.first['at'] as int), DateTime(2026, 12, 3, 9, 0));
-      expect(plan.first['title'], 'امروز ۱ گیاه تشنه‌ان');
+      expect(plan.first['title'], 'سانسوریا عزیزت تشنه‌ست!');
     });
   });
 }
