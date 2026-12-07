@@ -98,7 +98,7 @@ async function identify(request, env) {
 
 /* ------------------------------------------------------------------ تشخیص بیماری با عکس */
 
-// بدنه از اپ: { images: [base64], similar_images: false } ← همان را به Plant.id Health (v3) می‌دهد
+// بدنه از اپ: { images: [base64] } ← همان را به Plant.id Health (v3) می‌دهد
 // و پاسخ را بی‌تغییر برمی‌گرداند (اپ خودش نتیجه را به راهنمای فارسی وصل می‌کند).
 async function health(request, env) {
   if (!env.PLANT_ID_KEY) return json({ error: "no Plant.id key configured" }, 503);
@@ -111,7 +111,7 @@ async function health(request, env) {
     {
       method: "POST",
       headers: { "Api-Key": env.PLANT_ID_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ images, similar_images: false }),
+      body: JSON.stringify({ images }),
     },
   );
   const text = await res.text();
