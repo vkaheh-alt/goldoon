@@ -148,6 +148,10 @@ class HomeScreen extends StatelessWidget {
                 ]),
               ),
             ),
+            if (mine.isNotEmpty && !app.extras.onTrip) ...[
+              const SizedBox(height: 12),
+              StaggerIn(index: i++, child: _TripCard(mine.length)),
+            ],
             if (others.isNotEmpty) ...[
               const SizedBox(height: 22),
               const SectionTitle('بعدی‌ها'),
@@ -170,13 +174,6 @@ class HomeScreen extends StatelessWidget {
                   leading: const RowIcon(Ph.bandaids, Color(0xFFB4483A)),
                   onTap: () => openDiagnose(context),
                 ),
-                if (mine.isNotEmpty && !app.extras.onTrip)
-                  ListRow(
-                    title: 'دارم می‌رم سفر',
-                    subtitle: 'برنامه‌ی آب گیاه‌ها و پیام برای همسایه',
-                    leading: const RowIcon(Ph.suitcaseRolling, Color(0xFF2F7FB8)),
-                    onTap: () => openTrip(context),
-                  ),
               ]),
             ),
             const SizedBox(height: 12),
@@ -448,6 +445,56 @@ class _TipCard extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: const BoxDecoration(color: G.leafDeep, shape: BoxShape.circle),
+            child: const Icon(Ph.arrowLeft, size: 18, color: Colors.white),
+          ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// کارت «داری می‌ری سفر؟» روی خانه؛ نزدیک نوروز و تابستون متنش فصلی می‌شود
+class _TripCard extends StatelessWidget {
+  final int count;
+  const _TripCard(this.count);
+
+  @override
+  Widget build(BuildContext context) {
+    final g = G.of(context);
+    final now = DateTime.now();
+    // ۱ تا ۲۰ مارس: روزهای پیش از نوروز
+    final nowruz = now.month == 3 && now.day <= 20;
+    final summer = now.month >= 6 && now.month <= 8;
+    final title = nowruz ? 'نوروز می‌ری سفر؟' : summer ? 'تابستون می‌ری سفر؟' : 'داری می‌ری سفر؟';
+    return Pressable(
+      label: title,
+      scale: 0.98,
+      onTap: () => openTrip(context),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
+        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(26), boxShadow: G.softShadow),
+        child: Row(children: [
+          Container(
+            width: 58,
+            height: 58,
+            padding: const EdgeInsets.all(6),
+            decoration: const BoxDecoration(color: Color(0xFFE6F2FA), shape: BoxShape.circle),
+            child: Illus(Ill.luggage, size: 46),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: T.callout.copyWith(fontWeight: FontWeight.w800, color: g.ink)),
+              const SizedBox(height: 2),
+              Text('بگو چند روز نیستی؛ می‌گیم کدوم از ${fa(count)} گیاهت وسط سفر آب می‌خواد و برای همسایه پیام می‌نویسیم.',
+                  style: T.footnote.copyWith(color: g.muted, height: 1.7)),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          Container(
+            width: 36,
+            height: 36,
+            decoration: const BoxDecoration(color: Color(0xFF2F7FB8), shape: BoxShape.circle),
             child: const Icon(Ph.arrowLeft, size: 18, color: Colors.white),
           ),
         ]),

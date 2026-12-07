@@ -115,6 +115,20 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
                   const TwoWeight('من', 'گیاه‌های', boldFirst: true, size: 28),
                 ]),
               ),
+              if (list.isNotEmpty && !App.I.extras.onTrip) ...[
+                Pressable(
+                  label: 'دارم می‌رم سفر',
+                  scale: 0.88,
+                  onTap: () => openTrip(context),
+                  child: Container(
+                    width: 46,
+                    height: 46,
+                    decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: G.softShadow),
+                    child: const Icon(Ph.suitcaseRolling, size: 21, color: Color(0xFF2F7FB8)),
+                  ),
+                ),
+                const SizedBox(width: 10),
+              ],
               Pressable(
                 label: 'افزودن گیاه',
                 scale: 0.88,
