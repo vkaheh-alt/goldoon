@@ -178,7 +178,7 @@ class _LuxScreenState extends State<LuxScreen> {
                 Container(
                   height: 36,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(18)),
+                  decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18))),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     _LiveDot(active: v != null && !held),
                     const SizedBox(width: 6),
@@ -199,7 +199,7 @@ class _LuxScreenState extends State<LuxScreen> {
                   label: 'هدف سنجش: ${subject.title}',
                   child: Container(
                     padding: EdgeInsetsDirectional.fromSTEB(subject.speciesId != null ? 6 : 14, 6, 10, 6),
-                    decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+                    decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       if (subject.speciesId != null) ...[PlantBubble(subject.speciesId, 32), const SizedBox(width: 8)],
                       ConstrainedBox(
@@ -305,7 +305,7 @@ class _LuxScreenState extends State<LuxScreen> {
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 20, 12, 18),
-          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(32)),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(32))),
           child: Column(children: [
             LayoutBuilder(builder: (c, box) => LuxGauge(lux: v, target: subject.target, width: math.min(320.0, box.maxWidth))),
             FittedBox(
@@ -329,7 +329,7 @@ class _LuxScreenState extends State<LuxScreen> {
             AnimatedContainer(
               duration: Motion.d(context, Motion.medium),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+              decoration: ShapeDecoration(color: bg, shape: StadiumBorder()),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 if (icon != null) ...[Icon(icon, size: 18, color: fg), const SizedBox(width: 8)],
                 Flexible(child: Text(label, style: T.callout.copyWith(color: fg, fontWeight: FontWeight.w700, height: 1.3))),
@@ -351,7 +351,7 @@ class _LuxScreenState extends State<LuxScreen> {
         );
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14),
-      decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
       child: Row(children: [stat('کمترین', minV), stat('میانگین', avg), stat('بیشترین', maxV)]),
     );
   }
@@ -379,7 +379,7 @@ class _LuxScreenState extends State<LuxScreen> {
           padding: const EdgeInsets.only(bottom: 8),
           child: Container(
             padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 14, 8),
-            decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(20)),
+            decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20))),
             child: Row(children: [
               PlantFigure(id, file: file, width: 42, height: 46, radius: BorderRadius.circular(12), shadow: false),
               const SizedBox(width: 12),
@@ -408,7 +408,7 @@ class _LuxScreenState extends State<LuxScreen> {
       height: 28,
       padding: const EdgeInsets.symmetric(horizontal: 10),
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(14)),
+      decoration: ShapeDecoration(color: bg, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
       child: Text(text, style: T.caption.copyWith(color: fg, fontWeight: FontWeight.w800, fontSize: 11)),
     );
   }

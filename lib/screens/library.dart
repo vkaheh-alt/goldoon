@@ -77,7 +77,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
           if (results.isEmpty)
             Container(
               padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(color: g.card, borderRadius: sectionRadius),
+              decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
               child: Column(children: [
                 Text(_q.text.isNotEmpty ? '«${_q.text}» پیدا نشد' : 'گیاهی با این فیلتر نیست', style: T.headline, textAlign: TextAlign.center),
                 Text('املای دیگه رو امتحان کن یا با دوربین بشناس', style: T.footnote.copyWith(color: g.muted)),

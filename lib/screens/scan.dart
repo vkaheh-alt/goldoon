@@ -212,7 +212,7 @@ class _ScanScreenState extends State<ScanScreen> {
       child: Container(
         margin: const EdgeInsets.all(12),
         padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(34)),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(34))),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: body),
       ),
     );
@@ -298,15 +298,11 @@ class _LeafFrameState extends State<_LeafFrame> with SingleTickerProviderStateMi
       height: 300,
       child: Stack(alignment: Alignment.center, children: [
         Container(
-          decoration: BoxDecoration(
-            borderRadius: r,
-            border: Border.all(color: g.tint.withOpacity(0.9), width: 2),
-            boxShadow: [BoxShadow(color: g.tint.withOpacity(0.3), blurRadius: 36)],
-          ),
+          decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: r, side: BorderSide(color: g.tint.withOpacity(0.9), width: 2)), shadows: [BoxShadow(color: g.tint.withOpacity(0.3), blurRadius: 36)]),
         ),
         if (widget.child != null) widget.child!,
         if (widget.scanning)
-          ClipRRect(
+          ClipRSuperellipse(
             borderRadius: r,
             child: AnimatedBuilder(
               animation: _c,

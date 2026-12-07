@@ -88,7 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
         textDirection: TextDirection.rtl,
         child: AlertDialog(
           backgroundColor: g.card,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+          shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(28)),
           title: const Text('کدام گیاه‌ها بمانند؟', style: T.headline),
           content: Text(
             'روی حسابت ${fa(remote.plantsCount)} گیاه ذخیره شده و روی این گوشی ${fa(local)} گیاه. '
@@ -137,11 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Container(
               width: 84,
               height: 84,
-              decoration: BoxDecoration(
-                color: g.mint,
-                borderRadius: leafRadius(42, 14),
-                boxShadow: [BoxShadow(color: g.tint.withOpacity(0.25), blurRadius: 40)],
-              ),
+              decoration: ShapeDecoration(color: g.mint, shape: RoundedSuperellipseBorder(borderRadius: leafRadius(42, 14)), shadows: [BoxShadow(color: g.tint.withOpacity(0.25), blurRadius: 40)]),
               child: Icon(codeSent ? Ph.chatText : Ph.cloudCheck, size: 40, color: g.tint),
             ),
           ),

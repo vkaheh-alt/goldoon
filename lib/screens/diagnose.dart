@@ -174,11 +174,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
                                   duration: Motion.d(context, Motion.medium),
                                   curve: Motion.out,
                                   height: 6,
-                                  decoration: BoxDecoration(
-                                    color: k <= progress ? g.tint : g.line,
-                                    borderRadius: BorderRadius.circular(3),
-                                    boxShadow: k == progress ? [BoxShadow(color: g.tint.withOpacity(0.5), blurRadius: 8)] : const [],
-                                  ),
+                                  decoration: ShapeDecoration(color: k <= progress ? g.tint : g.line, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(3)), shadows: k == progress ? [BoxShadow(color: g.tint.withOpacity(0.5), blurRadius: 8)] : const []),
                                 ),
                               ),
                             ],
@@ -278,7 +274,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(22)),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
           child: Row(children: [
             LeafPhoto(p.id, width: 48, height: 48, big: 20, small: 8),
             const SizedBox(width: 12),
@@ -345,7 +341,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
     final h = health;
     return ListView(padding: _pad(context), children: [
       if (photo != null)
-        ClipRRect(borderRadius: BorderRadius.circular(24), child: Image.file(photo!, height: 220, fit: BoxFit.cover)),
+        ClipRSuperellipse(borderRadius: BorderRadius.circular(24), child: Image.file(photo!, height: 220, fit: BoxFit.cover)),
       const SizedBox(height: 16),
       if (loading)
         Row(children: [
@@ -586,12 +582,7 @@ class _CheckTile extends StatelessWidget {
           curve: Motion.out,
           constraints: const BoxConstraints(minHeight: 104),
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: selected ? g.tint.withOpacity(0.08) : g.card,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: selected ? g.tint : g.line, width: selected ? 1.5 : 1),
-            boxShadow: selected ? [BoxShadow(color: g.tint.withOpacity(0.3), blurRadius: 24, spreadRadius: -8)] : const [],
-          ),
+          decoration: ShapeDecoration(color: selected ? g.tint.withOpacity(0.08) : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: selected ? g.tint : g.line, width: selected ? 1.5 : 1)), shadows: selected ? [BoxShadow(color: g.tint.withOpacity(0.3), blurRadius: 24, spreadRadius: -8)] : const []),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Row(children: [
               AnimatedContainer(
@@ -637,21 +628,12 @@ class _ModeCard extends StatelessWidget {
       label: title,
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: g.card,
-          borderRadius: r,
-          border: Border.all(color: muted ? g.line : g.tint.withOpacity(0.45)),
-          boxShadow: muted ? const [] : [BoxShadow(color: g.tint.withOpacity(0.18), blurRadius: 30, spreadRadius: -12)],
-        ),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: r, side: BorderSide(color: muted ? g.line : g.tint.withOpacity(0.45))), shadows: muted ? const [] : [BoxShadow(color: g.tint.withOpacity(0.18), blurRadius: 30, spreadRadius: -12)]),
         child: Row(children: [
           Container(
             width: 58,
             height: 58,
-            decoration: BoxDecoration(
-              color: muted ? g.fill : g.tint,
-              borderRadius: BorderRadius.circular(20),
-              
-            ),
+            decoration: ShapeDecoration(color: muted ? g.fill : g.tint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20))),
             child: Icon(icon, size: 28, color: muted ? g.muted : g.onTint),
           ),
           const SizedBox(width: 14),
@@ -663,7 +645,7 @@ class _ModeCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                    decoration: BoxDecoration(color: muted ? g.fill : g.mint, borderRadius: BorderRadius.circular(999)),
+                    decoration: ShapeDecoration(color: muted ? g.fill : g.mint, shape: StadiumBorder()),
                     child: Text(tag!, style: T.caption.copyWith(color: muted ? g.muted : g.tint, fontWeight: FontWeight.w800)),
                   ),
                 ],

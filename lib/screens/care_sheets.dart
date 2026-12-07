@@ -31,7 +31,7 @@ Future<void> waterTap(BuildContext context, MyPlant m) async {
   if (!context.mounted) return;
   final now = App.I.myPlant(m.id) ?? m;
   showToast(context, 'آب دادی! نوبت بعد: ${fa(now.interval)} روز دیگه',
-      action: 'برگرداندن', onAction: () => App.I.undo(u), bottom: 84);
+      action: 'برگرداندن', onAction: () => App.I.undo(u));
 }
 
 /// برگه‌ی پایین با ظاهر یکسان (دستگیره، پس‌زمینه‌ی کارت، راست‌چین)
@@ -42,7 +42,7 @@ Future<T?> _sheet<T>(BuildContext context, Widget Function(BuildContext c, State
     isScrollControlled: true,
     showDragHandle: true,
     backgroundColor: g.card,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
+    shape: const RoundedSuperellipseBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
     builder: (c) => Directionality(
       textDirection: TextDirection.rtl,
       child: StatefulBuilder(
@@ -90,7 +90,7 @@ Future<void> showSoilSheet(BuildContext context, MyPlant m) async {
   if (soil == null || !context.mounted) return;
   final (u, r) = await App.I.soilCheck(m, soil);
   if (!context.mounted) return;
-  showToast(context, soilMessage(r), action: 'برگرداندن', onAction: () => App.I.undo(u), bottom: 84);
+  showToast(context, soilMessage(r), action: 'برگرداندن', onAction: () => App.I.undo(u));
 }
 
 /// بخش اصلی «خاک رو لمس کن» (در برگه و در چک پشت سر هم):
@@ -221,7 +221,7 @@ class _SoilPanelState extends State<SoilPanel> {
         child: Container(
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: BoxDecoration(color: const Color(0xFFF6F7F2), borderRadius: BorderRadius.circular(16)),
+          decoration: ShapeDecoration(color: const Color(0xFFF6F7F2), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(16))),
           child: Text(learn, style: T.footnote.copyWith(color: const Color(0xFF4D4D49), height: 1.8)),
         ),
       ),
@@ -359,7 +359,7 @@ Future<void> showWhenSheet(BuildContext context, MyPlant m) async {
   if (!context.mounted) return;
   final now = App.I.myPlant(m.id) ?? m;
   showToast(context, 'ثبت شد. نوبت بعد: ${relativeDayFa(now.nextWaterAt)}',
-      action: 'برگرداندن', onAction: () => App.I.undo(u), bottom: 84);
+      action: 'برگرداندن', onAction: () => App.I.undo(u));
 }
 
 // ───────────── ردیف تاریخچه ─────────────
@@ -401,13 +401,13 @@ Future<void> showLogSheet(BuildContext context, MyPlant m, CareLog l) async {
   if (action == null || !context.mounted) return;
   if (action == 'delete') {
     await App.I.deleteLog(m, l);
-    if (context.mounted) showToast(context, 'ثبت حذف شد', bottom: 84);
+    if (context.mounted) showToast(context, 'ثبت حذف شد');
   } else if (action == 'move') {
     final back = ((startOfDay(nowMs()) - startOfDay(l.at)) / dayMs).round();
     final day = await pickPastDay(context, earliest: m.createdAt, title: 'کی آب دادی؟', cta: 'ذخیره', initial: back);
     if (day == null || !context.mounted) return;
     await App.I.moveWaterLog(m, l, pastDayToMs(day));
-    if (context.mounted) showToast(context, 'روز آب‌دهی عوض شد', bottom: 84);
+    if (context.mounted) showToast(context, 'روز آب‌دهی عوض شد');
   }
 }
 
@@ -473,7 +473,7 @@ Future<bool> showEditPlantSheet(BuildContext context, MyPlant m) async {
             child: Stack(fit: StackFit.expand, children: [
               PlantPhoto(m.speciesId, file: removePhoto ? null : photo, radius: leafRadiusSmall),
               Container(
-                decoration: BoxDecoration(borderRadius: leafRadiusSmall, color: const Color(0x66000000)),
+                decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: leafRadiusSmall), color: const Color(0x66000000)),
                 child: const Icon(Ph.cameraFill, color: Colors.white),
               ),
             ]),
@@ -594,7 +594,7 @@ Future<bool> showEditPlantSheet(BuildContext context, MyPlant m) async {
       next = app.myPlant(m.id) ?? next;
       await app.setWatering(next, auto: auto, manualDays: manual);
     }
-    if (context.mounted) showToast(context, 'ذخیره شد', bottom: 84);
+    if (context.mounted) showToast(context, 'ذخیره شد');
     return false;
   }
   if (r == 'delete' && context.mounted) {
@@ -602,7 +602,7 @@ Future<bool> showEditPlantSheet(BuildContext context, MyPlant m) async {
     if (!ok) return false;
     final u = await app.deletePlantUndoable(m.id);
     if (context.mounted && u != null) {
-      showToast(context, '${m.nickname} حذف شد', action: 'برگرداندن', onAction: () => app.undo(u), bottom: 84);
+      showToast(context, '${m.nickname} حذف شد', action: 'برگرداندن', onAction: () => app.undo(u));
     }
     return true;
   }

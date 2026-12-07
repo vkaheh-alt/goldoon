@@ -144,7 +144,7 @@ class _SpeciesBody extends StatelessWidget {
           Transform.translate(
             offset: const Offset(0, -32),
             child: Container(
-              decoration: BoxDecoration(color: g.ground, borderRadius: const BorderRadius.vertical(top: Radius.circular(34))),
+              decoration: ShapeDecoration(color: g.ground, shape: RoundedSuperellipseBorder(borderRadius: const BorderRadius.vertical(top: Radius.circular(34)))),
               padding: const EdgeInsets.fromLTRB(16, 22, 16, 120),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Padding(

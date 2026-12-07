@@ -64,10 +64,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
                       child: AnimatedContainer(
                         duration: Motion.d(context, Motion.medium),
                         height: 6,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(3),
-                          color: k < i ? g.tint : (k == i ? G.leaf.withOpacity(0.45) : const Color(0xFFDADAD6)),
-                        ),
+                        decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(3)), color: k < i ? g.tint : (k == i ? G.leaf.withOpacity(0.45) : const Color(0xFFDADAD6))),
                       ),
                     ),
                   ],
@@ -99,7 +96,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Container(
           height: 200,
-          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(32)),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(32))),
           clipBehavior: Clip.antiAlias,
           child: Row(children: [
             Expanded(

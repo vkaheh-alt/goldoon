@@ -50,18 +50,13 @@ class Glass extends StatelessWidget {
 
     Widget content = Container(
       padding: padding,
-      decoration: BoxDecoration(
-        color: solid ? solidColor : null,
-        borderRadius: radius,
-        border: Border.all(color: rim, width: 1),
-        gradient: solid
+      decoration: ShapeDecoration(color: solid ? solidColor : null, shape: RoundedSuperellipseBorder(borderRadius: radius, side: BorderSide(color: rim, width: 1)), gradient: solid
             ? null
             : LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [tint, Color.alphaBlend(const Color(0x08000000), tint)],
-              ),
-      ),
+              )),
       child: child,
     );
     if (!solid) {
@@ -71,13 +66,10 @@ class Glass extends StatelessWidget {
       );
     }
     return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: clear
+      decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: radius), shadows: clear
             ? const []
-            : [BoxShadow(color: Color(isDark ? 0x66000000 : 0x26000000), blurRadius: 30, offset: const Offset(0, 10), spreadRadius: -8)],
-      ),
-      child: ClipRRect(borderRadius: radius, child: content),
+            : [BoxShadow(color: Color(isDark ? 0x66000000 : 0x26000000), blurRadius: 30, offset: const Offset(0, 10), spreadRadius: -8)]),
+      child: ClipRSuperellipse(borderRadius: radius, child: content),
     );
   }
 }

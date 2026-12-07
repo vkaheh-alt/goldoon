@@ -167,7 +167,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                   child: Row(children: [
-                    ClipRRect(borderRadius: BorderRadius.circular(12), child: Image.file(_photo!, width: 56, height: 56, fit: BoxFit.cover)),
+                    ClipRSuperellipse(borderRadius: BorderRadius.circular(12), child: Image.file(_photo!, width: 56, height: 56, fit: BoxFit.cover)),
                     const SizedBox(width: 8),
                     Text('عکس همراه سؤال فرستاده می‌شه', style: T.footnote.copyWith(color: g.muted)),
                     const Spacer(),
@@ -243,18 +243,15 @@ class _Bubble extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 5),
         constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.8),
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: user ? g.tint : g.card,
-          borderRadius: BorderRadiusDirectional.only(
+        decoration: ShapeDecoration(color: user ? g.tint : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadiusDirectional.only(
             topStart: const Radius.circular(20),
             topEnd: const Radius.circular(20),
             bottomStart: Radius.circular(user ? 6 : 20),
             bottomEnd: Radius.circular(user ? 20 : 6),
-          ),
-        ),
+          ))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           if (m.imagePath != null) ...[
-            ClipRRect(borderRadius: BorderRadius.circular(14), child: Image.file(File(m.imagePath!), height: 160, fit: BoxFit.cover)),
+            ClipRSuperellipse(borderRadius: BorderRadius.circular(14), child: Image.file(File(m.imagePath!), height: 160, fit: BoxFit.cover)),
             const SizedBox(height: 8),
           ],
           SelectableText(m.text, style: T.callout.copyWith(color: user ? (g.dark ? Colors.black : Colors.white) : g.ink)),

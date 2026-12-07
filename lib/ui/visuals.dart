@@ -62,10 +62,7 @@ class PlantFigure extends StatelessWidget {
                 widthFactor: 0.62,
                 child: Container(
                   height: 14,
-                  decoration: const BoxDecoration(
-                    borderRadius: BorderRadius.all(Radius.elliptical(100, 14)),
-                    boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 16, spreadRadius: -2)],
-                  ),
+                  decoration: const ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.all(Radius.elliptical(100, 14))), shadows: [BoxShadow(color: Color(0x33000000), blurRadius: 16, spreadRadius: -2)]),
                 ),
               ),
             ),
@@ -162,7 +159,7 @@ class WaterTimeline extends StatelessWidget {
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
-          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(28)),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(28))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
               const Icon(Ph.dropFill, size: 18, color: G.water),
@@ -171,7 +168,7 @@ class WaterTimeline extends StatelessWidget {
               const Spacer(),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(color: g.fill, borderRadius: BorderRadius.circular(12)),
+                decoration: ShapeDecoration(color: g.fill, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(12))),
                 child: Text('هر ${fa(m.interval)} روز · ${winter ? 'زمستون' : 'تابستون'}',
                     style: T.caption.copyWith(color: g.muted, fontSize: 11)),
               ),
@@ -325,7 +322,7 @@ class WaterRhythm extends StatelessWidget {
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
-          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(28)),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(28))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
               Text('ریتم آبیاری', style: T.overline.copyWith(color: g.muted)),
@@ -640,7 +637,7 @@ class _SoilSliderState extends State<SoilSlider> {
           },
           child: Container(
             height: h,
-            decoration: BoxDecoration(color: const Color(0xFFF1F1EE), borderRadius: BorderRadius.circular(h / 2)),
+            decoration: ShapeDecoration(color: const Color(0xFFF1F1EE), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(h / 2))),
             clipBehavior: Clip.antiAlias,
             child: Stack(children: [
               // پرشدگی از راست تا دستگیره
@@ -653,7 +650,7 @@ class _SoilSliderState extends State<SoilSlider> {
                 width: shown == null ? 0 : knobRight + knob + 7,
                 child: AnimatedContainer(
                   duration: reduced ? Duration.zero : Motion.medium,
-                  decoration: BoxDecoration(color: SoilSlider.fillOf(shown), borderRadius: BorderRadius.circular(h / 2)),
+                  decoration: ShapeDecoration(color: SoilSlider.fillOf(shown), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(h / 2))),
                 ),
               ),
               // سه بخش با نقطه‌ی راهنما

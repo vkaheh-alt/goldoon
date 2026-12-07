@@ -82,7 +82,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: g.card, borderRadius: sectionRadius),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
           child: Column(children: [
             Text('عدد خام این گوشی', style: T.footnote.copyWith(color: g.muted)),
             Text(r == null ? '…' : fa(r), style: T.largeTitle),

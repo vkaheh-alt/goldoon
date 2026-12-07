@@ -38,11 +38,7 @@ class PlacePicker extends StatelessWidget {
             child: AnimatedContainer(
               duration: Motion.d(context, Motion.medium),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                color: on ? const Color(0xFFEEF3E6) : g.card,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: on ? G.leaf : Colors.transparent, width: 2),
-              ),
+              decoration: ShapeDecoration(color: on ? const Color(0xFFEEF3E6) : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: on ? G.leaf : Colors.transparent, width: 2))),
               child: Row(children: [
                 Icon(p.estimated && p.measuredAt == null ? Ph.sunHorizon : Ph.sunFill,
                     color: on ? g.tint : g.warnFg, size: 22),
@@ -113,7 +109,11 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
         _ => place ?? estimatePlaces[1],
       };
 
-  void _back() => step == 0 ? Navigator.of(context).pop() : setState(() => step--);
+  // هدیه مرحله‌ی «جا» را ندارد؛ برگشت هم باید همان مسیر رفت را برگردد
+  void _back() {
+    if (step == 0) return Navigator.of(context).pop();
+    setState(() => step = (step == 2 && purpose == Purpose.gift) ? 0 : step - 1);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -193,10 +193,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
                   child: AnimatedContainer(
                     duration: Motion.d(context, Motion.medium),
                     padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: purpose == k ? g.tint : g.card,
-                      borderRadius: BorderRadius.circular(24),
-                    ),
+                    decoration: ShapeDecoration(color: purpose == k ? g.tint : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Illus(icon, size: 44),
                       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -240,7 +237,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
     Widget yesNo(String q, bool? v, ValueChanged<bool> set, {String yes = 'آره', String no = 'نه'}) => Container(
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(22)),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
           child: Row(children: [
             Expanded(child: Text(q, style: T.callout.copyWith(fontWeight: FontWeight.w700))),
             for (final (label, val) in [(yes, true), (no, false)]) ...[
@@ -254,7 +251,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
                   height: 42,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(color: v == val ? g.ink : g.fill, borderRadius: BorderRadius.circular(21)),
+                  decoration: ShapeDecoration(color: v == val ? g.ink : g.fill, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(21))),
                   child: Text(label, style: T.footnote.copyWith(fontWeight: FontWeight.w700, color: v == val ? Colors.white : g.ink)),
                 ),
               ),
@@ -273,7 +270,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
           Container(
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: g.mint, borderRadius: BorderRadius.circular(18)),
+            decoration: ShapeDecoration(color: g.mint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18))),
             child: Text('برای هدیه، چون جای گیرنده رو نمی‌دونیم، فقط گیاه‌های بی‌خطر برای حیوون و سازگار با نور کم تا متوسط رو پیشنهاد می‌کنم.',
                 style: T.footnote.copyWith(color: const Color(0xFF4E6B2E), height: 1.8)),
           ),
@@ -334,7 +331,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
       child: Container(
         height: 34,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(17)),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(17))),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text(text, style: T.caption.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(width: 4),
@@ -366,7 +363,7 @@ class _SuggestionCard extends StatelessWidget {
           label: p.nameFa,
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(26)),
+            decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(26))),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(width: 92, height: best ? 130 : 100, child: PlantFigure(p.id, radius: BorderRadius.circular(18))),
               const SizedBox(width: 12),
@@ -388,7 +385,7 @@ class _SuggestionCard extends StatelessWidget {
                     Container(
                       margin: const EdgeInsets.only(top: 6),
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      decoration: BoxDecoration(color: g.warnBg, borderRadius: BorderRadius.circular(12)),
+                      decoration: ShapeDecoration(color: g.warnBg, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(12))),
                       child: Text('یه شرط: ${s.caveat}', style: T.caption.copyWith(color: g.warnFg, height: 1.6)),
                     ),
                   const SizedBox(height: 8),
@@ -538,7 +535,7 @@ class _SurviveScreenState extends State<SurviveScreen> {
     return ListView(key: ValueKey(pl.name), padding: EdgeInsets.fromLTRB(22, 0, 22, 24 + MediaQuery.of(context).padding.bottom), children: [
       Container(
         padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(30)),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(30))),
         child: Row(children: [
           Illus(art, size: 86),
           const SizedBox(width: 14),
@@ -554,7 +551,7 @@ class _SurviveScreenState extends State<SurviveScreen> {
       const SizedBox(height: 12),
       Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             Icon(Ph.sunFill, color: g.warnFg, size: 20),

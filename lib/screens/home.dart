@@ -212,7 +212,7 @@ class _HeroPlantCard extends StatelessWidget {
       label: m.nickname,
       child: Container(
         height: 300,
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(32)),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(32))),
         clipBehavior: Clip.antiAlias,
         child: Stack(children: [
           // گیاه در پایین سمت چپ
@@ -273,7 +273,7 @@ class _EmptyHero extends StatelessWidget {
     final g = G.of(context);
     return Container(
       height: 300,
-      decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(32)),
+      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(32))),
       clipBehavior: Clip.antiAlias,
       child: Stack(children: [
         Positioned(left: 18, bottom: 18, width: 150, height: 200, child: PlantFigure(speciesId, radius: BorderRadius.circular(24))),
@@ -321,7 +321,7 @@ class _NumberCard extends StatelessWidget {
       label: '$label: $value',
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text(label, style: T.caption.copyWith(color: G.faint)),
           Text(value, style: T.number.copyWith(fontSize: 34, height: 1.25)),
@@ -349,7 +349,7 @@ class _LightCard extends StatelessWidget {
       label: lux == null ? 'نورسنج' : 'آخرین نور سنجیده: ${fa(lux)} لوکس',
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(lux == null ? 'نورسنج' : 'آخرین نور سنجیده', style: T.caption.copyWith(color: G.faint)),
           Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -424,7 +424,7 @@ class _TipCard extends StatelessWidget {
       onTap: () => showTipSheet(context, tip, plants),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
-        decoration: BoxDecoration(color: g.tint, borderRadius: BorderRadius.circular(26)),
+        decoration: ShapeDecoration(color: g.tint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(26))),
         child: Row(children: [
           Container(
             width: 48,
@@ -472,7 +472,7 @@ class _TripCard extends StatelessWidget {
       onTap: () => openTrip(context),
       child: Container(
         padding: const EdgeInsets.fromLTRB(14, 14, 16, 14),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(26), boxShadow: G.softShadow),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(26)), shadows: G.softShadow),
         child: Row(children: [
           Container(
             width: 58,

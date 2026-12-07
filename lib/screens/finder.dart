@@ -185,14 +185,14 @@ class _Question<V> extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: g.card, borderRadius: sectionRadius),
+      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(title, style: T.headline),
         Text(hint, style: T.footnote.copyWith(color: g.muted)),
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(2),
-          decoration: BoxDecoration(color: g.fill, borderRadius: BorderRadius.circular(999)),
+          decoration: ShapeDecoration(color: g.fill, shape: StadiumBorder()),
           child: Row(children: [
             for (final e in options.entries)
               Expanded(
@@ -205,11 +205,7 @@ class _Question<V> extends StatelessWidget {
                       duration: const Duration(milliseconds: 180),
                       height: 36,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: e.key == selected ? g.card : Colors.transparent,
-                        borderRadius: BorderRadius.circular(999),
-                        boxShadow: e.key == selected ? const [BoxShadow(color: Color(0x1F000000), blurRadius: 6, offset: Offset(0, 2))] : null,
-                      ),
+                      decoration: ShapeDecoration(color: e.key == selected ? g.card : Colors.transparent, shape: StadiumBorder(), shadows: e.key == selected ? const [BoxShadow(color: Color(0x1F000000), blurRadius: 6, offset: Offset(0, 2))] : null),
                       child: Text(e.value,
                           style: T.callout.copyWith(fontWeight: e.key == selected ? FontWeight.w700 : FontWeight.w500, height: 1.2)),
                     ),

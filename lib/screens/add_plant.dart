@@ -62,7 +62,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
     final id = await app.addPlant(app.withPersonalDays(base, factor: suggested <= 0 ? 1.0 : days / suggested));
     if (justBought) app.extras.startNewPlant(id);
     if (!mounted) return;
-    showToast(context, '$name به گیاه‌های من اضافه شد', bottom: 84);
+    showToast(context, '$name به گیاه‌های من اضافه شد');
     Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => MyPlantScreen(id: id)));
   }
 
@@ -107,7 +107,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
         const SizedBox(height: 6),
         Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: g.card, borderRadius: sectionRadius),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
           child: Row(children: [
             IconButton.filledTonal(onPressed: days > 1 ? () => setState(() => days--) : null, icon: const Icon(Ph.minus)),
             Expanded(child: Text('${fa(days)} روز', style: T.title2, textAlign: TextAlign.center)),
@@ -124,13 +124,13 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
           ),
         const SizedBox(height: 14),
         Container(
-          decoration: BoxDecoration(color: g.card, borderRadius: sectionRadius),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
           child: SwitchListTile(
             value: justBought,
             onChanged: (v) => setState(() => justBought = v),
             title: const Text('تازه خریدیش؟', style: T.bodyMedium),
             subtitle: Text('دو هفته‌ی اول، قدم‌به‌قدم کمکت می‌کنیم جا بیفته', style: T.footnote.copyWith(color: g.muted)),
-            shape: RoundedRectangleBorder(borderRadius: sectionRadius),
+            shape: RoundedSuperellipseBorder(borderRadius: sectionRadius),
           ),
         ),
         const SizedBox(height: 24),

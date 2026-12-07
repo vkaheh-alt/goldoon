@@ -43,7 +43,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         textDirection: TextDirection.rtl,
         child: AlertDialog(
           backgroundColor: g.card,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+          shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(28)),
           title: Text(title, style: T.headline),
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(help, style: T.footnote.copyWith(color: g.muted)),

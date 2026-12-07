@@ -38,7 +38,14 @@ class GoldoonApp extends StatelessWidget {
       darkTheme: buildTheme(Brightness.dark),
       themeMode: ThemeMode.light,
       // کل اپ راست‌به‌چپ است، حتی اگر زبان گوشی انگلیسی باشد
-      builder: (context, child) => Directionality(textDirection: TextDirection.rtl, child: child ?? const SizedBox()),
+      builder: (context, child) => Directionality(
+            textDirection: TextDirection.rtl,
+            // فاصله‌ی خط به‌طور مساوی بالا و پایین متن پخش شود تا متن داخل دکمه و بج وسط بنشیند
+            child: DefaultTextHeightBehavior(
+              textHeightBehavior: const TextHeightBehavior(leadingDistribution: TextLeadingDistribution.even),
+              child: child ?? const SizedBox(),
+            ),
+          ),
       home: App.I.prefs.onboarded ? const Shell() : const OnboardingScreen(),
     );
   }

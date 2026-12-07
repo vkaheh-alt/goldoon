@@ -37,7 +37,7 @@ class _NewPlantCardState extends State<NewPlantCard> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
-      decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(28)),
+      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(28))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Illus(Ill.seedling, size: 40),
@@ -100,7 +100,7 @@ class _NewPlantCardState extends State<NewPlantCard> {
         Container(
           margin: const EdgeInsets.only(top: 6),
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: const Color(0xFFF6F7F2), borderRadius: BorderRadius.circular(16)),
+          decoration: ShapeDecoration(color: const Color(0xFFF6F7F2), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(16))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('چند برگ پایینی زرد شد؟ طبیعیه', style: T.footnote.copyWith(fontWeight: FontWeight.w800)),
             Text('خیلی از گیاه‌ها بعد از جابه‌جایی چند برگ پایینی‌شون رو می‌ریزن. برگ زرد رو از نزدیک ساقه ببر.',
@@ -207,7 +207,7 @@ class _TripScreenState extends State<TripScreen> {
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(26)),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(26))),
           child: Column(children: [
             Row(children: [
               _round(Ph.minus, days > 1 ? () => _setDays(days - 1) : null),
@@ -324,7 +324,7 @@ class _TripScreenState extends State<TripScreen> {
     final g = G.of(context);
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(22)),
+      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AnimatedSwitcher(
           duration: Motion.d(context, Motion.fast),
@@ -415,7 +415,7 @@ class PropagateScreen extends StatelessWidget {
         const SizedBox(height: 14),
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(22)),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
           child: Row(children: [
             Icon(Ph.scissors, color: g.tint),
             const SizedBox(width: 12),
@@ -439,7 +439,7 @@ class PropagateScreen extends StatelessWidget {
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(20)),
+                decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20))),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Container(
                     width: 30,
@@ -540,7 +540,7 @@ class _CuttingCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           SizedBox(width: 48, height: 52, child: PlantFigure(c.speciesId, radius: BorderRadius.circular(14), shadow: false)),
@@ -554,7 +554,7 @@ class _CuttingCard extends StatelessWidget {
         ]),
         const SizedBox(height: 10),
         // پیشرفت تا هفته‌ی ۶
-        ClipRRect(
+        ClipRSuperellipse(
           borderRadius: BorderRadius.circular(4),
           child: LinearProgressIndicator(value: (c.days / 42).clamp(0, 1).toDouble(), minHeight: 8, backgroundColor: g.fill, color: G.leaf),
         ),
@@ -707,7 +707,7 @@ class _AskScreenState extends State<AskScreen> {
           if (matches.isEmpty)
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(22)),
+              decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Text('از متنت مطمئن نشدم', style: T.headline.copyWith(fontWeight: FontWeight.w800)),
                 Text('چند سؤال کوتاه جواب بده یا عکس بگیر تا دقیق‌تر بگم.', style: T.footnote.copyWith(color: g.muted)),

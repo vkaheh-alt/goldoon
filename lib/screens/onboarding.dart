@@ -148,10 +148,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: AnimatedContainer(
                         duration: Motion.d(context, Motion.medium),
                         height: 5,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(3),
-                          color: i <= page ? (i == page ? Colors.white : _mint.withOpacity(0.7)) : const Color(0x40FFFFFF),
-                        ),
+                        decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(3)), color: i <= page ? (i == page ? Colors.white : _mint.withOpacity(0.7)) : const Color(0x40FFFFFF)),
                       ),
                     ),
                   ],
@@ -330,7 +327,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             const SizedBox(height: 8),
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+              decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
               child: SoilSlider(value: soil, onChanged: (s) => setState(() {
                     soil = s;
                     watered = false;
@@ -363,10 +360,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const SizedBox(height: 12),
         Container(
           height: 300,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(32),
-            gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFF7F5EE), Colors.white]),
-          ),
+          decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(32)), gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFF7F5EE), Colors.white])),
           clipBehavior: Clip.antiAlias,
           child: Stack(children: [
             // پنجره
@@ -376,11 +370,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: Container(
                 width: 86,
                 height: 112,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFE3DFD3), width: 6),
-                  gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFD9ECF7), Color(0xFFEEF6FB)]),
-                ),
+                decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: const Color(0xFFE3DFD3), width: 6)), gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFD9ECF7), Color(0xFFEEF6FB)])),
               ),
             ),
             // خورشید
@@ -405,7 +395,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               right: 14,
               child: Container(
                 padding: const EdgeInsets.fromLTRB(10, 8, 10, 6),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), boxShadow: G.softShadow),
+                decoration: ShapeDecoration(color: Colors.white, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18)), shadows: G.softShadow),
                 child: Column(children: [
                   LuxGauge(lux: s.$2, width: 120),
                   Text(fa(s.$2.round()), style: T.title2.copyWith(fontWeight: FontWeight.w900, height: 1.1)),
@@ -476,7 +466,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const SizedBox(height: 12),
         Container(
           height: 340,
-          decoration: BoxDecoration(color: const Color(0x14FFFFFF), borderRadius: BorderRadius.circular(32), border: Border.all(color: const Color(0x2EFFFFFF))),
+          decoration: ShapeDecoration(color: const Color(0x14FFFFFF), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(32), side: BorderSide(color: const Color(0x2EFFFFFF)))),
           clipBehavior: Clip.antiAlias,
           child: Stack(children: [
             Positioned.fill(
@@ -573,7 +563,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ? Container(
                   margin: const EdgeInsets.only(top: 10),
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(color: g.dangerBg, borderRadius: BorderRadius.circular(14)),
+                  decoration: ShapeDecoration(color: g.dangerBg, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
                   child: Text('${fa(toxic)} تا از گیاه‌هایی که انتخاب کردی برای سگ و گربه سمی‌ان (ASPCA). جایی بذارشون که دستشون نرسه.',
                       style: T.footnote.copyWith(color: g.dangerFg, height: 1.7)),
                 )
@@ -584,11 +574,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  BoxDecoration _chipDeco(bool on, double r) => BoxDecoration(
-        color: on ? Colors.white : const Color(0x1FFFFFFF),
-        borderRadius: BorderRadius.circular(r),
-        border: Border.all(color: on ? Colors.white : const Color(0x33FFFFFF)),
-      );
+  ShapeDecoration _chipDeco(bool on, double r) => ShapeDecoration(color: on ? Colors.white : const Color(0x1FFFFFFF), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(r), side: BorderSide(color: on ? Colors.white : const Color(0x33FFFFFF))));
 
   Widget _chip(String text, bool on, VoidCallback onTap) {
     return Pressable(
@@ -618,10 +604,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const SizedBox(height: 12),
         Container(
           height: 280,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(34),
-            gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFDDE6CF), Color(0xFFF1F4EA)]),
-          ),
+          decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(34)), gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFDDE6CF), Color(0xFFF1F4EA)])),
           padding: const EdgeInsets.all(16),
           child: Column(children: [
             AnimatedSwitcher(
@@ -637,12 +620,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               builder: (_, v, c) => Transform.translate(offset: Offset(0, (1 - v) * -60), child: Opacity(opacity: v.clamp(0, 1).toDouble(), child: c)),
               child: Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: const Color(0xEBFFFFFF), borderRadius: BorderRadius.circular(22), boxShadow: G.softShadow),
+                decoration: ShapeDecoration(color: const Color(0xEBFFFFFF), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22)), shadows: G.softShadow),
                 child: Row(children: [
                   Container(
                     width: 40,
                     height: 40,
-                    decoration: BoxDecoration(color: G.leaf, borderRadius: BorderRadius.circular(12)),
+                    decoration: ShapeDecoration(color: G.leaf, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(12))),
                     child: const Icon(Ph.leafFill, color: Colors.white, size: 22),
                   ),
                   const SizedBox(width: 12),
@@ -664,7 +647,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   child: Container(
                     height: 40,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: const Color(0xBFFFFFFF), borderRadius: BorderRadius.circular(14)),
+                    decoration: ShapeDecoration(color: const Color(0xBFFFFFFF), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
                     child: Text(a, style: T.footnote.copyWith(fontWeight: FontWeight.w700)),
                   ),
                 ),
@@ -713,7 +696,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const SizedBox(height: 12),
         Container(
           height: 330,
-          decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(34)),
+          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(34))),
           clipBehavior: Clip.antiAlias,
           child: Stack(children: [
             if (page == _pages - 1) const Positioned.fill(child: _Confetti()),
@@ -722,7 +705,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               left: 24,
               right: 24,
               bottom: 64,
-              child: Container(height: 10, decoration: BoxDecoration(color: const Color(0xFFE9E4D8), borderRadius: BorderRadius.circular(5))),
+              child: Container(height: 10, decoration: ShapeDecoration(color: const Color(0xFFE9E4D8), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(5)))),
             ),
             Positioned(
               left: 30,
@@ -765,7 +748,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         height: 32,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(16)),
+        decoration: ShapeDecoration(color: bg, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(16))),
         child: Text(text, style: T.caption.copyWith(color: fg, fontWeight: FontWeight.w800)),
       );
 }
@@ -790,14 +773,10 @@ class _PickTile extends StatelessWidget {
         child: AnimatedContainer(
           duration: Motion.d(context, Motion.medium),
           padding: const EdgeInsets.fromLTRB(6, 8, 6, 6),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
+          decoration: ShapeDecoration(gradient: LinearGradient(
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
-                colors: on ? const [Color(0x4DB9F0D8), Color(0x1FB9F0D8)] : const [Color(0x33FFFFFF), Color(0x12FFFFFF)]),
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: on ? _mint : const Color(0x33FFFFFF), width: on ? 2 : 1),
-          ),
+                colors: on ? const [Color(0x4DB9F0D8), Color(0x1FB9F0D8)] : const [Color(0x33FFFFFF), Color(0x12FFFFFF)]), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22), side: BorderSide(color: on ? _mint : const Color(0x33FFFFFF), width: on ? 2 : 1))),
           child: Stack(children: [
             Column(children: [
               Expanded(
@@ -841,7 +820,7 @@ class _ScanResult extends StatelessWidget {
     return _PopIn(
       child: Container(
         padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(26), boxShadow: G.softShadow),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(26)), shadows: G.softShadow),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Expanded(child: Text(p.nameFa, style: T.title2.copyWith(fontWeight: FontWeight.w900))),
@@ -849,7 +828,7 @@ class _ScanResult extends StatelessWidget {
               height: 28,
               padding: const EdgeInsets.symmetric(horizontal: 10),
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: g.mint, borderRadius: BorderRadius.circular(14)),
+              decoration: ShapeDecoration(color: g.mint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
               child: Text('شناسایی شد', style: T.caption.copyWith(color: const Color(0xFF4E6B2E), fontWeight: FontWeight.w800)),
             ),
           ]),
@@ -1003,18 +982,14 @@ class _Frost extends StatelessWidget {
   const _Frost({required this.child});
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
+  Widget build(BuildContext context) => ClipRSuperellipse(
         borderRadius: BorderRadius.circular(30),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
           child: Container(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: const Color(0x38FFFFFF)),
-              gradient: const LinearGradient(
-                  begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0x33FFFFFF), Color(0x12FFFFFF)]),
-            ),
+            decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(30), side: BorderSide(color: const Color(0x38FFFFFF))), gradient: const LinearGradient(
+                  begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0x33FFFFFF), Color(0x12FFFFFF)])),
             child: child,
           ),
         ),
@@ -1045,7 +1020,7 @@ class _Note extends StatelessWidget {
     final pill = Container(
       constraints: const BoxConstraints(maxWidth: 190),
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(9)),
+      decoration: ShapeDecoration(color: color, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(9))),
       child: Text(text,
           maxLines: 2,
           textDirection: ltrName ? null : TextDirection.rtl,

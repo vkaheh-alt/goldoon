@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -114,7 +115,7 @@ class GroupedSection extends StatelessWidget {
         ));
       }
     }
-    return ClipRRect(
+    return ClipRSuperellipse(
       borderRadius: sectionRadius,
       child: Material(color: color ?? g.card, child: Column(children: items)),
     );
@@ -136,14 +137,14 @@ class RowIcon extends StatelessWidget {
         width: 42,
         height: 42,
         padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(color: bg.withOpacity(0.10), borderRadius: BorderRadius.circular(14)),
+        decoration: ShapeDecoration(color: bg.withOpacity(0.10), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
         child: Illus(ill, size: 30),
       );
     }
     return Container(
       width: 42,
       height: 42,
-      decoration: BoxDecoration(color: bg.withOpacity(0.13), borderRadius: BorderRadius.circular(14)),
+      decoration: ShapeDecoration(color: bg.withOpacity(0.13), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
       child: Icon(icon, size: 21, color: Color.lerp(bg, Colors.black, 0.32)),
     );
   }
@@ -244,7 +245,7 @@ class Tag extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+        decoration: ShapeDecoration(color: bg, shape: StadiumBorder()),
         child: Text(text, style: T.caption.copyWith(color: fg, fontWeight: FontWeight.w600)),
       );
 }
@@ -287,13 +288,13 @@ class PlantPhoto extends StatelessWidget {
       }),
     );
     if (file != null && File(file!).existsSync()) {
-      return ClipRRect(
+      return ClipRSuperellipse(
         borderRadius: radius,
         child: Image.file(File(file!), width: width, height: height, fit: BoxFit.cover, cacheWidth: 720,
             errorBuilder: (_, __, ___) => fallback),
       );
     }
-    return ClipRRect(
+    return ClipRSuperellipse(
       borderRadius: radius,
       child: has
           ? Image.asset(
@@ -345,7 +346,7 @@ class BannerBox extends StatelessWidget {
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(18)),
+      decoration: ShapeDecoration(color: bg, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18))),
       child: Row(children: [
         Icon(icon, size: 18, color: fg),
         const SizedBox(width: 10),
@@ -609,8 +610,23 @@ class FillIconButton extends StatelessWidget {
 }
 
 /// پیام کوتاه پایین صفحه، با دکمه‌ی اختیاری (مثلاً «برگرداندن»)
+/// شل (صفحه‌ی تب‌دار) وقتی روی صفحه است true می‌شود
+bool shellMounted = false;
+
+/// جای پیام: همیشه پایین صفحه؛ اگر تب‌بار پایین دیده می‌شود (صفحه‌ی اصلی، بدون صفحه‌ی بازشده روی آن) درست بالای آن.
+/// [bottom] فقط برای صفحه‌هایی است که دکمه‌ی ثابت پایین دارند (ارتفاع آن دکمه).
+double toastBottomMargin(BuildContext context, {double bottom = 0}) {
+  final nav = Navigator.maybeOf(context, rootNavigator: true);
+  final tabBarVisible = shellMounted && !(nav?.canPop() ?? false);
+  final safe = MediaQuery.of(context).viewPadding.bottom;
+  // اسنک‌بار شناور خودش بالای ناحیه‌ی امن می‌نشیند؛ تب‌بار ۶۶ بلندی دارد و حداقل ۱۸ از پایین فاصله
+  final tab = tabBarVisible ? 66 + math.max(safe, 18) - safe + 10 : 0.0;
+  return 12 + tab + bottom;
+}
+
 void showToast(BuildContext context, String text, {String? action, VoidCallback? onAction, double bottom = 0}) {
   final m = ScaffoldMessenger.of(context);
+  final margin = toastBottomMargin(context, bottom: bottom);
   m.hideCurrentSnackBar();
   m.showSnackBar(SnackBar(
     content: Row(children: [
@@ -621,12 +637,11 @@ void showToast(BuildContext context, String text, {String? action, VoidCallback?
     duration: const Duration(seconds: 4),
     // پیام‌های دکمه‌دار در فلاتر جدید به‌طور پیش‌فرض ماندگارند؛ این‌جا باید خودش برود
     persist: false,
-    // بالاتر از تب‌بار یا نوار پایین صفحه، تا روی دکمه‌ها نیفتد
-    margin: EdgeInsets.fromLTRB(16, 0, 16, bottom > 0 ? bottom + 28 : 16),
+    margin: EdgeInsets.fromLTRB(16, 0, 16, margin),
     padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 4, 6),
     backgroundColor: const Color(0xFF1B1B1B),
     elevation: 0,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+    shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22)),
     dismissDirection: DismissDirection.down,
     showCloseIcon: true,
     closeIconColor: const Color(0xFFBDBDB8),
@@ -640,7 +655,7 @@ Future<bool> confirmDialog(BuildContext context, String title, String body, Stri
     context: context,
     builder: (c) => AlertDialog(
       backgroundColor: g.card,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+      shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(28)),
       title: Text(title, style: T.headline),
       content: Text(body, style: T.callout.copyWith(color: g.muted)),
       actions: [

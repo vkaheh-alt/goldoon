@@ -76,10 +76,7 @@ class WaterSegments extends StatelessWidget {
             curve: Motion.out,
             width: 8,
             height: 18,
-            decoration: BoxDecoration(
-              color: i < filled ? (color ?? g.tint) : const Color(0xFFE6E6E2),
-              borderRadius: BorderRadius.circular(4),
-            ),
+            decoration: ShapeDecoration(color: i < filled ? (color ?? g.tint) : const Color(0xFFE6E6E2), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(4))),
           ),
         ],
       ]),
@@ -285,7 +282,7 @@ class StatTile extends StatelessWidget {
       scale: 0.96,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(22)),
+        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
         child: Row(children: [
           if (icon != null) ...[Icon(icon, size: 20, color: iconColor ?? g.tint), const SizedBox(width: 8)],
           Expanded(child: Text(label, style: T.caption.copyWith(color: g.muted), maxLines: 2)),

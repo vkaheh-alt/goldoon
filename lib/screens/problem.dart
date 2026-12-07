@@ -110,7 +110,7 @@ class _Card extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: double.infinity,
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: G.of(context).card, borderRadius: sectionRadius),
+        decoration: ShapeDecoration(color: G.of(context).card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
         child: child,
       );
 }
@@ -195,7 +195,7 @@ class _RemedyCard extends StatelessWidget {
               const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                decoration: BoxDecoration(color: g.mint, borderRadius: BorderRadius.circular(14)),
+                decoration: ShapeDecoration(color: g.mint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
                 child: Row(children: [
                   Icon(Ph.ruler, size: 18, color: g.tint),
                   const SizedBox(width: 8),
@@ -212,7 +212,7 @@ class _RemedyCard extends StatelessWidget {
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: g.warnBg, borderRadius: BorderRadius.circular(14)),
+                decoration: ShapeDecoration(color: g.warnBg, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('احتیاط', style: T.footnote.copyWith(color: g.warnFg, fontWeight: FontWeight.w800)),
                   _Bullets(r.cautions, color: g.warnFg),

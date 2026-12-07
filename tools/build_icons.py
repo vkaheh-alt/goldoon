@@ -45,6 +45,11 @@ fb=FontBuilder(1024,isTTF=True); fb.setupGlyphOrder(order); fb.setupCharacterMap
 empty=TTGlyphPen(None).glyph(); glyphs['.notdef']=empty
 fb.setupGlyf(glyphs); fb.setupHorizontalMetrics({g:(1024,0) for g in order}); fb.setupHorizontalHeader(ascent=960,descent=-64)
 fb.setupNameTable({'familyName':'Iconoir','styleName':'Regular'}); fb.setupOS2(sTypoAscender=960,sTypoDescender=-64,usWinAscent=960,usWinDescent=64); fb.setupPost()
+# lsb باید برابر xMin هر گلیف باشد؛ وگرنه رندرکننده گلیف را به چپ می‌چسباند و آیکون وسط نمی‌نشیند
+gt=fb.font['glyf']; hm=fb.font['hmtx']
+for gn in order:
+    g=gt[gn]; g.recalcBounds(gt)
+    hm[gn]=(1024, getattr(g,'xMin',0))
 fb.save(f'{R}/assets/fonts/iconoir.ttf')
 # regenerate ph.dart: mapped -> Iconoir, others keep phosphor
 src=open(f'{R}/lib/ui/ph.dart').read()

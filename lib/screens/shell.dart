@@ -25,12 +25,14 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    shellMounted = true;
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _handleLaunch());
   }
 
   @override
   void dispose() {
+    shellMounted = false;
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -123,7 +125,7 @@ class FloatingTabBar extends StatelessWidget {
             curve: Motion.spring,
             height: 44,
             padding: EdgeInsets.symmetric(horizontal: on ? 12 : 11),
-            decoration: BoxDecoration(color: on ? const Color(0x297C9A55) : Colors.transparent, borderRadius: BorderRadius.circular(22)),
+            decoration: ShapeDecoration(color: on ? const Color(0x297C9A55) : Colors.transparent, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(on ? _tabs[t].iconOn : _tabs[t].icon, size: 22, color: on ? g.tint : G.faint),
               AnimatedSize(
@@ -148,11 +150,7 @@ class FloatingTabBar extends StatelessWidget {
       child: Container(
         height: 66,
         padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(33),
-          boxShadow: const [BoxShadow(color: Color(0x30000000), blurRadius: 30, offset: Offset(0, 12), spreadRadius: -14)],
-        ),
+        decoration: ShapeDecoration(color: Colors.white, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(33)), shadows: const [BoxShadow(color: Color(0x30000000), blurRadius: 30, offset: Offset(0, 12), spreadRadius: -14)]),
         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           tab(0),
           tab(1),

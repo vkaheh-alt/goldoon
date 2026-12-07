@@ -45,7 +45,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
   Future<void> _snooze(MyPlant m) async {
     final u = await App.I.snoozeOneDay(m);
     if (!mounted) return;
-    showToast(context, 'فردا یادت می‌ندازیم', action: 'برگرداندن', onAction: () => App.I.undo(u), bottom: 84);
+    showToast(context, 'فردا یادت می‌ندازیم', action: 'برگرداندن', onAction: () => App.I.undo(u));
   }
 
   Future<void> _edit(MyPlant m) async {
@@ -128,7 +128,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Container(
                   padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
-                  decoration: BoxDecoration(color: g.tint, borderRadius: BorderRadius.circular(36)),
+                  decoration: ShapeDecoration(color: g.tint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(36))),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Expanded(
@@ -268,7 +268,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                     )
                   else
                     Container(
-                      decoration: BoxDecoration(color: g.card, borderRadius: BorderRadius.circular(24)),
+                      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: Column(children: [
                         for (final l in logs.take(12))

@@ -127,24 +127,24 @@ class LuxPalette {
 
 /// مقیاس تایپوگرافی شبیه iOS: Large Title ۳۲، Title ۲۲، Body ۱۶
 class T {
-  static const largeTitle = TextStyle(fontSize: 32, fontWeight: FontWeight.w900, height: 1.3);
-  static const title1 = TextStyle(fontSize: 28, fontWeight: FontWeight.w900, height: 1.35);
-  static const display = TextStyle(fontSize: 96, fontWeight: FontWeight.w900, height: 1.0);
-  static const title2 = TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.5);
-  static const headline = TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.6);
-  static const body = TextStyle(fontSize: 16, fontWeight: FontWeight.w400, height: 1.7);
-  static const bodyMedium = TextStyle(fontSize: 16, fontWeight: FontWeight.w500, height: 1.6);
-  static const callout = TextStyle(fontSize: 15, fontWeight: FontWeight.w400, height: 1.7);
-  static const footnote = TextStyle(fontSize: 13, fontWeight: FontWeight.w400, height: 1.6);
-  static const caption = TextStyle(fontSize: 12, fontWeight: FontWeight.w500, height: 1.5);
-  static const tab = TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, height: 1.3);
+  static const largeTitle = TextStyle(fontSize: 32, fontWeight: FontWeight.w900, height: 1.3, leadingDistribution: TextLeadingDistribution.even);
+  static const title1 = TextStyle(fontSize: 28, fontWeight: FontWeight.w900, height: 1.35, leadingDistribution: TextLeadingDistribution.even);
+  static const display = TextStyle(fontSize: 96, fontWeight: FontWeight.w900, height: 1.0, leadingDistribution: TextLeadingDistribution.even);
+  static const title2 = TextStyle(fontSize: 22, fontWeight: FontWeight.w800, height: 1.5, leadingDistribution: TextLeadingDistribution.even);
+  static const headline = TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.6, leadingDistribution: TextLeadingDistribution.even);
+  static const body = TextStyle(fontSize: 16, fontWeight: FontWeight.w400, height: 1.7, leadingDistribution: TextLeadingDistribution.even);
+  static const bodyMedium = TextStyle(fontSize: 16, fontWeight: FontWeight.w500, height: 1.6, leadingDistribution: TextLeadingDistribution.even);
+  static const callout = TextStyle(fontSize: 15, fontWeight: FontWeight.w400, height: 1.7, leadingDistribution: TextLeadingDistribution.even);
+  static const footnote = TextStyle(fontSize: 13, fontWeight: FontWeight.w400, height: 1.6, leadingDistribution: TextLeadingDistribution.even);
+  static const caption = TextStyle(fontSize: 12, fontWeight: FontWeight.w500, height: 1.5, leadingDistribution: TextLeadingDistribution.even);
+  static const tab = TextStyle(fontSize: 10.5, fontWeight: FontWeight.w600, height: 1.3, leadingDistribution: TextLeadingDistribution.even);
 
   /// تیتر نازک طراحی ۳ (یک کلمه‌اش پررنگ می‌شود؛ ببین [TwoWeight])
-  static const thin = TextStyle(fontSize: 30, fontWeight: FontWeight.w200, height: 1.3);
+  static const thin = TextStyle(fontSize: 30, fontWeight: FontWeight.w200, height: 1.3, leadingDistribution: TextLeadingDistribution.even);
   /// عدد درشت (روز، لوکس)
-  static const number = TextStyle(fontSize: 52, fontWeight: FontWeight.w900, height: 1.0);
+  static const number = TextStyle(fontSize: 52, fontWeight: FontWeight.w900, height: 1.0, leadingDistribution: TextLeadingDistribution.even);
   /// برچسب کوچک بخش‌ها
-  static const overline = TextStyle(fontSize: 12, fontWeight: FontWeight.w700, height: 1.4);
+  static const overline = TextStyle(fontSize: 12, fontWeight: FontWeight.w700, height: 1.4, leadingDistribution: TextLeadingDistribution.even);
 }
 
 /// تیتر دووزنه: بخش نازک + یک کلمه‌ی پررنگ (کلمه‌ی پررنگ کامل است تا اتصال حروف نشکند)
@@ -196,7 +196,7 @@ ThemeData buildTheme(Brightness b) {
       backgroundColor: g.card,
       surfaceTintColor: Colors.transparent,
       dragHandleColor: const Color(0xFFDADAD6),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
+      shape: const RoundedSuperellipseBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
     ),
     dialogTheme: DialogThemeData(backgroundColor: g.card, surfaceTintColor: Colors.transparent),
     switchTheme: SwitchThemeData(
@@ -214,7 +214,7 @@ ThemeData buildTheme(Brightness b) {
       backgroundColor: const Color(0xFF1B1B1B),
       contentTextStyle: const TextStyle(fontFamily: 'Vazirmatn', color: Colors.white, fontSize: 15),
       actionTextColor: const Color(0xFFB9D38F),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20)),
     ),
   );
 }
