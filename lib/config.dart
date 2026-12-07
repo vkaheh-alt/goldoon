@@ -26,10 +26,11 @@ const freeDailyQuestions = 10;
 /// خالی = ورود غیرفعال؛ اپ فقط روی گوشی کار می‌کند.
 const accountServerUrl = '';
 
-const appVersion = '0.11.0';
+const appVersion = '0.12.0';
 
 /// اسم اپ در متن‌ها (اسم نهایی که انتخاب شد فقط همین‌جا عوض می‌شود)
-const appNameFa = 'گلدون';
+const appNameFa = 'بَرگا';
+const appNameEn = 'Barga';
 
 /// آدرس صفحه‌ی حریم خصوصی (برای ورود و انتشار در کافه‌بازار لازم است)
 const privacyPolicyUrl = '';

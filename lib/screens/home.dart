@@ -171,7 +171,7 @@ class HomeScreen extends StatelessWidget {
                 ListRow(
                   title: 'تشخیص با عکس یا چند سؤال',
                   subtitle: 'برگ زرد، لکه، آفت، پژمردگی',
-                  leading: const RowIcon(Ph.bandaids, Color(0xFFB4483A)),
+                  leading: const RowIcon(Ph.bandaids, Color(0xFFB5523A)),
                   onTap: () => openDiagnose(context),
                 ),
               ]),
@@ -283,9 +283,9 @@ class _EmptyHero extends StatelessWidget {
           left: 180,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('شروع', style: T.caption.copyWith(color: g.tint, fontWeight: FontWeight.w800)),
-            const TwoWeight('گیاهت', 'اولین', boldFirst: true, size: 26),
+            const TwoWeight('هنوز خالیه!', 'باغچه‌ت', boldFirst: true, size: 26),
             const SizedBox(height: 4),
-            Text('ازش عکس بگیر تا بشناسیمش و یادت بندازیم کی آب بدی', style: T.footnote.copyWith(color: g.muted)),
+            Text('با یه عکس از اولین گلدونت، شناسنامه‌ش رو بساز تا مراقبت رو شروع کنیم.', style: T.footnote.copyWith(color: g.muted)),
           ]),
         ),
         Positioned(

@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -109,13 +110,13 @@ class _ScanScreenState extends State<ScanScreen> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const _LeafFrame(scanning: false, child: Icon(Ph.leaf, size: 64, color: Color(0x803CF58C))),
             const SizedBox(height: 20),
-            Text(cameraDenied ? 'برای عکس گرفتن، اجازه‌ی دوربین لازمه' : 'یه برگ یا کل گیاه رو وسط کادر بگیر',
+            Text(cameraDenied ? 'برای عکس گرفتن، اجازه‌ی دوربین لازمه' : 'برگ یا کل گیاه رو توی کادر بگیر',
                 style: T.title2.copyWith(color: Colors.white), textAlign: TextAlign.center),
             const SizedBox(height: 6),
             Text(
               cameraDenied
                   ? 'می‌تونی از گالری هم انتخاب کنی یا از تنظیمات اجازه بدی.'
-                  : 'نور کافی و پس‌زمینه‌ی ساده نتیجه رو بهتر می‌کنه. ${fa(freeDailyScans)} شناسایی رایگان در روز داری.',
+                  : 'سعی کن نور محیط کافی باشه. ${fa(freeDailyScans)} شناسایی رایگان در روز داری.',
               style: T.callout.copyWith(color: Colors.white70),
               textAlign: TextAlign.center,
             ),
@@ -138,7 +139,14 @@ class _ScanScreenState extends State<ScanScreen> {
           child: Row(mainAxisSize: MainAxisSize.min, children: [
             const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white)),
             const SizedBox(width: 14),
-            Text('در حال شناسایی…', style: T.headline.copyWith(color: Colors.white)),
+            // پیام‌های مرحله‌ای تا انتظار کوتاه‌تر حس شود
+            StreamBuilder<int>(
+              stream: Stream.periodic(const Duration(milliseconds: 1600), (i) => i + 1),
+              builder: (_, snap) => Text(
+                const ['در حال بررسی برگ‌ها…', 'تطبیق با بانک گیاهان…', 'شناسنامه‌ش داره آماده می‌شه…'][math.min(snap.data ?? 0, 2)],
+                style: T.headline.copyWith(color: Colors.white),
+              ),
+            ),
           ]),
         ),
       );
@@ -181,7 +189,7 @@ class _ScanScreenState extends State<ScanScreen> {
             BannerBox('نتیجه‌ی نمایشی و تصادفیه، نه شناسایی واقعی. برای شناسایی واقعی کلید Pl@ntNet رو در تنظیمات بذار.',
                 Ph.flask, BannerKind.warning, action: 'تنظیمات', onAction: () => openSettings(context)),
           if (s.demo) const SizedBox(height: 10),
-          Text(s.isConfident ? 'شناسایی شد' : 'مطمئن نیستیم؛ کدومه؟', style: T.footnote.copyWith(color: g.muted)),
+          Text(s.isConfident ? 'ایول! پیداش کردم' : 'مطمئن نیستم؛ کدومه؟', style: T.footnote.copyWith(color: g.muted)),
           const SizedBox(height: 8),
           for (final sug in (s.isConfident ? [best] : s.suggestions)) _suggestion(context, g, sug),
           const SizedBox(height: 8),
@@ -197,13 +205,13 @@ class _ScanScreenState extends State<ScanScreen> {
         ];
       case IdNoPlant _:
         body = _message(g, Ph.binoculars, 'گیاهی پیدا نکردیم',
-            'از نزدیک‌تر و با نور بیشتر عکس بگیر؛ یه برگ کامل توی کادر باشه. از سهمیه‌ات کم نشد.');
+            'شاید عکس کمی تار یا تاریک بوده. کمی نزدیک‌تر شو، نور بیشتری بده و دوباره عکس بگیر؛ از سهمیه‌ات کم نشد.');
       case IdOffline _:
         body = _message(g, Ph.wifiSlash, 'اینترنت وصل نیست',
             'عکس رو نگه داشتیم؛ وقتی وصل شدی از صفحه‌ی «امروز» دوباره امتحان کن. تا اون موقع از دانشنامه پیداش کن.');
       case IdServerDown _:
         body = _message(g, Ph.cloudSlash, 'سرور شناسایی در دسترس نیست',
-            'چند دقیقه دیگه دوباره امتحان کن. اگه از ایران وصل می‌شی و باز نشد، با VPN امتحان کن. از سهمیه‌ات کم نشد.');
+            'چند دقیقه دیگه دوباره امتحان کن. از سهمیه‌ات کم نشد.');
       case IdServiceProblem e:
         body = _message(g, Ph.key, 'شناسایی انجام نشد', e.message);
     }
@@ -237,7 +245,7 @@ class _ScanScreenState extends State<ScanScreen> {
   Widget _suggestion(BuildContext context, G g, Suggestion s) {
     final p = s.plant;
     final note = p == null
-        ? 'هنوز در دانشنامه‌ی گلدون نیست'
+        ? 'هنوز در دانشنامه‌ی بَرگا نیست'
         : (!s.exactMatch ? 'گونه‌ی دقیقش در دانشنامه نیست؛ نزدیک‌ترین: ${p.nameFa} (هم‌جنس)' : null);
     return InkWell(
       borderRadius: BorderRadius.circular(18),

@@ -125,7 +125,7 @@ class FloatingTabBar extends StatelessWidget {
             curve: Motion.spring,
             height: 44,
             padding: EdgeInsets.symmetric(horizontal: on ? 12 : 11),
-            decoration: ShapeDecoration(color: on ? const Color(0x297C9A55) : Colors.transparent, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
+            decoration: ShapeDecoration(color: on ? const Color(0x292D6A4F) : Colors.transparent, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(on ? _tabs[t].iconOn : _tabs[t].icon, size: 22, color: on ? g.tint : G.faint),
               AnimatedSize(

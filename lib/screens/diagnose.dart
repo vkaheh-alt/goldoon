@@ -371,7 +371,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
             for (final s in h.suggestions)
               ListRow(
                 title: s.problem?.nameFa ?? s.name,
-                subtitle: s.problem == null ? 'در راهنمای فارسی گلدون نیست' : s.problem!.kindFa,
+                subtitle: s.problem == null ? 'در راهنمای فارسی بَرگا نیست' : s.problem!.kindFa,
                 value: '${fa((s.probability * 100).round())}٪',
                 onTap: s.problem == null ? null : () => openProblem(context, s.problem!.id),
               ),

@@ -44,8 +44,8 @@ const _times = [(8, 0, 'صبح زود'), (9, 30, 'صبح'), (18, 0, 'عصر'), (
 const _pages = 7;
 
 // پالت انبوردینگ: سبزآبی تیره، شیشه‌ی مات، برچسب‌های رنگی
-const _tealA = Color(0xFF22606F), _tealB = Color(0xFF123E49), _tealC = Color(0xFF0B2B33);
-const _mint = Color(0xFFB9F0D8), _sun = Color(0xFFF5C242), _rose = Color(0xFFF2A7B5), _peach = Color(0xFFFFB38A);
+const _tealA = Color(0xFF2D6A4F), _tealB = Color(0xFF1B4332), _tealC = Color(0xFF0F2A1F);
+const _mint = Color(0xFF95D5B2), _sun = Color(0xFFF5C242), _rose = Color(0xFFF2A7B5), _peach = Color(0xFFFFB38A);
 const _white70 = Color(0xB3FFFFFF);
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
@@ -220,8 +220,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               secondary('بعداً', _next),
             ]),
           6 => Column(mainAxisSize: MainAxisSize.min, children: [
-              main('بریم سراغ امروز', finishing ? null : () => _finish()),
-              secondary('یه گیاه دیگه رو اسکن کن', () => _finish(thenScan: true)),
+              main(picked.isEmpty ? 'بریم اولین گلدون رو ثبت کنیم!' : 'بریم سراغ امروز', finishing ? null : () => _finish(thenScan: picked.isEmpty)),
+              if (picked.isNotEmpty) secondary('یه گیاه دیگه رو اسکن کن', () => _finish(thenScan: true)),
             ]),
           _ => main('بعدی', _next),
         },
@@ -272,8 +272,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           }),
         ),
         _Frost(
-          child: _title('هر گیاهی\nیه', 'داستان داره',
-              size: 30, sub: 'ما برات می‌خونیمش: کی آب، چقدر نور، و اگه مریض شد چی‌کار کنی.'),
+          child: _title('به دنیای سبزِ', 'بَرگا خوش اومدی',
+              size: 28, sub: 'اینجا قراره با کمک هم خونه‌ت رو سرسبز و شاداب نگه داریم؛ حتی اگه تا حالا هیچ گلدونی رو زنده نگه نداشتی!'),
         ),
         const SizedBox(height: 12),
       ]),
@@ -502,9 +502,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     height: 72,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: const Color(0xFF2A9D7A),
+                      color: const Color(0xFF40916C),
                       border: Border.all(color: Colors.white.withOpacity(0.9), width: 5),
-                      boxShadow: const [BoxShadow(color: Color(0x402A9D7A), spreadRadius: 8)],
+                      boxShadow: const [BoxShadow(color: Color(0x4040916C), spreadRadius: 8)],
                     ),
                   ),
                 ),
@@ -517,7 +517,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           curve: Motion.out,
           child: scan == 2 && p != null
               ? _ScanResult(p)
-              : _title('اسمش رو نمی‌دونی؟\n', 'فقط عکس بگیر', tag: 'امتحانش کن · دکمه‌ی سبز رو بزن'),
+              : _title('فقط یه عکس بگیر،\n', 'بقیه‌ش با ما', tag: 'امتحانش کن · دکمه‌ی سبز رو بزن'),
         ),
       ]),
     );
@@ -604,14 +604,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         const SizedBox(height: 12),
         Container(
           height: 280,
-          decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(34)), gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFDDE6CF), Color(0xFFF1F4EA)])),
+          decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(34)), gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFDDE6CF), Color(0xFFEAF6EF)])),
           padding: const EdgeInsets.all(16),
           child: Column(children: [
             AnimatedSwitcher(
               duration: Motion.d(context, Motion.medium),
-              child: Text(clock, key: ValueKey(clock), style: T.thin.copyWith(fontSize: 46, color: const Color(0xFF3E5228), height: 1.1)),
+              child: Text(clock, key: ValueKey(clock), style: T.thin.copyWith(fontSize: 46, color: const Color(0xFF143628), height: 1.1)),
             ),
-            Text(todayFa(), style: T.caption.copyWith(color: const Color(0xFF3E5228))),
+            Text(todayFa(), style: T.caption.copyWith(color: const Color(0xFF143628))),
             const SizedBox(height: 14),
             TweenAnimationBuilder<double>(
               tween: Tween(begin: 0, end: 1),
@@ -656,7 +656,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ]),
         ),
         const SizedBox(height: 18),
-        _title('فقط وقتی', 'تشنه‌ست', sub: 'روزی حداکثر یک اعلان، اونم فقط روزهایی که یه گیاه نوبتشه. کی بهت بگیم؟'),
+        _title('دیگه هیچ آبیاری‌ای', 'یادت نمی‌ره', sub: 'روزی حداکثر یک اعلان، اونم فقط روزهایی که یه گیاه نوبتشه. کی بهت بگیم؟'),
         const SizedBox(height: 12),
         Row(children: [
           for (var i = 0; i < _times.length; i++) ...[
@@ -729,7 +729,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   _pill('${fa(picked.length)} گیاه با برنامه‌ی آب', g.waterBg, g.waterFg),
                   const SizedBox(width: 8),
                 ],
-                _pill('یادآور ساعت ${fa(t.$1)}:${t.$2 == 0 ? '۰۰' : fa(t.$2)}', g.mint, const Color(0xFF4E6B2E)),
+                _pill('یادآور ساعت ${fa(t.$1)}:${t.$2 == 0 ? '۰۰' : fa(t.$2)}', g.mint, const Color(0xFF1B4332)),
               ]),
             ),
           ]),
@@ -776,7 +776,7 @@ class _PickTile extends StatelessWidget {
           decoration: ShapeDecoration(gradient: LinearGradient(
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
-                colors: on ? const [Color(0x4DB9F0D8), Color(0x1FB9F0D8)] : const [Color(0x33FFFFFF), Color(0x12FFFFFF)]), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22), side: BorderSide(color: on ? _mint : const Color(0x33FFFFFF), width: on ? 2 : 1))),
+                colors: on ? const [Color(0x4D95D5B2), Color(0x1F95D5B2)] : const [Color(0x33FFFFFF), Color(0x12FFFFFF)]), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22), side: BorderSide(color: on ? _mint : const Color(0x33FFFFFF), width: on ? 2 : 1))),
           child: Stack(children: [
             Column(children: [
               Expanded(
@@ -798,7 +798,7 @@ class _PickTile extends StatelessWidget {
                   child: Container(
                     width: 24,
                     height: 24,
-                    decoration: const BoxDecoration(color: Color(0xFF2A9D7A), shape: BoxShape.circle),
+                    decoration: const BoxDecoration(color: Color(0xFF40916C), shape: BoxShape.circle),
                     child: const Icon(Ph.check, size: 15, color: Colors.white),
                   ),
                 ),
@@ -829,7 +829,7 @@ class _ScanResult extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10),
               alignment: Alignment.center,
               decoration: ShapeDecoration(color: g.mint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
-              child: Text('شناسایی شد', style: T.caption.copyWith(color: const Color(0xFF4E6B2E), fontWeight: FontWeight.w800)),
+              child: Text('شناسایی شد', style: T.caption.copyWith(color: const Color(0xFF1B4332), fontWeight: FontWeight.w800)),
             ),
           ]),
           LtrText(p.scientificName, style: T.footnote.copyWith(color: G.faint, fontStyle: FontStyle.italic)),
@@ -890,8 +890,8 @@ class _ScanLineState extends State<_ScanLine> with SingleTickerProviderStateMixi
             height: 3,
             margin: const EdgeInsets.symmetric(horizontal: 28),
             decoration: const BoxDecoration(
-              gradient: LinearGradient(colors: [Color(0x00B9D38F), Color(0xFFB9D38F), Color(0x00B9D38F)]),
-              boxShadow: [BoxShadow(color: Color(0xFFB9D38F), blurRadius: 18)],
+              gradient: LinearGradient(colors: [Color(0x0095D5B2), Color(0xFF95D5B2), Color(0x0095D5B2)]),
+              boxShadow: [BoxShadow(color: Color(0xFF95D5B2), blurRadius: 18)],
             ),
           ),
         ),
@@ -952,7 +952,7 @@ class _ConfettiState extends State<_Confetti> with SingleTickerProviderStateMixi
 class _ConfettiPainter extends CustomPainter {
   final double t;
   _ConfettiPainter(this.t);
-  static const _cols = [Color(0xFF7C9A55), Color(0xFFB9D38F), Color(0xFF5FA8D8), Color(0xFFFFC94D), Color(0xFFF2B8A8)];
+  static const _cols = [Color(0xFF2D6A4F), Color(0xFF95D5B2), Color(0xFF5FA8D8), Color(0xFFFFC94D), Color(0xFFF2B8A8)];
 
   @override
   void paint(Canvas canvas, Size s) {
@@ -1024,7 +1024,7 @@ class _Note extends StatelessWidget {
       child: Text(text,
           maxLines: 2,
           textDirection: ltrName ? null : TextDirection.rtl,
-          style: T.caption.copyWith(fontSize: 11, fontWeight: FontWeight.w800, color: const Color(0xFF10262C), height: 1.4)),
+          style: T.caption.copyWith(fontSize: 11, fontWeight: FontWeight.w800, color: const Color(0xFF0F2A1F), height: 1.4)),
     );
     // در RTL اولین فرزند سمت راست است
     final row = Row(mainAxisSize: MainAxisSize.min, children: dotEnd ? [pill, line, dot] : [dot, line, pill]);

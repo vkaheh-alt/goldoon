@@ -574,14 +574,14 @@ class SoilSlider extends StatefulWidget {
 
   static Color colorOf(Soil? s) => switch (s) {
         Soil.wet => G.water,
-        Soil.damp => const Color(0xFF6E8A4B),
+        Soil.damp => const Color(0xFF40916C),
         Soil.dry => const Color(0xFFB07B2C),
         null => G.faint,
       };
 
   static Color fillOf(Soil? s) => switch (s) {
         Soil.wet => const Color(0x595FA8D8),
-        Soil.damp => const Color(0x477C9A55),
+        Soil.damp => const Color(0x472D6A4F),
         Soil.dry => const Color(0x4DD6AA5A),
         null => Colors.transparent,
       };
@@ -637,7 +637,7 @@ class _SoilSliderState extends State<SoilSlider> {
           },
           child: Container(
             height: h,
-            decoration: ShapeDecoration(color: const Color(0xFFF1F1EE), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(h / 2))),
+            decoration: ShapeDecoration(color: const Color(0xFFEFEBE2), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(h / 2))),
             clipBehavior: Clip.antiAlias,
             child: Stack(children: [
               // پرشدگی از راست تا دستگیره

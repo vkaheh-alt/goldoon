@@ -397,27 +397,27 @@ class StateMessage extends StatelessWidget {
 /// رنگ‌ها و سایه‌های مشترک دکمه‌های «دانه»
 class Seed {
   static const top = Color(0xFF8AA864);
-  static const mid = Color(0xFF5E7A3E);
-  static const bottom = Color(0xFF4B6431);
+  static const mid = Color(0xFF1B4332);
+  static const bottom = Color(0xFF0F2E22);
   static const core = Colors.white;
   /// (قدیمی) لبه‌ی زیرین؛ در طراحی ۳ دکمه‌ها تخت‌اند
-  static const edge = Color(0xFF4B6431);
+  static const edge = Color(0xFF0F2E22);
 
   static const gradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF86A55E), Color(0xFF7C9A55)],
+    colors: [Color(0xFF86A55E), Color(0xFF2D6A4F)],
   );
 
   /// دکمه‌ی گرد اصلی
   static const orb = RadialGradient(
     center: Alignment(-0.3, -0.4),
     radius: 0.9,
-    colors: [Color(0xFF8DAA66), Color(0xFF7C9A55)],
+    colors: [Color(0xFF8DAA66), Color(0xFF2D6A4F)],
   );
 
   static List<BoxShadow> glow({double strength = 1}) => [
-        BoxShadow(color: const Color(0xFF7C9A55).withOpacity(0.55 * strength), blurRadius: 26, offset: const Offset(0, 12), spreadRadius: -10),
+        BoxShadow(color: const Color(0xFF2D6A4F).withOpacity(0.55 * strength), blurRadius: 26, offset: const Offset(0, 12), spreadRadius: -10),
       ];
 }
 
@@ -470,7 +470,7 @@ class _TactileState extends State<Tactile> {
   Widget build(BuildContext context) {
     final enabled = widget.onTap != null;
     final reduced = Motion.reduced(context);
-    final face = enabled ? widget.face : const Color(0xFFE2E2DE);
+    final face = enabled ? widget.face : const Color(0xFFE9E4DA);
     final showGlow = enabled && widget.glow && !_down && face.computeLuminance() < 0.6;
     return Semantics(
       button: true,
@@ -565,7 +565,7 @@ class SecondaryButton extends StatelessWidget {
       radius: BorderRadius.circular(20),
       width: double.infinity,
       face: Colors.white,
-      border: Border.all(color: const Color(0xFFE2E2DE)),
+      border: Border.all(color: const Color(0xFFE9E4DA)),
       glow: false,
       label: text,
       child: Padding(
@@ -630,7 +630,7 @@ void showToast(BuildContext context, String text, {String? action, VoidCallback?
   m.hideCurrentSnackBar();
   m.showSnackBar(SnackBar(
     content: Row(children: [
-      const Icon(Ph.checkCircleFill, size: 20, color: Color(0xFFB9D38F)),
+      const Icon(Ph.checkCircleFill, size: 20, color: Color(0xFF95D5B2)),
       const SizedBox(width: 10),
       Expanded(child: Text(text, style: T.callout.copyWith(color: Colors.white, height: 1.4))),
     ]),
@@ -645,7 +645,7 @@ void showToast(BuildContext context, String text, {String? action, VoidCallback?
     dismissDirection: DismissDirection.down,
     showCloseIcon: true,
     closeIconColor: const Color(0xFFBDBDB8),
-    action: action == null ? null : SnackBarAction(label: action, textColor: const Color(0xFFB9D38F), onPressed: onAction ?? () {}),
+    action: action == null ? null : SnackBarAction(label: action, textColor: const Color(0xFF95D5B2), onPressed: onAction ?? () {}),
   ));
 }
 

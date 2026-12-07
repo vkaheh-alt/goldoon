@@ -307,9 +307,14 @@ object Reminders {
         else @Suppress("DEPRECATION") Notification.Builder(context)
         val icon = context.resources.getIdentifier("ic_notification", "drawable", context.packageName)
             .takeIf { it != 0 } ?: context.applicationInfo.icon
-        val title = if (askSoil) "امروز خاک ${toFa(due.size)} گیاه رو چک کن" else "امروز ${toFa(due.size)} گیاه تشنه‌ان"
         val names = due.map { it.second }
-        val text = names.take(3).joinToString("، ") + if (names.size > 3) " و ${toFa(names.size - 3)} تای دیگه" else ""
+        // لحن برند بَرگا؛ برای یک گیاه اسمش را می‌آوریم
+        val title = if (names.size == 1) {
+            if (askSoil) "${names[0]} عزیزت شاید تشنه باشه" else "${names[0]} عزیزت تشنه‌ست!"
+        } else if (askSoil) "امروز خاک ${toFa(due.size)} گیاه رو چک کن" else "امروز ${toFa(due.size)} گیاه تشنه‌ان"
+        val text = if (names.size == 1) {
+            if (askSoil) "یه سر به خاکش بزن؛ اگه خشک بود، یه لیوان آب با دمای محیط بهش بده." else "وقتشه یه لیوان آب با دمای محیط بهش بدی."
+        } else names.take(3).joinToString("، ") + if (names.size > 3) " و ${toFa(names.size - 3)} تای دیگه" else ""
         @Suppress("DEPRECATION")
         val n = builder
             .setSmallIcon(icon)

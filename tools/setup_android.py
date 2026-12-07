@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 بعد از «flutter create» اجرا می‌شود و پوشه‌ی android را برای گلدون تنظیم می‌کند:
-  - شناسه‌ی برنامه ir.goldoon.app و حداقل اندروید ۷ (minSdk 24)
+  - شناسه‌ی برنامه ir.barga.app و حداقل اندروید ۷ (minSdk 24)
   - نام برنامه «گلدون»، مجوزها (دوربین، اعلان، اینترنت، راه‌اندازی دوباره)
   - گیرنده‌های یادآور و کدهای بومی (سنسور نور، لوکس دوربین)
 اجرای چندباره مشکلی ندارد.
@@ -39,7 +39,7 @@ if not gradle:
     fail("فایل build.gradle برنامه پیدا نشد.")
 g = read(gradle)
 kts = gradle.endswith(".kts")
-g = re.sub(r'applicationId\s*=?\s*"[^"]*"', 'applicationId = "ir.goldoon.app"', g)
+g = re.sub(r'applicationId\s*=?\s*"[^"]*"', 'applicationId = "ir.barga.app"', g)
 g = re.sub(r"minSdk(Version)?\s*=?\s*flutter\.minSdkVersion", "minSdk = 24", g)
 g = re.sub(r"minSdk(Version)?\s*=?\s*\b(1\d|2[0-3])\b", "minSdk = 24", g)
 write(gradle, g)
@@ -47,7 +47,7 @@ ns = re.search(r'namespace\s*=?\s*"([^"]+)"', g)
 if not ns:
     fail("namespace در build.gradle پیدا نشد.")
 pkg = ns.group(1)
-print("✓ build.gradle: applicationId = ir.goldoon.app ، minSdk = 24 ، namespace =", pkg)
+print("✓ build.gradle: applicationId = ir.barga.app ، minSdk = 24 ، namespace =", pkg)
 
 # ---------------------------------------------------------------- کدهای بومی
 kotlin_dir = os.path.join(APP, "src", "main", "kotlin", *pkg.split("."))
@@ -84,7 +84,7 @@ if 'android.hardware.camera"' not in m:
     add += '\n    <uses-feature android:name="android.hardware.camera" android:required="false"/>'
 if add:
     m = re.sub(r"(<manifest[^>]*>)", r"\1" + add.replace("\\", "\\\\"), m, count=1)
-m = re.sub(r'android:label="[^"]*"', 'android:label="گلدون"', m, count=1)
+m = re.sub(r'android:label="[^"]*"', 'android:label="بَرگا"', m, count=1)
 if "ReminderReceiver" not in m:
     receivers = (
         '\n        <receiver android:name=".ReminderReceiver" android:exported="false"/>'

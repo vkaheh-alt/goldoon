@@ -70,11 +70,11 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
               const Align(alignment: AlignmentDirectional.centerStart, child: Text('گیاه‌های من', style: T.largeTitle)),
               const Expanded(
                 child: Center(
-                  child: StateMessage(Ph.plant, 'هنوز گیاهی اضافه نکردی',
-                      'از گیاهت عکس بگیر تا بشناسیمش، برنامه‌ی آب‌دهی بسازیم و جای مناسبش رو پیدا کنیم.'),
+                  child: StateMessage(Ph.plant, 'باغچه‌ت هنوز خالیه!',
+                      'با یه عکس از اولین گلدونت، شناسنامه‌ش رو بساز تا برنامه‌ی آب و جای مناسبش رو پیدا کنیم.'),
                 ),
               ),
-              PrimaryButton('اسکن اولین گیاه', () => openScan(context), icon: Ph.scan),
+              PrimaryButton('افزودن اولین گیاه', () => openScan(context), icon: Ph.plus),
               TextButton(
                 onPressed: () => tabIndex.value = 2,
                 child: Text('یا از دانشنامه انتخاب کن', style: T.callout.copyWith(color: g.tint, fontWeight: FontWeight.w600)),

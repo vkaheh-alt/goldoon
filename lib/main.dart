@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, Licens
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'config.dart';
 import 'data/app.dart';
 import 'screens/onboarding.dart';
 import 'screens/shell.dart';
@@ -20,7 +21,7 @@ Future<void> main() async {
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
     statusBarBrightness: Brightness.light,
-    systemNavigationBarColor: Color(0xFFECECEA),
+    systemNavigationBarColor: Color(0xFFF4F1EA),
     systemNavigationBarIconBrightness: Brightness.dark,
   ));
   runApp(const GoldoonApp());
@@ -32,7 +33,7 @@ class GoldoonApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'گلدون',
+      title: appNameFa,
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),

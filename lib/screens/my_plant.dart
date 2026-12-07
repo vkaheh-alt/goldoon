@@ -236,21 +236,21 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                     ListRow(
                       title: 'از گیاه‌پزشک بپرس',
                       subtitle: 'برگ زرد، لکه، پژمردگی… با عکس بپرس',
-                      leading: const RowIcon(Ph.firstAidKit, Color(0xFFB4483A)),
+                      leading: const RowIcon(Ph.firstAidKit, Color(0xFFB5523A)),
                       onTap: () => openDoctor(context, myPlantId: m.id),
                     ),
                     if (p != null && p.propagationFa != null)
                       ListRow(
                         title: 'تکثیرش کن',
                         subtitle: p.propagationFa,
-                        leading: const RowIcon(Ph.scissors, Color(0xFF5E7A3E)),
+                        leading: const RowIcon(Ph.scissors, Color(0xFF1B4332)),
                         onTap: () => openPropagate(context, p.id, parentName: m.nickname),
                       ),
                     if (p != null)
                       ListRow(
                         title: 'راهنمای نگهداری',
                         subtitle: 'نور، آب، خاک، کود',
-                        leading: const RowIcon(Ph.bookOpenTextFill, Color(0xFF5E7A3E)),
+                        leading: const RowIcon(Ph.bookOpenTextFill, Color(0xFF1B4332)),
                         onTap: () => openSpecies(context, p.id),
                       ),
                   ]),

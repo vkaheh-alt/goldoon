@@ -38,7 +38,7 @@ class PlacePicker extends StatelessWidget {
             child: AnimatedContainer(
               duration: Motion.d(context, Motion.medium),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: ShapeDecoration(color: on ? const Color(0xFFEEF3E6) : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: on ? G.leaf : Colors.transparent, width: 2))),
+              decoration: ShapeDecoration(color: on ? const Color(0xFFEAF6EF) : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: on ? G.leaf : Colors.transparent, width: 2))),
               child: Row(children: [
                 Icon(p.estimated && p.measuredAt == null ? Ph.sunHorizon : Ph.sunFill,
                     color: on ? g.tint : g.warnFg, size: 22),
@@ -272,7 +272,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
             padding: const EdgeInsets.all(14),
             decoration: ShapeDecoration(color: g.mint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18))),
             child: Text('برای هدیه، چون جای گیرنده رو نمی‌دونیم، فقط گیاه‌های بی‌خطر برای حیوون و سازگار با نور کم تا متوسط رو پیشنهاد می‌کنم.',
-                style: T.footnote.copyWith(color: const Color(0xFF4E6B2E), height: 1.8)),
+                style: T.footnote.copyWith(color: const Color(0xFF1B4332), height: 1.8)),
           ),
         if (purpose != Purpose.office)
           yesNo('چقدر بهش سر می‌زنی؟', weekly, (v) => setState(() => weekly = v), yes: 'هفته‌ای یه بار', no: 'هر روز'),
@@ -557,7 +557,7 @@ class _SurviveScreenState extends State<SurviveScreen> {
             Icon(Ph.sunFill, color: g.warnFg, size: 20),
             const SizedBox(width: 8),
             Expanded(child: Text('نور', style: T.callout.copyWith(fontWeight: FontWeight.w800))),
-            Tag(verdictFa(v), v == LightVerdict.good ? g.mint : g.warnBg, v == LightVerdict.good ? const Color(0xFF4E6B2E) : g.warnFg),
+            Tag(verdictFa(v), v == LightVerdict.good ? g.mint : g.warnBg, v == LightVerdict.good ? const Color(0xFF1B4332) : g.warnFg),
           ]),
           const SizedBox(height: 6),
           Center(child: LuxGauge(lux: pl.lux, target: p.target, width: 240)),

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """تنظیم پوشه‌ی ios بعد از `flutter create --platforms ios .`
 
-  - شناسه‌ی ir.goldoon.app، اسم «گلدون»، زبان فارسی، حداقل iOS 13
+  - شناسه‌ی ir.barga.app، اسم «بَرگا»، زبان فارسی، حداقل iOS 13
   - متن اجازه‌ها (دوربین، گالری) و فعال کردن همان اجازه‌ها در permission_handler
   - کد بومی (native/ios/GoldoonNative.swift) ته AppDelegate.swift + ثبت کنار افزونه‌ها
   - آیکون و رنگ پس‌زمینه‌ی صفحه‌ی شروع
@@ -19,15 +19,15 @@ RUNNER = os.path.join(IOS, "Runner")
 if not os.path.isdir(RUNNER):
     sys.exit("✗ پوشه‌ی ios/Runner نیست؛ اول `flutter create --platforms ios .` را اجرا کن.")
 
-BUNDLE = "ir.goldoon.app"
+BUNDLE = "ir.barga.app"
 MIN_IOS = "15.0"
 
 # ---------------------------------------------------------------- Info.plist
 pl_path = os.path.join(RUNNER, "Info.plist")
 with open(pl_path, "rb") as f:
     pl = plistlib.load(f)
-pl["CFBundleDisplayName"] = "گلدون"
-pl["CFBundleName"] = "goldoon"
+pl["CFBundleDisplayName"] = "بَرگا"
+pl["CFBundleName"] = "Barga"
 pl["CFBundleDevelopmentRegion"] = "fa"
 pl["CFBundleLocalizations"] = ["fa"]
 pl["NSCameraUsageDescription"] = "برای شناسایی گیاه با عکس و تخمین نور جای گلدون از دوربین استفاده می‌شه."

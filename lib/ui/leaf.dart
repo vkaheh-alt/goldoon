@@ -76,7 +76,7 @@ class WaterSegments extends StatelessWidget {
             curve: Motion.out,
             width: 8,
             height: 18,
-            decoration: ShapeDecoration(color: i < filled ? (color ?? g.tint) : const Color(0xFFE6E6E2), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(4))),
+            decoration: ShapeDecoration(color: i < filled ? (color ?? g.tint) : const Color(0xFFE8E3D8), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(4))),
           ),
         ],
       ]),

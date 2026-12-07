@@ -62,7 +62,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
     final id = await app.addPlant(app.withPersonalDays(base, factor: suggested <= 0 ? 1.0 : days / suggested));
     if (justBought) app.extras.startNewPlant(id);
     if (!mounted) return;
-    showToast(context, '$name به گیاه‌های من اضافه شد');
+    showToast(context, '$name با موفقیت به باغچه‌ت اضافه شد');
     Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => MyPlantScreen(id: id)));
   }
 

@@ -28,21 +28,21 @@ class G {
 
   /// طراحی ۳: خاکستری گرم روشن، کارت سفید، زیتونی
   static const light = G(
-    ground: Color(0xFFECECEA),
+    ground: Color(0xFFF4F1EA),
     card: Colors.white,
-    mint: Color(0xFFE3EBD7),
-    tint: Color(0xFF5E7A3E),
+    mint: Color(0xFFDDF1E5),
+    tint: Color(0xFF1B4332),
     ink: Color(0xFF1B1B1B),
     muted: Color(0xFF6E6E6A),
-    line: Color(0xFFE6E6E2),
-    skeleton: Color(0xFFE2E2DE),
+    line: Color(0xFFE8E3D8),
+    skeleton: Color(0xFFE9E4DA),
     warnBg: Color(0xFFF3EBDC),
     warnFg: Color(0xFF8A6420),
-    dangerBg: Color(0xFFF6E3E0),
-    dangerFg: Color(0xFFB4483A),
+    dangerBg: Color(0xFFF8E4DD),
+    dangerFg: Color(0xFFB5523A),
     waterBg: Color(0xFFE2EEF6),
     waterFg: Color(0xFF2A6F9F),
-    fill: Color(0xFFF1F1EE),
+    fill: Color(0xFFEFEBE2),
     dark: false,
   );
 
@@ -73,11 +73,11 @@ class G {
   static G of(BuildContext context) => light;
 
   /// زیتونی روشن برای سطح‌های بزرگ و تزئینی (پنل پایین، کمان نورسنج، دکمه‌ی دوربین)
-  static const leaf = Color(0xFF7C9A55);
+  static const leaf = Color(0xFF2D6A4F);
   /// زیتونی تیره‌تر برای دکمه‌ی داخل پنل سبز
-  static const leafDeep = Color(0xFF4B6431);
+  static const leafDeep = Color(0xFF0F2E22);
   /// کارت دوم (فیلد جستجو، ردیف‌های داخل کارت)
-  static const card2 = Color(0xFFF7F7F5);
+  static const card2 = Color(0xFFF8F6F1);
   /// متن کم‌رنگ‌تر (فقط برای متن درشت یا کمکی)
   static const faint = Color(0xFF8C8C88);
   /// آب
@@ -110,19 +110,19 @@ class Motion {
 }
 /// پالت نورسنج (طراحی ۳، روشن)
 class LuxPalette {
-  static const bg = Color(0xFFECECEA);
+  static const bg = Color(0xFFF4F1EA);
   static const card = Colors.white;
-  static const track = Color(0xFFF1F1EE);
-  static const band = Color(0xFFE3EBD7);
+  static const track = Color(0xFFEFEBE2);
+  static const band = Color(0xFFDDF1E5);
   static const muted = Color(0xFF6E6E6A);
-  static const green = Color(0xFF7C9A55);
-  static const goodBg = Color(0xFFE3EBD7);
-  static const goodFg = Color(0xFF4E6B2E);
+  static const green = Color(0xFF2D6A4F);
+  static const goodBg = Color(0xFFDDF1E5);
+  static const goodFg = Color(0xFF1B4332);
   static const lowBg = Color(0xFFF3EBDC);
   static const lowFg = Color(0xFF8A6420);
   static const lowNum = Color(0xFFB07B2C);
-  static const highBg = Color(0xFFF6E3E0);
-  static const highFg = Color(0xFFB4483A);
+  static const highBg = Color(0xFFF8E4DD);
+  static const highFg = Color(0xFFB5523A);
 }
 
 /// مقیاس تایپوگرافی شبیه iOS: Large Title ۳۲، Title ۲۲، Body ۱۶
@@ -213,7 +213,7 @@ ThemeData buildTheme(Brightness b) {
       behavior: SnackBarBehavior.floating,
       backgroundColor: const Color(0xFF1B1B1B),
       contentTextStyle: const TextStyle(fontFamily: 'Vazirmatn', color: Colors.white, fontSize: 15),
-      actionTextColor: const Color(0xFFB9D38F),
+      actionTextColor: const Color(0xFF95D5B2),
       shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20)),
     ),
   );

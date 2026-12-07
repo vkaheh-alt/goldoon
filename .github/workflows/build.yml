@@ -70,7 +70,7 @@ jobs:
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           flutter build apk --debug --target-platform android-arm64 --dart-define-from-file=keys.json 2>&1 | tee build.txt
-          cp build/app/outputs/flutter-apk/app-debug.apk "Goldoon-$VERSION-test.apk"
+          cp build/app/outputs/flutter-apk/app-debug.apk "Barga-$VERSION-test.apk"
 
       - name: گزارش زیر commit
         if: always()
@@ -100,7 +100,7 @@ jobs:
           prerelease: true
           make_latest: false
           body: "ساخته‌شده از commit ${{ github.sha }}. فقط برای تست؛ منتشر نکنید."
-          files: Goldoon-*-test.apk
+          files: Barga-*-test.apk
 
       - name: شکست اگر چیزی خراب بود
         if: steps.analyze.outcome == 'failure' || steps.test.outcome == 'failure' || steps.build.outcome == 'failure'
@@ -155,7 +155,7 @@ jobs:
           flutter build ios --release --no-codesign --dart-define-from-file=keys.json 2>&1 | tee build_ios.txt
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qry "Goldoon-$VERSION-ios-unsigned.ipa" Payload
+          zip -qry "Barga-$VERSION-ios-unsigned.ipa" Payload
           ls -la *.ipa
 
       - name: گزارش زیر commit
@@ -180,7 +180,7 @@ jobs:
           tag_name: test-latest
           prerelease: true
           make_latest: false
-          files: Goldoon-*-ios-unsigned.ipa
+          files: Barga-*-ios-unsigned.ipa
 
       - name: شکست اگر ساخت خراب بود
         if: steps.setup.outcome == 'failure' || steps.build.outcome != 'success'

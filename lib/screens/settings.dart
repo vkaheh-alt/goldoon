@@ -220,7 +220,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: () => openCalibration(context).then((_) => setState(() {})),
           ),
           ListRow(
-            title: 'اشتراک گلدون',
+            title: 'اشتراک بَرگا',
             leading: const RowIcon(Ph.crownSimpleFill, Color(0xFF34C759)),
             value: prefs.subscribed ? 'فعال' : 'رایگان',
             onTap: () => openPaywall(context, 'settings'),
@@ -233,7 +233,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const ListRow(title: 'فونت', subtitle: 'وزیرمتن — SIL Open Font License'),
         ]),
         const SizedBox(height: 16),
-        Text('گلدون · نسخه‌ی ${toFa(appVersion)}', style: T.caption.copyWith(color: g.muted), textAlign: TextAlign.center),
+        Text('$appNameFa · نسخه‌ی ${toFa(appVersion)}', style: T.caption.copyWith(color: g.muted), textAlign: TextAlign.center),
       ]),
     );
   }

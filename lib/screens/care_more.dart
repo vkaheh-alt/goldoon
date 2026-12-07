@@ -100,7 +100,7 @@ class _NewPlantCardState extends State<NewPlantCard> {
         Container(
           margin: const EdgeInsets.only(top: 6),
           padding: const EdgeInsets.all(12),
-          decoration: ShapeDecoration(color: const Color(0xFFF6F7F2), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(16))),
+          decoration: ShapeDecoration(color: const Color(0xFFF8F6F1), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(16))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('چند برگ پایینی زرد شد؟ طبیعیه', style: T.footnote.copyWith(fontWeight: FontWeight.w800)),
             Text('خیلی از گیاه‌ها بعد از جابه‌جایی چند برگ پایینی‌شون رو می‌ریزن. برگ زرد رو از نزدیک ساقه ببر.',

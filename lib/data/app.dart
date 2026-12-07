@@ -432,8 +432,13 @@ List<Map<String, Object>> iosReminderPlan({
     final n = toFa('${due.length}');
     out.add({
       'at': at.millisecondsSinceEpoch,
-      'title': askSoil ? 'امروز خاک $n گیاه رو چک کن' : 'امروز $n گیاه تشنه‌ان',
-      'body': due.take(3).join('، ') + (due.length > 3 ? ' و ${toFa('${due.length - 3}')} تای دیگه' : ''),
+      // لحن برند بَرگا؛ برای یک گیاه اسمش را می‌آوریم
+      'title': due.length == 1
+          ? (askSoil ? '${due.first} عزیزت شاید تشنه باشه' : '${due.first} عزیزت تشنه‌ست!')
+          : (askSoil ? 'امروز خاک $n گیاه رو چک کن' : 'امروز $n گیاه تشنه‌ان'),
+      'body': due.length == 1
+          ? (askSoil ? 'یه سر به خاکش بزن؛ اگه خشک بود، یه لیوان آب با دمای محیط بهش بده.' : 'وقتشه یه لیوان آب با دمای محیط بهش بدی.')
+          : due.take(3).join('، ') + (due.length > 3 ? ' و ${toFa('${due.length - 3}')} تای دیگه' : ''),
     });
   }
   return out;
