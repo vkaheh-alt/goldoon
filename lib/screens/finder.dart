@@ -264,7 +264,7 @@ class FinderResultsScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 130),
             sliver: SliverToBoxAdapter(
               child: Text(
-                'سمیت از ASPCA؛ نور و آب‌دهی از منابع ترویجی دانشگاهی و باغ گل رضوان. قبل از خرید برچسب گلدان را هم ببین؛ نام‌های محلی گاهی به چند گونه گفته می‌شود.',
+                'سمیت از ASPCA؛ نور و آب‌دهی از منابع ترویجی دانشگاهی و منابع باغبانی. قبل از خرید برچسب گلدان را هم ببین؛ نام‌های محلی گاهی به چند گونه گفته می‌شود.',
                 style: T.caption.copyWith(color: g.muted),
               ),
             ),

@@ -71,6 +71,8 @@ class Plant {
             .map((e) => PlantProblem(e['symptomFa'] as String, e['causeFa'] as String, e['fixFa'] as String))
             .toList(),
         sources = ((j['sources'] as List?) ?? const [])
+            // منابع فارسیِ داخلی در فایل داده برای پیگیری می‌مانند ولی در اپ نشان داده نمی‌شوند
+            .where((e) => !(e['url'] as String).contains('rezvangol'))
             .map((e) => PlantSource(e['title'] as String, e['url'] as String))
             .toList();
 

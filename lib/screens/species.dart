@@ -193,7 +193,7 @@ class _SpeciesBody extends StatelessWidget {
                 const SizedBox(height: 10),
                 GroupedSection(rows: guide, dividerInset: 16),
                 const SizedBox(height: 12),
-                Text('اطلاعات از منابع ترویجی دانشگاه‌ها، ASPCA و وبلاگ باغ گل رضوان گردآوری شده و در دست بازبینی کارشناس است.',
+                Text('اطلاعات از منابع ترویجی دانشگاه‌ها، ASPCA و منابع باغبانی گردآوری شده و در دست بازبینی کارشناس است.',
                     style: T.caption.copyWith(color: g.muted)),
               ]),
             ),

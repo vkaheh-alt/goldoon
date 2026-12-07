@@ -228,7 +228,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ]),
         const SizedBox(height: 22),
         GroupedSection(dividerInset: 16, rows: [
-          ListRow(title: 'منابع اطلاعات گیاهان', subtitle: 'ترویج دانشگاه مینه‌سوتا، NC State، ASPCA، باغ گل رضوان', onTap: () => openUrl('https://extension.umn.edu/houseplants')),
+          ListRow(title: 'منابع اطلاعات گیاهان', subtitle: 'ترویج دانشگاه مینه‌سوتا، NC State، ASPCA و منابع باغبانی', onTap: () => openUrl('https://extension.umn.edu/houseplants')),
           ListRow(title: 'عکس‌ها', subtitle: 'ویکی‌مدیا کامنز (CC BY / CC BY-SA / CC0)؛ نام عکاس در صفحه‌ی هر گیاه'),
           const ListRow(title: 'فونت', subtitle: 'وزیرمتن — SIL Open Font License'),
         ]),
