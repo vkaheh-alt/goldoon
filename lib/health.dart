@@ -49,7 +49,7 @@ class HealthService {
     if (!available) throw HealthError('تشخیص با عکس هنوز روشن نشده.', 'NO_KEY');
     try {
       final image = base64Encode(await photo.readAsBytes());
-      final body = jsonEncode({'images': [image], 'similar_images': false});
+      final body = jsonEncode({'images': [image]});
       final http.Response res;
       if (serverUrl.isNotEmpty) {
         res = await http
