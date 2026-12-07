@@ -175,7 +175,7 @@ class _TripScreenState extends State<TripScreen> {
       await openUrl('sms:?body=${Uri.encodeComponent(_msg.text.trim())}');
     }
     if (!mounted) return;
-    showToast(context, 'سفر بخیر! تا ${shortDateFa(back)} یادآوری نمی‌فرستیم.');
+    showToast(context, 'سفر بخیر! تا ${shortDateFa(back)} یادآوری نمی‌فرستم.');
     Navigator.of(context).pop();
   }
 
@@ -299,7 +299,7 @@ class _TripScreenState extends State<TripScreen> {
         PrimaryButton(mid.isNotEmpty ? 'روشن کن و پیام رو بفرست' : 'حالت سفر رو روشن کن', app.myPlants.isEmpty ? null : () => _start(plan),
             icon: Ph.suitcaseRolling),
         const SizedBox(height: 6),
-        Text('تا روز برگشت یادآوری نمی‌فرستیم؛ روز برگشت، چک خاک گیاه‌ها رو پیشنهاد می‌دیم.',
+        Text('تا روز برگشت یادآوری نمی‌فرستم؛ روز برگشت، یادت می‌ندازم خاک گیاه‌ها رو چک کنی.',
             textAlign: TextAlign.center, style: T.caption.copyWith(color: g.muted)),
       ]),
     );
@@ -522,7 +522,7 @@ class _CuttingCard extends StatelessWidget {
           );
           await app.addPlant(app.withPersonalDays(base, factor: 1.0));
         }
-        if (context.mounted) showToast(context, 'عالیه! «بچه‌ی ${c.parentName}» به گیاه‌های من اضافه شد');
+        if (context.mounted) showToast(context, 'عالیه! «بچه‌ی ${c.parentName}» به باغچه‌ت اضافه شد');
       case 1:
         app.extras.answeredCutting(c.id);
         if (context.mounted) showToast(context, 'طبیعیه؛ هفته‌ی بعد می‌پرسم. خاکش رو نم نگه دار، ولی خیس نه.');

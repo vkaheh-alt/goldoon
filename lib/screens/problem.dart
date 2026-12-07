@@ -38,7 +38,7 @@ class ProblemScreen extends StatelessWidget {
           Tag(p.kindFa, g.fill, g.muted),
           Tag(p.urgencyFa, p.urgency == 'high' ? g.dangerBg : (p.urgency == 'low' ? g.mint : g.warnBg),
               p.urgency == 'high' ? g.dangerFg : (p.urgency == 'low' ? g.tint : g.warnFg)),
-          if (p.contagious) Tag('به گیاه‌های دیگر سرایت می‌کند', g.warnBg, g.warnFg),
+          if (p.contagious) Tag('به گیاه‌های دیگه سرایت می‌کنه', g.warnBg, g.warnFg),
         ]),
         const SizedBox(height: 12),
         Text(p.summary, style: T.callout),
@@ -64,12 +64,12 @@ class ProblemScreen extends StatelessWidget {
           const SizedBox(height: 4),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
-            child: Text('به ترتیب: اول ساده‌ترین و کم‌خطرترین. روی هر مورد بزن تا روش مصرف را ببینی.',
+            child: Text('به ترتیب: اول ساده‌ترین و کم‌خطرترین. روی هر کدوم بزن تا روش مصرفش رو ببینی.',
                 style: T.footnote.copyWith(color: g.muted)),
           ),
           if (hasPets && remedies.any((r) => r.kind == 'product')) ...[
             const SizedBox(height: 10),
-            const BannerBox('حیوان خانگی داری: بعد از هر سم‌پاشی، تا خشک شدن گیاه را دور از دسترسش بگذار و آب زیر گلدان را دور بریز.',
+            const BannerBox('حیوون خونگی داری: بعد از هر سم‌پاشی، تا گیاه خشک نشده دور از دسترسش بذار و آب زیرگلدونی رو دور بریز.',
                 Ph.pawPrintFill, BannerKind.warning),
           ],
           const SizedBox(height: 10),
@@ -96,7 +96,7 @@ class ProblemScreen extends StatelessWidget {
             ListRow(title: s.title, onTap: () => openUrl(s.url), trailing: Icon(Ph.arrowSquareOut, size: 18, color: g.muted)),
         ]),
         const SizedBox(height: 12),
-        Text('این راهنما جای کارشناس را نمی‌گیرد. هر سم یا کودی را فقط طبق برچسب خودش مصرف کن.',
+        Text('این راهنما جای کارشناس رو نمی‌گیره. هر سم یا کودی رو فقط طبق برچسب خودش مصرف کن.',
             style: T.caption.copyWith(color: g.muted)),
       ]),
     );

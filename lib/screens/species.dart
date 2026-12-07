@@ -64,14 +64,14 @@ class _SpeciesBody extends StatelessWidget {
         Text(
           p.waterClass == 'CUSTOM'
               ? 'فاصله‌ی یادآور طبق منبع: تابستان هر ${fa(p.waterDaysSummer)} روز، زمستان هر ${fa(p.waterDaysWinter)} روز.'
-              : 'یادآور اپ برای بررسی خاک: تابستان هر ${fa(p.waterDaysSummer)} روز، زمستان هر ${fa(p.waterDaysWinter)} روز. این فاصله پیشنهاد اپ است؛ همیشه قبل از آب دادن خاک را لمس کن.',
+              : 'یادآور بَرگا برای بررسی خاک: تابستان هر ${fa(p.waterDaysSummer)} روز، زمستان هر ${fa(p.waterDaysWinter)} روز. این فاصله پیشنهاد بَرگاست؛ همیشه قبل از آب دادن خاک رو لمس کن.',
           style: T.footnote.copyWith(color: g.muted),
         ),
       ]),
       _Expandable('نور', [
         Text('بازه‌ی مناسب: ${fa(p.luxTargetMin)} تا ${fa(p.luxTargetMax)} لوکس · ${p.directSunFa}', style: T.callout),
-        if (p.luxMin < p.luxTargetMin) Text('کمترین نوری که تحمل می‌کند: حدود ${fa(p.luxMin)} لوکس.', style: T.callout),
-        Text('بازه‌ها از دسته‌بندی نور منابع (فوت‌کندل) به لوکس تبدیل شده‌اند. لوکس معیار مستقیم نور مورد استفاده‌ی گیاه (PAR) نیست.',
+        if (p.luxMin < p.luxTargetMin) Text('کمترین نوری که تحمل می‌کنه: حدود ${fa(p.luxMin)} لوکس.', style: T.callout),
+        Text('بازه‌ها از دسته‌بندی نور منابع (فوت‌کندل) به لوکس تبدیل شدن. لوکس دقیقاً همون نوری نیست که گیاه مصرف می‌کنه (PAR)، ولی راهنمای خوبیه.',
             style: T.footnote.copyWith(color: g.muted)),
       ]),
       _Expandable('دما و رطوبت', [
@@ -193,7 +193,7 @@ class _SpeciesBody extends StatelessWidget {
                 const SizedBox(height: 10),
                 GroupedSection(rows: guide, dividerInset: 16),
                 const SizedBox(height: 12),
-                Text('اطلاعات از منابع ترویجی دانشگاه‌ها، ASPCA و منابع باغبانی گردآوری شده و در دست بازبینی کارشناس است.',
+                Text('اطلاعات از منابع ترویجی دانشگاه‌ها، ASPCA و منابع باغبانی جمع شده و کارشناس داره بازبینیش می‌کنه.',
                     style: T.caption.copyWith(color: g.muted)),
               ]),
             ),
@@ -225,7 +225,7 @@ class _SpeciesBody extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            FillCircleButton(icon: Ph.plus, label: 'افزودن به گیاه‌های من', onTap: () => openAddPlant(context, p.id)),
+            FillCircleButton(icon: Ph.plus, label: 'افزودن به باغچه', onTap: () => openAddPlant(context, p.id)),
           ]),
         ),
       ]),

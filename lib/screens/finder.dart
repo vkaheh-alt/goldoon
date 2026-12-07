@@ -249,7 +249,7 @@ class FinderResultsScreen extends StatelessWidget {
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.only(top: 40),
-                child: StateMessage(Ph.slidersHorizontal, 'گیاهی پیدا نشد', 'یکی از شرایط رو تغییر بده؛ مثلاً نور رو یک درجه بیشتر بگیر.'),
+                child: StateMessage(Ph.slidersHorizontal, 'گیاهی پیدا نکردم', 'یکی از شرایط رو تغییر بده؛ مثلاً نور رو یک درجه بیشتر بگیر.'),
               ),
             ),
           SliverPadding(
@@ -264,7 +264,7 @@ class FinderResultsScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 130),
             sliver: SliverToBoxAdapter(
               child: Text(
-                'سمیت از ASPCA؛ نور و آب‌دهی از منابع ترویجی دانشگاهی و منابع باغبانی. قبل از خرید برچسب گلدان را هم ببین؛ نام‌های محلی گاهی به چند گونه گفته می‌شود.',
+                'سمیت از ASPCA؛ نور و آب‌دهی از منابع ترویجی دانشگاهی و منابع باغبانی. قبل از خرید برچسب گلدون رو هم ببین؛ اسم‌های محلی گاهی به چند گونه گفته می‌شه.',
                 style: T.caption.copyWith(color: g.muted),
               ),
             ),

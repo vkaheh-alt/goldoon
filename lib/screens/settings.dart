@@ -207,7 +207,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           ListRow(
             title: 'سرویس تشخیص از روی عکس',
-            subtitle: HealthService.available ? 'Plant.id' : 'بدون آن، تشخیص با سؤال کار می‌کند',
+            subtitle: HealthService.available ? 'Plant.id' : 'بدون اون هم تشخیص با سؤال کار می‌کنه',
             leading: const RowIcon(Ph.bandaids, Color(0xFFFF9F0A)),
             value: HealthService.available ? 'فعال' : 'کلید بذار',
             valueColor: HealthService.available ? g.tint : g.warnFg,

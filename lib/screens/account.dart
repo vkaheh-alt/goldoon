@@ -92,7 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
           title: const Text('کدام گیاه‌ها بمانند؟', style: T.headline),
           content: Text(
             'روی حسابت ${fa(remote.plantsCount)} گیاه ذخیره شده و روی این گوشی ${fa(local)} گیاه. '
-            'یکی را انتخاب کن؛ دیگری جایگزین می‌شود.',
+            'یکی رو انتخاب کن؛ اون یکی جایگزین می‌شه.',
             style: T.callout.copyWith(color: g.muted),
           ),
           actionsAlignment: MainAxisAlignment.spaceBetween,
@@ -142,7 +142,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          Text(codeSent ? 'کد را وارد کن' : 'گیاه‌هات رو گم نکن', textAlign: TextAlign.center, style: T.title1),
+          Text(codeSent ? 'کد رو وارد کن' : 'گیاه‌هات رو گم نکن', textAlign: TextAlign.center, style: T.title1),
           const SizedBox(height: 6),
           Text(
             codeSent
@@ -200,7 +200,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
           const SizedBox(height: 18),
           Text(
-            'شماره‌ات فقط برای ورود و نگهداری نسخه‌ی پشتیبان استفاده می‌شود. بدون ورود هم همه‌ی امکانات اپ روی همین گوشی کار می‌کند.',
+            'شماره‌ت فقط برای ورود و نگه داشتن نسخه‌ی پشتیبان استفاده می‌شه. بدون ورود هم همه‌ی امکانات روی همین گوشی کار می‌کنه.',
             textAlign: TextAlign.center,
             style: T.caption.copyWith(color: g.muted),
           ),
@@ -310,7 +310,7 @@ class AccountScreen extends StatelessWidget {
             const SizedBox(height: 24),
             TextButton(
               onPressed: () async {
-                final ok = await confirmDialog(context, 'خروج از حساب؟', 'گیاه‌ها روی همین گوشی می‌مانند ولی دیگر پشتیبان‌گیری نمی‌شوند.', 'خروج');
+                final ok = await confirmDialog(context, 'خروج از حساب؟', 'گیاه‌ها روی همین گوشی می‌مونن، ولی دیگه ازشون پشتیبان گرفته نمی‌شه.', 'خروج');
                 if (!ok) return;
                 await a.signOut();
                 if (context.mounted) Navigator.of(context).pop();
@@ -320,7 +320,7 @@ class AccountScreen extends StatelessWidget {
             TextButton(
               onPressed: () async {
                 final ok = await confirmDialog(context, 'حذف حساب؟',
-                    'حسابت و نسخه‌ی پشتیبانش برای همیشه از سرور پاک می‌شود. گیاه‌های روی همین گوشی می‌مانند.', 'حذف حساب',
+                    'حسابت و نسخه‌ی پشتیبانش برای همیشه از سرور پاک می‌شه. گیاه‌های روی همین گوشی می‌مونن.', 'حذف حساب',
                     destructive: true);
                 if (!ok) return;
                 try {

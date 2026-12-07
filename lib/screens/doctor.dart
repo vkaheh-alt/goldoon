@@ -126,7 +126,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
       body: !DoctorService.available
           ? const Center(
               child: StateMessage(Ph.firstAidKit, 'گیاه‌پزشک هنوز وصل نیست',
-                  'برای فعال شدن، سرور واسط بَرگا باید راه‌اندازی بشه. راهنما در فایل README پروژه هست.'),
+                  'این بخش هنوز روشن نشده؛ به‌زودی میاد.'),
             )
           : Column(children: [
               Expanded(

@@ -72,7 +72,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
     final p = App.I.plants.byId(widget.speciesId);
     return Scaffold(
       backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: const Text('افزودن به گیاه‌های من', style: T.headline)),
+      appBar: AppBar(backgroundColor: g.ground, title: const Text('افزودن به باغچه', style: T.headline)),
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
         Center(child: PlantBubble(widget.speciesId, 96)),
         const SizedBox(height: 8),
@@ -103,7 +103,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
             ),
         ]),
         const SizedBox(height: 18),
-        Text('هر چند روز خاکش رو چک کنیم؟', style: T.footnote.copyWith(color: g.muted)),
+        Text('هر چند روز یه بار خاکش رو چک کنیم؟', style: T.footnote.copyWith(color: g.muted)),
         const SizedBox(height: 6),
         Container(
           padding: const EdgeInsets.all(12),
@@ -129,7 +129,7 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
             value: justBought,
             onChanged: (v) => setState(() => justBought = v),
             title: const Text('تازه خریدیش؟', style: T.bodyMedium),
-            subtitle: Text('دو هفته‌ی اول، قدم‌به‌قدم کمکت می‌کنیم جا بیفته', style: T.footnote.copyWith(color: g.muted)),
+            subtitle: Text('دو هفته‌ی اول، قدم‌به‌قدم کمکت می‌کنم جا بیفته', style: T.footnote.copyWith(color: g.muted)),
             shape: RoundedSuperellipseBorder(borderRadius: sectionRadius),
           ),
         ),

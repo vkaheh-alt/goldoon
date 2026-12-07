@@ -194,7 +194,7 @@ class _ScanScreenState extends State<ScanScreen> {
           for (final sug in (s.isConfident ? [best] : s.suggestions)) _suggestion(context, g, sug),
           const SizedBox(height: 8),
           if (s.isConfident && best.plant != null && best.exactMatch)
-            PrimaryButton('افزودن به گیاه‌های من', () => openAddPlant(context, best.plant!.id), icon: Ph.plus),
+            PrimaryButton('به باغچه‌م اضافه کن', () => openAddPlant(context, best.plant!.id), icon: Ph.plus),
           if (s.remainingToday != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -213,7 +213,7 @@ class _ScanScreenState extends State<ScanScreen> {
         body = _message(g, Ph.cloudSlash, 'سرور شناسایی در دسترس نیست',
             'چند دقیقه دیگه دوباره امتحان کن. از سهمیه‌ات کم نشد.');
       case IdServiceProblem e:
-        body = _message(g, Ph.key, 'شناسایی انجام نشد', e.message);
+        body = _message(g, Ph.key, 'نتونستم شناسایی کنم', e.message);
     }
     return SafeArea(
       top: false,

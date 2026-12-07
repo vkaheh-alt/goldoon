@@ -45,7 +45,7 @@ class PaywallScreen extends StatelessWidget {
         Text(sub, style: T.callout.copyWith(color: g.muted), textAlign: TextAlign.center),
         const SizedBox(height: 20),
         GroupedSection(dividerInset: 16, rows: [
-          for (final t in ['شناسایی نامحدود', if (freeMaxPlants > 0) 'گیاه‌های من بدون سقف', 'گیاه‌پزشک بدون سقف روزانه', 'یادآور کوددهی و تعویض گلدان (به‌زودی)'])
+          for (final t in ['شناسایی نامحدود', if (freeMaxPlants > 0) 'باغچه بدون سقف', 'گیاه‌پزشک بدون سقف روزانه', 'یادآور کوددهی و تعویض گلدان (به‌زودی)'])
             ListRow(title: t, leading: Icon(Ph.check, color: g.tint)),
         ]),
         const SizedBox(height: 20),

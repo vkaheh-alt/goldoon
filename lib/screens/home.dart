@@ -103,7 +103,7 @@ class HomeScreen extends StatelessWidget {
             ]),
             if (app.extras.onTrip) ...[
               const SizedBox(height: 12),
-              BannerBox('حالت سفر روشنه؛ تا ${shortDateFa(app.extras.tripBack)} یادآوری نمی‌فرستیم.', Ph.suitcaseRolling, BannerKind.neutral,
+              BannerBox('حالت سفر روشنه؛ تا ${shortDateFa(app.extras.tripBack)} یادآوری نمی‌فرستم.', Ph.suitcaseRolling, BannerKind.neutral,
                   action: 'برگشتم', onAction: () => endTrip(context)),
             ],
             for (final id in app.extras.propReminders)
@@ -117,7 +117,7 @@ class HomeScreen extends StatelessWidget {
               ],
             if (pending > 0) ...[
               const SizedBox(height: 12),
-              BannerBox('${fa(pending)} عکس در صف شناسایی؛ با اتصال به اینترنت دوباره امتحان می‌کنیم', Ph.hourglassHigh,
+              BannerBox('${fa(pending)} عکس در صف شناسایی؛ وقتی اینترنت وصل شد دوباره امتحان می‌کنم', Ph.hourglassHigh,
                   BannerKind.neutral),
             ],
             const SizedBox(height: 18),
@@ -136,7 +136,7 @@ class HomeScreen extends StatelessWidget {
                 child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   Expanded(
                     child: _NumberCard(
-                      label: 'گیاه‌های من',
+                      label: 'باغچه‌ی من',
                       value: fa(mine.length),
                       foot: mine.isEmpty ? 'هنوز هیچی' : due.isEmpty ? 'همه سیراب‌ان' : '${fa(due.length)} گیاه امروز نوبتشه',
                       footColor: due.isEmpty ? g.tint : G.water,

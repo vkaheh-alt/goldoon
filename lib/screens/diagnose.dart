@@ -35,6 +35,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
   File? photo;
   HealthResult? health;
   String? photoError;
+  String? photoErrorCode;
   bool loading = false;
 
   DiseaseRepository get repo => App.I.diseases;
@@ -84,6 +85,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
       photo = File(x.path);
       health = null;
       photoError = null;
+      photoErrorCode = null;
       loading = true;
       step = _Step.photo;
     });
@@ -91,7 +93,12 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
       final r = await HealthService.assess(photo!, repo);
       if (mounted) setState(() => health = r);
     } on HealthError catch (e) {
-      if (mounted) setState(() => photoError = e.message);
+      if (mounted) {
+        setState(() {
+          photoError = e.message;
+          photoErrorCode = e.code;
+        });
+      }
     } finally {
       if (mounted) setState(() => loading = false);
     }
@@ -111,7 +118,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('از بخش بیمار عکس بگیر', style: T.headline),
               const SizedBox(height: 4),
-              Text('از نزدیک، در نور روز، طوری که لکه یا آفت واضح دیده شود. زیر برگ را هم فراموش نکن.',
+              Text('از نزدیک و توی نور روز عکس بگیر، طوری که لکه یا آفت واضح دیده بشه. زیر برگ رو هم فراموش نکن.',
                   style: T.footnote.copyWith(color: g.muted)),
               const SizedBox(height: 12),
               GroupedSection(color: g.ground, rows: [
@@ -236,10 +243,10 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
   Widget? _bottom() {
     switch (step) {
       case _Step.areas:
-        return PrimaryButton(areas.isEmpty ? 'یک یا چند مورد را انتخاب کن' : 'ادامه', areas.isEmpty ? null : () => _go(_Step.signs));
+        return PrimaryButton(areas.isEmpty ? 'یکی یا چندتا رو انتخاب کن' : 'ادامه', areas.isEmpty ? null : () => _go(_Step.signs));
       case _Step.signs:
         final n = picked.where((id) => repo.signs.any((s) => s.id == id)).length;
-        return PrimaryButton(n == 0 ? 'دست‌کم یک نشانه را انتخاب کن' : 'ادامه · ${fa(n)} نشانه', n == 0 ? null : () => _go(_Step.conditions));
+        return PrimaryButton(n == 0 ? 'دست‌کم یه نشانه رو انتخاب کن' : 'ادامه · ${fa(n)} نشانه', n == 0 ? null : () => _go(_Step.conditions));
       case _Step.conditions:
         return PrimaryButton('نشانم بده', () => _go(_Step.results), icon: Ph.magnifyingGlass);
       default:
@@ -267,7 +274,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
     return ListView(padding: _pad(context), children: [
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Text('آفت، بیماری یا مشکل نگهداری را پیدا می‌کنیم و می‌گوییم چه کنی، چه کود یا محلولی لازم است و چطور مصرفش کنی.',
+        child: Text('نگران نباش؛ با هم دلیلش رو پیدا می‌کنیم. می‌گم چی‌کار کنی، چه کود یا محلولی لازمه و چطور مصرفش کنی.',
             style: T.callout.copyWith(color: g.muted)),
       ),
       if (p != null) ...[
@@ -307,8 +314,8 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
           icon: Ph.cameraFill,
           title: 'از روی عکس',
           body: photoOk
-              ? 'از بخش بیمار عکس بگیر؛ بعد با چند سؤال دقیق‌ترش می‌کنیم.'
-              : 'برای فعال شدن، کلید سرویس تشخیص (Plant.id) در تنظیمات لازم است.',
+              ? 'از بخش بیمار عکس بگیر؛ بعد با چند سؤال دقیق‌ترش می‌کنم.'
+              : 'این بخش هنوز روشن نشده؛ فعلاً با چند سؤال بررسی کن.',
           tag: photoOk ? null : 'غیرفعال',
           flip: true,
           muted: !photoOk,
@@ -350,22 +357,27 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
           Text('در حال بررسی عکس…', style: T.callout.copyWith(color: g.muted)),
         ]),
       if (photoError != null) ...[
-        BannerBox(photoError!, Ph.warningCircle, BannerKind.danger, action: 'عکس دیگر', onAction: _photoSheet),
+        BannerBox(photoError!, Ph.warningCircle, BannerKind.danger, action: 'عکس دیگه', onAction: _photoSheet),
+        if (photoErrorCode != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: SelectableText('کد خطا: $photoErrorCode', textDirection: TextDirection.ltr, style: T.caption.copyWith(color: g.muted)),
+          ),
         const SizedBox(height: 12),
-        Text('می‌توانی بدون عکس، با چند سؤال ادامه بدهی.', style: T.footnote.copyWith(color: g.muted)),
+        Text('می‌تونی بدون عکس، با چند سؤال ادامه بدی.', style: T.footnote.copyWith(color: g.muted)),
         const SizedBox(height: 12),
         PrimaryButton('با چند سؤال ادامه بده', () => _go(_Step.areas)),
       ],
       if (h != null) ...[
         if (!h.isPlant)
-          const BannerBox('در عکس گیاهی پیدا نشد. از نزدیک‌تر و در نور بهتر عکس بگیر.', Ph.imageBroken,
+          const BannerBox('توی عکس گیاهی پیدا نکردم. کمی نزدیک‌تر شو و توی نور بهتر دوباره عکس بگیر.', Ph.imageBroken,
               BannerKind.warning),
         if (h.isPlant && h.looksHealthy)
-          BannerBox('گیاه احتمالاً سالم است (${fa((h.healthyProbability * 100).round())}٪). اگر نشانه‌ای می‌بینی، با سؤال‌ها بررسی کن.',
+          BannerBox('خبر خوب: احتمالاً سالمه (${fa((h.healthyProbability * 100).round())}٪). اگه نشانه‌ای می‌بینی، با چند سؤال بررسیش کن.',
               Ph.checkCircle, BannerKind.neutral),
         if (h.suggestions.isNotEmpty) ...[
           const SizedBox(height: 16),
-          const SectionTitle('عکس به این‌ها شبیه است'),
+          const SectionTitle('عکس به این‌ها شبیهه'),
           const SizedBox(height: 10),
           GroupedSection(dividerInset: 16, rows: [
             for (final s in h.suggestions)
@@ -378,11 +390,11 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
           ]),
         ],
         const SizedBox(height: 16),
-        Text('تشخیص از روی عکس قطعی نیست. با چند سؤال کوتاه نتیجه را دقیق‌تر کن.', style: T.footnote.copyWith(color: g.muted)),
+        Text('تشخیص از روی عکس قطعی نیست. با چند سؤال کوتاه نتیجه رو دقیق‌تر کن.', style: T.footnote.copyWith(color: g.muted)),
         const SizedBox(height: 12),
         PrimaryButton('چند سؤال برای اطمینان', () => _go(_Step.areas), icon: Ph.listChecks),
         const SizedBox(height: 8),
-        SecondaryButton('عکس دیگر', _photoSheet),
+        SecondaryButton('عکس دیگه', _photoSheet),
       ],
     ]);
   }
@@ -416,7 +428,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
   Widget _signs(BuildContext context) {
     final g = G.of(context);
     final children = <Widget>[
-      Text('نشانه‌هایی که می‌بینی را انتخاب کن.', style: T.callout.copyWith(color: g.muted)),
+      Text('نشانه‌هایی که می‌بینی رو انتخاب کن.', style: T.callout.copyWith(color: g.muted)),
     ];
     for (final a in repo.areas.where((a) => areas.contains(a.id))) {
       children
@@ -439,11 +451,11 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
     final g = G.of(context);
     final m = mine;
     return ListView(padding: _pad(context), children: [
-      Text('هر کدام درباره‌ی گیاهت درست است را انتخاب کن (اختیاری).', style: T.callout.copyWith(color: g.muted)),
+      Text('هر کدوم که درباره‌ی گیاهت درسته رو انتخاب کن (اختیاری).', style: T.callout.copyWith(color: g.muted)),
       if (m != null && m.lastLux != null && plant != null) ...[
         const SizedBox(height: 12),
         BannerBox(
-            'آخرین نور ثبت‌شده: ${fa(m.lastLux!)} لوکس؛ این گیاه ${fa(plant!.luxTargetMin)} تا ${fa(plant!.luxTargetMax)} لوکس می‌خواهد.',
+            'آخرین نور ثبت‌شده: ${fa(m.lastLux!)} لوکس؛ این گیاه ${fa(plant!.luxTargetMin)} تا ${fa(plant!.luxTargetMax)} لوکس می‌خواد.',
             Ph.sun,
             BannerKind.neutral),
       ],
@@ -465,8 +477,8 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
     final matches = repo.diagnose(picked, photoBoost: photoBoost);
     return ListView(padding: EdgeInsets.fromLTRB(16, 8, 16, 32 + MediaQuery.of(context).padding.bottom), children: [
       if (matches.isEmpty)
-        const StateMessage(Ph.binoculars, 'تشخیص روشنی پیدا نشد',
-            'نشانه‌های دیگری را امتحان کن یا از گیاه‌پزشک بپرس.')
+        const StateMessage(Ph.binoculars, 'هنوز دلیل روشنی پیدا نکردم',
+            'نشانه‌های دیگه‌ای رو امتحان کن یا از گیاه‌پزشک بپرس.')
       else ...[
         Text('روی هر مورد بزن تا ببینی چطور مطمئن شوی و چه کار کنی.', style: T.callout.copyWith(color: g.muted)),
         const SizedBox(height: 12),
@@ -476,7 +488,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
       GroupedSection(rows: [
         ListRow(
           title: 'از گیاه‌پزشک بپرس',
-          subtitle: 'اگر مطمئن نیستی، با عکس بپرس',
+          subtitle: 'اگه مطمئن نیستی، با عکس بپرس',
           leading: const RowIcon(Ph.firstAidKit, Color(0xFFFF375F)),
           onTap: () => openDoctor(context, speciesId: plant?.id, myPlantId: widget.myPlantId),
         ),
@@ -493,7 +505,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
         ),
       ]),
       const SizedBox(height: 12),
-      Text('این تشخیص راهنماست، نه قطعی. اطلاعات از منابع ترویجی دانشگاه‌ها (UC IPM، UMN، CSU و…) گردآوری شده.',
+      Text('این تشخیص راهنماست، نه حکم قطعی. اطلاعاتش از منابع ترویجی دانشگاه‌ها (UC IPM، UMN، CSU و…) جمع شده.',
           style: T.caption.copyWith(color: g.muted)),
     ]);
   }

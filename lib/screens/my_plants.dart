@@ -67,7 +67,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
           return Padding(
             padding: EdgeInsets.fromLTRB(20, top, 20, tabBarSpace(context)),
             child: Column(children: [
-              const Align(alignment: AlignmentDirectional.centerStart, child: Text('گیاه‌های من', style: T.largeTitle)),
+              const Align(alignment: AlignmentDirectional.centerStart, child: Text('باغچه‌ی من', style: T.largeTitle)),
               const Expanded(
                 child: Center(
                   child: StateMessage(Ph.plant, 'باغچه‌ت هنوز خالیه!',
@@ -94,7 +94,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('${fa(list.length)} گیاه · ${fa(rooms.length)} اتاق',
                       style: T.footnote.copyWith(color: g.muted, fontWeight: FontWeight.w600)),
-                  const TwoWeight('من', 'گیاه‌های', boldFirst: true, size: 28),
+                  const TwoWeight('من', 'باغچه‌ی', boldFirst: true, size: 28),
                 ]),
               ),
               if (list.isNotEmpty && !App.I.extras.onTrip) ...[

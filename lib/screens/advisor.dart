@@ -306,11 +306,11 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
       ]),
       if (relaxed) ...[
         const SizedBox(height: 10),
-        BannerBox('با همه‌ی شرط‌ها گیاهی جور نشد؛ نور «سخت» یا آبیاری کوتاه‌تر رو هم راه دادم.', Ph.info, BannerKind.warning),
+        BannerBox('با همه‌ی شرط‌ها گیاهی جور نشد؛ برای همین گیاه‌هایی با نور «سخت» یا آبیاری کوتاه‌تر رو هم آوردم.', Ph.info, BannerKind.warning),
       ],
       const SizedBox(height: 14),
       if (list.isEmpty)
-        const StateMessage(Ph.plant, 'گیاهی پیدا نشد', 'جای پرنورتری رو امتحان کن یا نور رو بسنج.')
+        const StateMessage(Ph.plant, 'گیاهی پیدا نکردم', 'جای پرنورتری رو امتحان کن یا نور رو بسنج.')
       else
         for (var i = 0; i < shown.length; i++)
           StaggerIn(index: i, child: Padding(padding: const EdgeInsets.only(bottom: 12), child: _SuggestionCard(shown[i], best: i == 0, place: pl))),

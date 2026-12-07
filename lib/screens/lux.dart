@@ -437,7 +437,7 @@ class _LuxScreenState extends State<LuxScreen> {
             constraints: BoxConstraints(maxHeight: MediaQuery.of(c).size.height * 0.75),
             child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(20, 0, 20, 20), children: [
               Text('نور رو برای چی بسنجیم؟', style: T.headline),
-              if (app.myPlants.isNotEmpty) Text('گیاه‌های من', style: T.footnote.copyWith(color: LuxPalette.muted)),
+              if (app.myPlants.isNotEmpty) Text('باغچه‌ی من', style: T.footnote.copyWith(color: LuxPalette.muted)),
               for (final m in app.myPlants)
                 _subjectRow(c, m.nickname, app.plants.byId(m.speciesId), m.speciesId, () {
                   final p = app.plants.byId(m.speciesId);

@@ -26,7 +26,9 @@ class HealthResult {
 
 class HealthError implements Exception {
   final String message;
-  HealthError(this.message);
+  /// کد فنی کوتاه برای پیدا کردن علت (مثلاً HTTP 403)؛ زیر پیام خطا کوچک نشان داده می‌شود
+  final String? code;
+  HealthError(this.message, [this.code]);
 }
 
 /// تشخیص بیماری از روی عکس با Plant.id Health (kindwise).
@@ -44,7 +46,7 @@ class HealthService {
   static const _details = 'local_name,description,treatment,cause,common_names,url';
 
   static Future<HealthResult> assess(File photo, DiseaseRepository repo) async {
-    if (!available) throw HealthError('تشخیص با عکس هنوز فعال نشده.');
+    if (!available) throw HealthError('تشخیص با عکس هنوز روشن نشده.', 'NO_KEY');
     try {
       final image = base64Encode(await photo.readAsBytes());
       final body = jsonEncode({'images': [image], 'similar_images': false});
@@ -60,22 +62,29 @@ class HealthService {
                 headers: {'content-type': 'application/json', 'Api-Key': _directKey}, body: body)
             .timeout(const Duration(seconds: 60));
       }
-      if (res.statusCode == 401 || res.statusCode == 403) throw HealthError('کلید Plant.id درست نیست. در تنظیمات بررسی کن.');
-      if (res.statusCode == 402 || res.statusCode == 429) throw HealthError('اعتبار Plant.id تمام شده.');
-      if (res.statusCode == 413) throw HealthError('عکس خیلی بزرگه؛ یه عکس دیگه امتحان کن.');
-      if (res.statusCode != 200 && res.statusCode != 201) throw HealthError('سرویس تشخیص جواب نداد. کمی بعد دوباره امتحان کن.');
+      final code = 'HTTP ${res.statusCode}${_brief(res)}';
+      if (res.statusCode == 401) throw HealthError('کلید سرویس تشخیص درست نیست.', code);
+      if (res.statusCode == 403) throw HealthError('سرویس تشخیص اجازه‌ی دسترسی نداد؛ ممکنه از این شبکه در دسترس نباشه.', code);
+      if (res.statusCode == 402 || res.statusCode == 429) throw HealthError('اعتبار سرویس تشخیص تموم شده.', code);
+      if (res.statusCode == 413) throw HealthError('عکس خیلی بزرگه؛ یه عکس دیگه امتحان کن.', code);
+      if (res.statusCode != 200 && res.statusCode != 201) throw HealthError('سرویس تشخیص جواب نداد. کمی بعد دوباره امتحان کن.', code);
       return parse(jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>, repo);
     } on HealthError {
       rethrow;
-    } on SocketException {
-      throw HealthError('اینترنت وصل نیست.');
+    } on SocketException catch (e) {
+      throw HealthError('به سرویس تشخیص وصل نشدم. اینترنتت وصله؟', 'SOCKET ${e.osError?.errorCode ?? ''}');
     } on TimeoutException {
-      throw HealthError('جواب خیلی طول کشید. دوباره امتحان کن.');
-    } on http.ClientException {
-      throw HealthError('اینترنت وصل نیست.');
-    } catch (_) {
-      throw HealthError('مشکلی پیش اومد. دوباره امتحان کن.');
+      throw HealthError('جواب خیلی طول کشید. دوباره امتحان کن.', 'TIMEOUT');
+    } on http.ClientException catch (e) {
+      throw HealthError('به سرویس تشخیص وصل نشدم. اینترنتت وصله؟', 'CLIENT ${e.message.length > 60 ? e.message.substring(0, 60) : e.message}');
+    } catch (e) {
+      throw HealthError('یه مشکلی پیش اومد. دوباره امتحان کن.', e.runtimeType.toString());
     }
+  }
+
+  static String _brief(http.Response r) {
+    final b = utf8.decode(r.bodyBytes, allowMalformed: true).replaceAll(RegExp(r'\s+'), ' ').trim();
+    return b.isEmpty ? '' : ' · ${b.length > 80 ? b.substring(0, 80) : b}';
   }
 
   static double _num(Object? v) => v is num ? v.toDouble() : 0;

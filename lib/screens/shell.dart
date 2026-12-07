@@ -94,7 +94,7 @@ class _Tab {
 
 const _tabs = [
   _Tab('امروز', Ph.house, Ph.houseFill),
-  _Tab('گیاه‌ها', Ph.leaf, Ph.leafFill),
+  _Tab('باغچه', Ph.leaf, Ph.leafFill),
   _Tab('دانشنامه', Ph.bookOpenText, Ph.bookOpenTextFill),
   _Tab('نور', Ph.sunDim, Ph.sunDimFill),
 ];

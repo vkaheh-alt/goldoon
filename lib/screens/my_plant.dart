@@ -63,7 +63,7 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
         if (m == null) {
           return Scaffold(
             appBar: AppBar(),
-            body: const Center(child: StateMessage(Ph.plant, 'این گیاه حذف شده', 'از فهرست گیاه‌های من دوباره انتخاب کن.')),
+            body: const Center(child: StateMessage(Ph.plant, 'این گیاه حذف شده', 'از باغچه دوباره انتخاب کن.')),
           );
         }
         final p = App.I.plants.byId(m.speciesId);
