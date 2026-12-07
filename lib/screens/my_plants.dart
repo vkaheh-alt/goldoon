@@ -204,7 +204,7 @@ class _PlantCard extends StatelessWidget {
           Container(
             width: 72,
             height: 72,
-            decoration: ShapeDecoration(color: g.card2, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18))),
+            decoration: ShapeDecoration(color: G.card2, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18))),
             clipBehavior: Clip.antiAlias,
             child: PlantFigure(m.speciesId, file: m.photoPath, width: 72, height: 72, radius: BorderRadius.circular(18), shadow: false,
                 alignment: cut ? Alignment.bottomCenter : Alignment.center),
