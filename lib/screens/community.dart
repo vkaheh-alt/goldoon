@@ -290,7 +290,7 @@ class QuestionTile extends StatelessWidget {
               color: g.fill,
               child: url == null
                   ? Icon(Ph.chatQuestion, color: g.muted)
-                  : Image.network(url, fit: BoxFit.cover, errorBuilder: (_, _, _) => Icon(Ph.imageBroken, color: g.muted)),
+                  : Image.network(url, fit: BoxFit.cover, errorBuilder: (_, __, ___) => Icon(Ph.imageBroken, color: g.muted)),
             ),
           ),
           const SizedBox(width: 12),
@@ -1074,7 +1074,7 @@ class _QuestionCard extends StatelessWidget {
                 aspectRatio: 4 / 3,
                 child: Image.network(url, fit: BoxFit.cover,
                     loadingBuilder: (c, child, p) => p == null ? child : Container(color: g.fill),
-                    errorBuilder: (_, _, _) => Container(color: g.fill, child: Icon(Ph.imageBroken, color: g.muted))),
+                    errorBuilder: (_, __, ___) => Container(color: g.fill, child: Icon(Ph.imageBroken, color: g.muted))),
               ),
             ),
           ),
