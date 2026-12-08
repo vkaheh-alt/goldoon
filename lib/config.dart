@@ -26,7 +26,7 @@ const freeDailyQuestions = 10;
 /// خالی = ورود غیرفعال؛ اپ فقط روی گوشی کار می‌کند.
 const accountServerUrl = '';
 
-const appVersion = '0.13.0';
+const appVersion = '0.14.0';
 
 /// اسم اپ در متن‌ها (اسم نهایی که انتخاب شد فقط همین‌جا عوض می‌شود)
 const appNameFa = 'بَرگا';

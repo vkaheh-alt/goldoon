@@ -31,6 +31,8 @@ class Account extends ChangeNotifier {
   String get token => _sp.getString('acc_token') ?? '';
   String get userId => _sp.getString('acc_user') ?? '';
   String get phone => _sp.getString('acc_phone') ?? '';
+  /// اسمی که در پرسش و پاسخ نشان داده می‌شود (هیچ‌وقت شماره نشان داده نمی‌شود)
+  String get displayName => _sp.getString('acc_name') ?? '';
   bool get signedIn => token.isNotEmpty;
   int get lastBackupAt => _sp.getInt('acc_backup_at') ?? 0;
   String get _backupId => _sp.getString('acc_backup_id') ?? '';
@@ -52,7 +54,7 @@ class Account extends ChangeNotifier {
         await _clear();
         throw AccountError('ورودت منقضی شده؛ دوباره وارد شو.');
       }
-      if (res.statusCode >= 400) throw AccountError((json['message'] as String?) ?? 'خطای سرور (${res.statusCode})');
+      if (res.statusCode >= 400) throw AccountError(serverMessage(json, res.statusCode));
       return json;
     } on AccountError {
       rethrow;
@@ -67,6 +69,16 @@ class Account extends ChangeNotifier {
     }
   }
 
+  /// درخواست عمومی به سرور با توکن کاربر (برای پرسش و پاسخ)
+  Future<Map<String, dynamic>> api(String method, String path, {Object? body}) => _call(method, path, body: body);
+
+  Future<void> setDisplayName(String name) async {
+    final n = name.trim();
+    await _call('PATCH', '/api/collections/users/records/$userId', body: {'display_name': n});
+    await _sp.setString('acc_name', n);
+    notifyListeners();
+  }
+
   /// ارسال کد پیامکی
   Future<void> requestCode(String phone) => _call('POST', '/api/goldoon/otp/request', body: {'phone': phone});
 
@@ -77,6 +89,7 @@ class Account extends ChangeNotifier {
     await _sp.setString('acc_token', (r['token'] as String?) ?? '');
     await _sp.setString('acc_user', (rec['id'] as String?) ?? '');
     await _sp.setString('acc_phone', (rec['phone'] as String?) ?? phone);
+    await _sp.setString('acc_name', (rec['display_name'] as String?) ?? '');
     await _sp.remove('acc_backup_id');
     notifyListeners();
     return fetchBackup();
@@ -146,11 +159,25 @@ class Account extends ChangeNotifier {
   }
 
   Future<void> _clear() async {
-    for (final k in ['acc_token', 'acc_user', 'acc_phone', 'acc_backup_id', 'acc_backup_at']) {
+    for (final k in ['acc_token', 'acc_user', 'acc_phone', 'acc_name', 'acc_backup_id', 'acc_backup_at']) {
       await _sp.remove(k);
     }
     notifyListeners();
   }
+}
+
+/// پیام خطای PocketBase: اول پیام فیلدها، بعد پیام کلی
+String serverMessage(Map<String, dynamic> json, int status) {
+  final data = json['data'];
+  if (data is Map) {
+    for (final v in data.values) {
+      if (v is Map && v['code'] == 'validation_length_out_of_range') return 'متن خیلی کوتاه یا خیلی بلنده.';
+      if (v is Map && v['message'] is String) return v['message'] as String;
+    }
+  }
+  final m = json['message'];
+  if (m is String && m.isNotEmpty && !m.startsWith('Failed') && !m.startsWith('Something')) return m;
+  return 'خطای سرور ($status)';
 }
 
 class RemoteBackup {

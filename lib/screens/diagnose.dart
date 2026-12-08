@@ -484,6 +484,20 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
         const SizedBox(height: 12),
         for (final m in matches) ...[_MatchCard(m), const SizedBox(height: 10)],
       ],
+      // وقتی مطمئن نیستیم، پرسیدن از کسایی که همین گیاه رو دارن
+      if (matches.isEmpty || matches.first.score < 6) ...[
+        const SizedBox(height: 4),
+        _AskCard(
+          onTap: () => openAskCommunity(
+            context,
+            myPlantId: widget.myPlantId,
+            speciesId: plant?.id,
+            diagnosis: matches.isEmpty ? 'دلیل روشنی پیدا نشد' : '${matches.first.problem.nameFa} (${matches.first.likelihoodFa})',
+            text: [for (final s in [...repo.signs, ...repo.conditions]) if (picked.contains(s.id)) s.fa].join('، '),
+            photoPath: photo?.path,
+          ),
+        ),
+      ],
       const SizedBox(height: 12),
       GroupedSection(rows: [
         ListRow(
@@ -670,6 +684,53 @@ class _ModeCard extends StatelessWidget {
           ForwardChevron(color: g.muted),
         ]),
       ),
+    );
+  }
+}
+
+/// «از باغچه‌دارها بپرس» زیر نتیجه‌ی نامطمئن
+class _AskCard extends StatelessWidget {
+  final VoidCallback onTap;
+  const _AskCard({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final g = G.of(context);
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: ShapeDecoration(color: g.tint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(26))),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Container(
+            width: 42,
+            height: 42,
+            decoration: ShapeDecoration(color: const Color(0x1FFFFFFF), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
+            child: const Icon(Ph.users, color: Color(0xFF95D5B2), size: 22),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('از باغچه‌دارها بپرس', style: T.headline.copyWith(color: Colors.white)),
+              Text('کسایی که همین گیاه رو نگه داشتن کمکت می‌کنن', style: T.caption.copyWith(color: Colors.white70)),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 10),
+        Text('عکس و اطلاعات گیاهت خودش ضمیمه می‌شه؛ لازم نیست از اول توضیح بدی.',
+            style: T.footnote.copyWith(color: Colors.white70, height: 1.8)),
+        const SizedBox(height: 12),
+        Pressable(
+          label: 'بپرس',
+          scale: 0.97,
+          onTap: onTap,
+          child: Container(
+            height: 50,
+            alignment: Alignment.center,
+            decoration: const ShapeDecoration(color: Colors.white, shape: StadiumBorder()),
+            child: Text('بپرس', style: T.callout.copyWith(color: g.tint, fontWeight: FontWeight.w800)),
+          ),
+        ),
+      ]),
     );
   }
 }

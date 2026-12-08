@@ -6,6 +6,7 @@ import '../routes.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'check_all.dart';
+import 'community.dart';
 import 'home.dart';
 import 'library.dart';
 import 'lux.dart';
@@ -76,6 +77,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                 const MyPlantsScreen(),
                 const LibraryScreen(),
                 LuxScreen(fromTab: true, active: i == 3),
+                const CommunityScreen(),
               ]),
             ),
             Positioned(left: 0, right: 0, bottom: 0, child: FloatingTabBar(index: i)),
@@ -97,6 +99,7 @@ const _tabs = [
   _Tab('باغچه', Ph.leaf, Ph.leafFill),
   _Tab('دانشنامه', Ph.bookOpenText, Ph.bookOpenTextFill),
   _Tab('نور', Ph.sunDim, Ph.sunDimFill),
+  _Tab('جامعه', Ph.users, Ph.users),
 ];
 
 /// تب‌بار شناور طراحی ۳: کپسول سفید با سایه‌ی نرم؛ تب فعال یک قرص زیتونی کم‌رنگ است که نامش با حرکت فنری باز می‌شود؛
@@ -124,7 +127,7 @@ class FloatingTabBar extends StatelessWidget {
             duration: Motion.d(context, Motion.medium),
             curve: Motion.spring,
             height: 44,
-            padding: EdgeInsets.symmetric(horizontal: on ? 12 : 11),
+            padding: EdgeInsets.symmetric(horizontal: on ? 10 : 8),
             decoration: ShapeDecoration(color: on ? const Color(0x292D6A4F) : Colors.transparent, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(on ? _tabs[t].iconOn : _tabs[t].icon, size: 22, color: on ? g.tint : G.faint),
@@ -165,6 +168,7 @@ class FloatingTabBar extends StatelessWidget {
             onTap: () => openScan(context),
             child: const Icon(Ph.scan, color: Colors.white, size: 25),
           ),
+          tab(4),
           tab(2),
           tab(3),
         ]),

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../account.dart';
+import '../community.dart';
 import '../config.dart';
 import '../health.dart';
 import '../identify.dart';
@@ -118,6 +119,7 @@ class App extends ChangeNotifier {
     await diseases.load();
     HealthService.testKey = prefs.plantIdKey;
     await Account.I.init(prefs.sp);
+    await Community.I.init(prefs.sp);
     Account.I.exportData = _export;
     Account.I.importData = _import;
     await db.open();

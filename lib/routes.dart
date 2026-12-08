@@ -4,6 +4,7 @@ import 'screens/account.dart';
 import 'screens/add_plant.dart';
 import 'screens/advisor.dart';
 import 'screens/calibration.dart';
+import 'screens/community.dart';
 import 'screens/care_more.dart';
 import 'screens/diagnose.dart';
 import 'screens/doctor.dart';
@@ -45,3 +46,9 @@ Future<void> openTrip(BuildContext c) => _go(c, const TripScreen());
 Future<void> openPropagate(BuildContext c, String speciesId, {String? parentName}) =>
     _go(c, PropagateScreen(speciesId: speciesId, parentName: parentName));
 Future<void> openAsk(BuildContext c, {int? myPlantId}) => _go(c, AskScreen(myPlantId: myPlantId));
+
+// پرسش و پاسخ
+Future<void> openAskCommunity(BuildContext c, {int? myPlantId, String? speciesId, String? diagnosis, String? text, String? photoPath}) =>
+    _go(c, AskCommunityScreen(myPlantId: myPlantId, speciesId: speciesId, diagnosis: diagnosis, text: text, photoPath: photoPath));
+Future<void> openQuestion(BuildContext c, String id) => _go(c, QuestionScreen(id: id));
+Future<void> openFaq(BuildContext c, String id) => _go(c, FaqScreen(id: id));

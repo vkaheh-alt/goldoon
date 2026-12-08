@@ -8,7 +8,7 @@ from fontTools.svgLib.path import parse_path
 ICO='/tmp/claude-0/-home-claude/5cb3da4c-eb55-5ede-9269-db40c7408af4/scratchpad/iconoir/package/icons'
 R='/home/claude/rebuild/goldoon_flutter'
 # Ph member -> (iconoir name, style) ; None = keep Phosphor
-M={'plus':('plus','r'),'check':('check','r'),'sunFill':('sun-light','r'),'dropFill':('droplet','s'),'cameraFill':('camera','s'),'x':('xmark','r'),
+M={'users':('community','r'),'thumbsUp':('thumbs-up','r'),'flag':('triangle-flag','r'),'send':('send','r'),'sealCheck':('badge-check','r'),'chatQuestion':('chat-bubble-question','r'),'plus':('plus','r'),'check':('check','r'),'sunFill':('sun-light','r'),'dropFill':('droplet','s'),'cameraFill':('camera','s'),'x':('xmark','r'),
 'slidersHorizontal':('settings','r'),'firstAidKit':('healthcare','r'),'sun':('sun-light','r'),'plant':('leaf','r'),'minus':('minus','r'),
 'bandaids':('microscope','r'),'leafFill':('leaf','r'),'scan':('scanning','r'),'magnifyingGlass':('search','r'),'flask':('flask','r'),'camera':('camera','r'),
 'bookOpenTextFill':('open-book','r'),'suitcaseRolling':('suitcase','r'),'info':('info-circle','r'),'houseFill':('home','r'),'warningCircle':('warning-circle','r'),

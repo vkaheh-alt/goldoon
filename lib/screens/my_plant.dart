@@ -228,6 +228,12 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                       onTap: () => openAsk(context, myPlantId: m.id),
                     ),
                     ListRow(
+                      title: 'از باغچه‌دارها بپرس',
+                      subtitle: 'با عکس؛ اطلاعات ${m.nickname} خودش ضمیمه می‌شه',
+                      leading: const RowIcon(Ph.users, Color(0xFF2D6A4F)),
+                      onTap: () => openAskCommunity(context, myPlantId: m.id),
+                    ),
+                    ListRow(
                       title: 'گیاهم مریضه',
                       subtitle: 'تشخیص با عکس یا چند سؤال، همراه درمان',
                       leading: const RowIcon(Ph.bandaids, Color(0xFFB07B2C)),
