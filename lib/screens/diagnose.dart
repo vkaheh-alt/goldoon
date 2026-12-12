@@ -11,6 +11,7 @@ import '../data/plant.dart';
 import '../health.dart';
 import '../routes.dart';
 import '../ui/leaf.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -597,7 +598,6 @@ class _CheckTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final g = G.of(context);
     return Semantics(
       selected: selected,
       child: Pressable(
@@ -608,25 +608,15 @@ class _CheckTile extends StatelessWidget {
           curve: Motion.out,
           constraints: const BoxConstraints(minHeight: 104),
           padding: const EdgeInsets.all(14),
-          decoration: ShapeDecoration(color: selected ? g.tint.withOpacity(0.08) : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24), side: BorderSide(color: selected ? g.tint : g.line, width: selected ? 1.5 : 1)), shadows: selected ? [BoxShadow(color: g.tint.withOpacity(0.3), blurRadius: 24, spreadRadius: -8)] : const []),
+          decoration: ShapeDecoration(color: K.card, shape: kShape(20, side: selected ? K.primary : K.border, width: selected ? 2 : 1)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Row(children: [
-              AnimatedContainer(
-                duration: Motion.d(context, Motion.fast),
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: selected ? g.tint : Colors.transparent,
-                  border: Border.all(color: selected ? g.tint : const Color(0xFFD5D5D0), width: 1.5),
-                ),
-                child: selected ? Icon(Ph.check, size: 18, color: g.onTint) : null,
-              ),
+              KRadio(selected, check: true),
               const Spacer(),
-              if (icon != null) Icon(icon, size: 22, color: selected ? g.tint : g.muted),
+              if (icon != null) KGlyph(icon!, tone: selected ? Tone.leaf : Tone.neutral, size: 36),
             ]),
             const SizedBox(height: 10),
-            Text(text, style: T.footnote.copyWith(fontSize: 14, fontWeight: FontWeight.w700, color: g.ink, height: 1.5)),
+            Text(text, style: KT.sb),
           ]),
         ),
       ),
@@ -647,26 +637,25 @@ class _ModeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final g = G.of(context);
-    final r = leafRadius(40, 16, flip: flip);
     return Pressable(
       onTap: onTap,
       scale: 0.97,
       label: title,
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: r, side: BorderSide(color: muted ? g.line : g.tint.withOpacity(0.45))), shadows: muted ? const [] : [BoxShadow(color: g.tint.withOpacity(0.18), blurRadius: 30, spreadRadius: -12)]),
+        decoration: ShapeDecoration(color: K.card, shape: kShape(22, side: K.border)),
         child: Row(children: [
           Container(
-            width: 58,
-            height: 58,
-            decoration: ShapeDecoration(color: muted ? g.fill : g.tint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20))),
-            child: Icon(icon, size: 28, color: muted ? g.muted : g.onTint),
+            width: 52,
+            height: 52,
+            decoration: ShapeDecoration(color: muted ? K.muted : K.primary, shape: kShape(16)),
+            child: Icon(icon, size: 26, color: muted ? K.mutedFg : K.onPrimary),
           ),
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Text(title, style: T.headline.copyWith(fontSize: 18, fontWeight: FontWeight.w800, color: muted ? g.muted : g.ink)),
+                Flexible(child: Text(title, style: KT.pb.copyWith(color: muted ? K.mutedFg : K.fg))),
                 if (tag != null) ...[
                   const SizedBox(width: 8),
                   Container(
