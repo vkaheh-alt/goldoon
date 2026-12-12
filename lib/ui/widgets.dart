@@ -6,8 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/app.dart';
 import '../data/plant.dart';
-import 'illus.dart';
 import 'ph.dart';
+import 'kit.dart';
 import 'theme.dart';
 
 /*
@@ -82,17 +82,13 @@ class SectionTitle extends StatelessWidget {
   const SectionTitle(this.title, {super.key, this.action, this.onAction});
 
   @override
-  Widget build(BuildContext context) {
-    final g = G.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(children: [
-        Expanded(child: Text(title, style: T.title2)),
-        if (action != null)
-          TextButton(onPressed: onAction, child: Text(action!, style: T.callout.copyWith(color: g.tint, fontWeight: FontWeight.w600))),
-      ]),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: Row(children: [
+          Expanded(child: Text(title, style: KT.pb)),
+          if (action != null) GestureDetector(onTap: onAction, child: Text(action!, style: KT.xm.copyWith(color: K.leaf))),
+        ]),
+      );
 }
 
 /// یک بخش سفید که ردیف‌ها را با جداکننده کنار هم می‌گذارد
@@ -104,20 +100,17 @@ class GroupedSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final g = G.of(context);
     final items = <Widget>[];
     for (var i = 0; i < rows.length; i++) {
       items.add(rows[i]);
       if (i < rows.length - 1) {
-        items.add(Padding(
-          padding: EdgeInsetsDirectional.only(start: dividerInset),
-          child: Container(height: 0.5, color: g.line),
-        ));
+        items.add(Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Container(height: 1, color: K.border)));
       }
     }
-    return ClipRSuperellipse(
-      borderRadius: sectionRadius,
-      child: Material(color: color ?? g.card, child: Column(children: items)),
+    return Container(
+      decoration: ShapeDecoration(color: color ?? K.card, shape: kShape(22, side: color == null ? K.border : null)),
+      clipBehavior: Clip.antiAlias,
+      child: Material(color: Colors.transparent, child: Column(children: items)),
     );
   }
 }
@@ -129,25 +122,12 @@ class RowIcon extends StatelessWidget {
   const RowIcon(this.icon, this.bg, {super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final ill = Ill.forRow[icon];
-    if (ill != null) {
-      // تصویر سه‌بعدی روی کاشی روشن
-      return Container(
-        width: 42,
-        height: 42,
-        padding: const EdgeInsets.all(6),
-        decoration: ShapeDecoration(color: bg.withOpacity(0.10), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
-        child: Illus(ill, size: 30),
+  Widget build(BuildContext context) => Container(
+        width: 40,
+        height: 40,
+        decoration: ShapeDecoration(color: bg.withOpacity(0.13), shape: kShape(12)),
+        child: Icon(icon, size: 20, color: Color.lerp(bg, Colors.black, 0.3)),
       );
-    }
-    return Container(
-      width: 42,
-      height: 42,
-      decoration: ShapeDecoration(color: bg.withOpacity(0.13), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
-      child: Icon(icon, size: 21, color: Color.lerp(bg, Colors.black, 0.32)),
-    );
-  }
 }
 
 /// ردیف استاندارد: leading + عنوان/زیرعنوان + مقدار یا trailing (شِورون اگر قابل لمس است)
@@ -184,9 +164,9 @@ class ListRow extends StatelessWidget {
             if (leading != null) ...[leading!, const SizedBox(width: 12)],
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                Text(title, style: T.bodyMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(title, style: KT.sb, maxLines: 2, overflow: TextOverflow.ellipsis),
                 if (subtitle != null)
-                  Text(subtitle!, style: T.footnote.copyWith(color: g.muted), maxLines: 2, overflow: TextOverflow.ellipsis),
+                  Text(subtitle!, style: KT.x.copyWith(color: K.mutedFg), maxLines: 2, overflow: TextOverflow.ellipsis),
               ]),
             ),
             // مقدار و فلش به لبه‌ی انتهایی (چپ) می‌چسبند؛ عنوان بقیه‌ی جا را می‌گیرد
@@ -195,7 +175,7 @@ class ListRow extends StatelessWidget {
               ConstrainedBox(
                 constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.36),
                 child: Text(value!,
-                    style: T.callout.copyWith(color: valueColor ?? g.muted),
+                    style: KT.s.copyWith(color: valueColor ?? K.mutedFg),
                     textAlign: TextAlign.end,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
@@ -220,21 +200,7 @@ class RowCapsule extends StatelessWidget {
   const RowCapsule(this.text, this.onTap, {super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final g = G.of(context);
-    return Material(
-      color: g.fill,
-      shape: const StadiumBorder(),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-          child: Text(text, style: T.callout.copyWith(color: g.tint, fontWeight: FontWeight.w600, height: 1.3)),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => KButton(text, onTap, variant: KVariant.secondary, size: KSize.sm, expand: false);
 }
 
 class Tag extends StatelessWidget {
@@ -244,9 +210,9 @@ class Tag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-        decoration: ShapeDecoration(color: bg, shape: StadiumBorder()),
-        child: Text(text, style: T.caption.copyWith(color: fg, fontWeight: FontWeight.w600)),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: ShapeDecoration(color: bg, shape: const StadiumBorder()),
+        child: Text(text, style: KT.xb.copyWith(color: fg, height: 1.3)),
       );
 }
 
@@ -338,19 +304,18 @@ class BannerBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final g = G.of(context);
     final (bg, fg) = switch (kind) {
-      BannerKind.neutral => (g.fill, g.ink),
-      BannerKind.warning => (g.warnBg, g.warnFg),
-      BannerKind.danger => (g.dangerBg, g.dangerFg),
+      BannerKind.neutral => (K.muted, K.fgAlt),
+      BannerKind.warning => (K.sunSubtle, K.sun),
+      BannerKind.danger => (K.claySubtle, K.clay),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: ShapeDecoration(color: bg, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18))),
+      decoration: ShapeDecoration(color: bg, shape: kShape(16)),
       child: Row(children: [
         Icon(icon, size: 18, color: fg),
         const SizedBox(width: 10),
-        Expanded(child: Text(text, style: T.footnote.copyWith(color: fg))),
+        Expanded(child: Text(text, style: KT.x.copyWith(color: fg, height: 1.6))),
         if (action != null)
           TextButton(onPressed: onAction, child: Text(action!, style: T.footnote.copyWith(color: fg, fontWeight: FontWeight.w700))),
       ]),
@@ -365,32 +330,16 @@ class StateMessage extends StatelessWidget {
   const StateMessage(this.icon, this.title, this.body, {super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final g = G.of(context);
-    final ill = Ill.forState[icon];
-    return Column(mainAxisSize: MainAxisSize.min, children: [
-      if (ill != null)
-        Illus(ill, size: 130, float: true)
-      else
-      Container(
-        width: 120,
-        height: 120,
-        decoration: BoxDecoration(
-          color: g.mint,
-          shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: g.tint.withOpacity(0.18), blurRadius: 40)],
+  Widget build(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, children: [
+        KGlyph(icon, tone: Tone.leaf, size: 88),
+        const SizedBox(height: 16),
+        Text(title, style: KT.h2, textAlign: TextAlign.center),
+        const SizedBox(height: 6),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Text(body, style: KT.s.copyWith(color: K.mutedFg), textAlign: TextAlign.center),
         ),
-        child: Icon(icon, size: 56, color: g.tint),
-      ),
-      const SizedBox(height: 16),
-      Text(title, style: T.title2, textAlign: TextAlign.center),
-      const SizedBox(height: 6),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Text(body, style: T.callout.copyWith(color: g.muted), textAlign: TextAlign.center),
-      ),
-    ]);
-  }
+      ]);
 }
 
 /// دکمه‌ی اصلی تمام‌عرض (برای صفحه‌هایی که نوار شیشه‌ای ندارند)
@@ -513,7 +462,7 @@ class _TactileState extends State<Tactile> {
   }
 }
 
-/// دکمه‌ی اصلی: زیتونی با متن سفید
+/// دکمه‌ی اصلی (کیت بَرگا)
 class PrimaryButton extends StatelessWidget {
   final String text;
   final VoidCallback? onTap;
@@ -522,34 +471,10 @@ class PrimaryButton extends StatelessWidget {
   const PrimaryButton(this.text, this.onTap, {super.key, this.icon, this.loading = false});
 
   @override
-  Widget build(BuildContext context) {
-    final g = G.of(context);
-    final enabled = onTap != null && !loading;
-    final fg = enabled ? Seed.core : g.muted;
-    return Tactile(
-      onTap: enabled ? onTap : null,
-      width: double.infinity,
-      haptic: TapFeel.medium,
-      label: text,
-      child: loading
-          ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
-          : Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                if (icon != null) ...[Icon(icon, size: 22, color: fg), const SizedBox(width: 10)],
-                Flexible(
-                  child: Text(text,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: T.headline.copyWith(height: 1.2, color: fg, fontWeight: FontWeight.w700)),
-                ),
-              ]),
-            ),
-    );
-  }
+  Widget build(BuildContext context) => KButton(text, onTap, icon: icon, loading: loading);
 }
 
-/// دکمه‌ی دوم: سفید با خط دور نازک (روی زمینه و روی برگه هر دو دیده می‌شود)
+/// دکمه‌ی دوم (کیت بَرگا: حاشیه‌دار)
 class SecondaryButton extends StatelessWidget {
   final String text;
   final VoidCallback? onTap;
@@ -557,31 +482,10 @@ class SecondaryButton extends StatelessWidget {
   const SecondaryButton(this.text, this.onTap, {super.key, this.icon});
 
   @override
-  Widget build(BuildContext context) {
-    final g = G.of(context);
-    return Tactile(
-      onTap: onTap,
-      height: 56,
-      radius: BorderRadius.circular(20),
-      width: double.infinity,
-      face: Colors.white,
-      border: Border.all(color: const Color(0xFFE9E4DA)),
-      glow: false,
-      label: text,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (icon != null) ...[Icon(icon, size: 20, color: g.tint), const SizedBox(width: 8)],
-          Flexible(
-            child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: T.headline.copyWith(height: 1.2, color: g.ink, fontSize: 15, fontWeight: FontWeight.w700)),
-          ),
-        ]),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => KButton(text, onTap, icon: icon, variant: KVariant.outline);
 }
 
-/// دکمه‌ی گرد پرشده (مثل تنظیمات در سربرگ)
+/// دکمه‌ی گرد سربرگ
 class FillIconButton extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -589,24 +493,7 @@ class FillIconButton extends StatelessWidget {
   const FillIconButton(this.icon, this.label, this.onTap, {super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final g = G.of(context);
-    return Pressable(
-      onTap: onTap,
-      label: label,
-      scale: 0.9,
-      child: Container(
-        width: 46,
-        height: 46,
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.white,
-          boxShadow: [BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 6), spreadRadius: -8)],
-        ),
-        child: Icon(icon, size: 22, color: g.ink),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => KIconButton(icon, label, onTap, variant: KVariant.outline);
 }
 
 /// پیام کوتاه پایین صفحه، با دکمه‌ی اختیاری (مثلاً «برگرداندن»)
@@ -630,42 +517,52 @@ void showToast(BuildContext context, String text, {String? action, VoidCallback?
   m.hideCurrentSnackBar();
   m.showSnackBar(SnackBar(
     content: Row(children: [
-      const Icon(Ph.checkCircleFill, size: 20, color: Color(0xFF95D5B2)),
+      const Icon(Ph.checkCircleFill, size: 20, color: K.leafBright),
       const SizedBox(width: 10),
-      Expanded(child: Text(text, style: T.callout.copyWith(color: Colors.white, height: 1.4))),
+      Expanded(child: Text(text, style: KT.sm.copyWith(color: K.onPrimary, height: 1.4))),
     ]),
     duration: const Duration(seconds: 4),
     // پیام‌های دکمه‌دار در فلاتر جدید به‌طور پیش‌فرض ماندگارند؛ این‌جا باید خودش برود
     persist: false,
     margin: EdgeInsets.fromLTRB(16, 0, 16, margin),
     padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 4, 6),
-    backgroundColor: const Color(0xFF1B1B1B),
+    backgroundColor: K.night,
     elevation: 0,
     shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22)),
     dismissDirection: DismissDirection.down,
     showCloseIcon: true,
     closeIconColor: const Color(0xFFBDBDB8),
-    action: action == null ? null : SnackBarAction(label: action, textColor: const Color(0xFF95D5B2), onPressed: onAction ?? () {}),
+    action: action == null ? null : SnackBarAction(label: action, textColor: K.leafBright, onPressed: onAction ?? () {}),
   ));
 }
 
 Future<bool> confirmDialog(BuildContext context, String title, String body, String confirm, {bool destructive = false}) async {
-  final g = G.of(context);
   final r = await showDialog<bool>(
     context: context,
-    builder: (c) => AlertDialog(
-      backgroundColor: g.card,
-      shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(28)),
-      title: Text(title, style: T.headline),
-      content: Text(body, style: T.callout.copyWith(color: g.muted)),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: Text('انصراف', style: TextStyle(color: g.ink))),
-        FilledButton(
-          onPressed: () => Navigator.pop(c, true),
-          style: FilledButton.styleFrom(backgroundColor: destructive ? g.dangerFg : g.tint, foregroundColor: Colors.white),
-          child: Text(confirm),
+    barrierColor: const Color(0x8C0F2A1F),
+    builder: (c) => Directionality(
+      textDirection: TextDirection.rtl,
+      child: Dialog(
+        backgroundColor: K.card,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24),
+        shape: kShape(28),
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            KGlyph(destructive ? Ph.warning : Ph.question, tone: destructive ? Tone.clay : Tone.leaf, size: 48),
+            const SizedBox(height: 14),
+            Text(title, style: KT.h3.copyWith(fontWeight: FontWeight.w800)),
+            const SizedBox(height: 6),
+            Text(body, style: KT.s.copyWith(color: K.mutedFg)),
+            const SizedBox(height: 20),
+            Row(children: [
+              Expanded(child: KButton('انصراف', () => Navigator.pop(c, false), variant: KVariant.outline, size: KSize.lg)),
+              const SizedBox(width: 8),
+              Expanded(child: KButton(confirm, () => Navigator.pop(c, true), variant: destructive ? KVariant.destructive : KVariant.primary, size: KSize.lg)),
+            ]),
+          ]),
         ),
-      ],
+      ),
     ),
   );
   return r ?? false;
