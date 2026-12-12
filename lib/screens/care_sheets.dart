@@ -11,6 +11,7 @@ import '../data/db.dart';
 import '../data/plant.dart';
 import '../data/season_tips.dart';
 import '../data/watering.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -36,12 +37,12 @@ Future<void> waterTap(BuildContext context, MyPlant m) async {
 
 /// برگه‌ی پایین با ظاهر یکسان (دستگیره، پس‌زمینه‌ی کارت، راست‌چین)
 Future<T?> _sheet<T>(BuildContext context, Widget Function(BuildContext c, StateSetter set) build) {
-  final g = G.of(context);
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    backgroundColor: g.card,
+    backgroundColor: K.bg,
+    barrierColor: const Color(0x8C0F2A1F),
     shape: const RoundedSuperellipseBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
     builder: (c) => Directionality(
       textDirection: TextDirection.rtl,
@@ -129,15 +130,13 @@ class _SoilPanelState extends State<SoilPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final g = G.of(context);
     final m = widget.m;
     final plant = App.I.plants.byId(m.speciesId);
     final copy = soilCopy(plant);
     final wc = plant?.waterClass ?? 'CUSTOM';
     final cur = s;
-    final word = switch (cur) { Soil.dry => 'خشکه', Soil.damp => copy.damp, Soil.wet => copy.wet, null => 'چطوره؟' };
     var after = '';
-    var learn = 'لغزنده رو بکش یا روی یکی از سه حالت بزن.';
+    var learn = '';
     if (cur != null) {
       final r = App.I.previewSoil(m, cur);
       final change = r.changed ? 'فاصله‌ی آبیاری از ${fa(r.before)} به ${fa(r.after)} روز می‌رسه.' : '';
@@ -152,93 +151,60 @@ class _SoilPanelState extends State<SoilPanel> {
         learn = 'هنوز زوده، آب نده. ${change.isEmpty ? '' : '$change '}$again دوباره می‌پرسم.';
       }
     }
-    final cta = pouring ? 'آب خورد' : cur == Soil.dry ? 'آب دادم' : cur == null ? 'یه حالت رو انتخاب کن' : 'باشه، بعداً بپرس';
-    final ctaColor = cur == Soil.dry ? G.water : g.tint;
-    final base = T.thin.copyWith(fontSize: 24, color: g.ink, height: 1.4);
+    final cta = pouring ? 'آب خورد' : cur == Soil.dry ? 'ثبت آب‌دادن' : cur == null ? 'یه حالت رو انتخاب کن' : 'باشه، بعداً بپرس';
+    final dampAgain = _daysFa(askAgainDays(wc, Soil.damp));
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       if (widget.showFigure)
-        SizedBox(
-          height: 150,
-          child: Stack(alignment: Alignment.bottomCenter, clipBehavior: Clip.none, children: [
-            AnimatedScale(
-              scale: pouring ? 1.05 : 1,
-              duration: Motion.d(context, Motion.slow),
-              curve: Motion.spring,
-              child: SizedBox(width: 130, height: 150, child: PlantFigure(m.speciesId, file: m.photoPath, radius: BorderRadius.circular(24))),
-            ),
-            Positioned(top: -6, child: DropsRain(active: pouring, width: 120, height: 130)),
-          ]),
+        Center(
+          child: SizedBox(
+            height: 120,
+            width: 120,
+            child: Stack(alignment: Alignment.bottomCenter, clipBehavior: Clip.none, children: [
+              AnimatedScale(
+                scale: pouring ? 1.05 : 1,
+                duration: Motion.d(context, Motion.slow),
+                curve: Motion.spring,
+                child: PopOutPlant(m.speciesId, file: m.photoPath, size: 96, tile: K.waterSubtle),
+              ),
+              Positioned(top: -10, child: DropsRain(active: pouring, width: 110, height: 120)),
+            ]),
+          ),
         ),
-      if (widget.showFigure) const SizedBox(height: 12),
-      Text.rich(
-        TextSpan(style: base, children: [
-          const TextSpan(text: 'خاک '),
-          TextSpan(text: m.nickname, style: base.copyWith(fontWeight: FontWeight.w800)),
-          const TextSpan(text: ' رو لمس کن'),
-        ]),
-      ),
-      const SizedBox(height: 2),
-      Text('${copy.q} ${soilHint(plant)}', style: T.footnote.copyWith(color: g.muted, height: 1.8)),
+      if (widget.showFigure) const SizedBox(height: 10),
+      Text('اول خاک ${m.nickname} رو لمس کن', style: KT.h2),
+      const SizedBox(height: 4),
+      Text('${copy.q} ${soilHint(plant)}', style: KT.s.copyWith(color: K.mutedFg)),
       Align(
         alignment: AlignmentDirectional.centerStart,
         child: TextButton(
           onPressed: () => showHowToCheck(context),
-          style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 40)),
-          child: Text('چطوری چک کنم؟', style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w700)),
+          style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(44, 36)),
+          child: Text('چطوری چک کنم؟', style: KT.sb.copyWith(color: K.leaf)),
         ),
       ),
-      Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Expanded(
-          child: AnimatedSwitcher(
-            duration: Motion.d(context, Motion.medium),
-            transitionBuilder: (c, a) => FadeTransition(
-              opacity: a,
-              child: SlideTransition(position: Tween(begin: const Offset(0, 0.25), end: Offset.zero).animate(a), child: c),
-            ),
-            layoutBuilder: (cur, prev) => Stack(alignment: AlignmentDirectional.centerStart, children: [...prev, if (cur != null) cur]),
-            child: Text(pouring ? 'آب خورد' : word,
-                key: ValueKey('$word$pouring'),
-                style: T.number.copyWith(fontSize: 46, height: 1.2, color: pouring ? G.water : SoilSlider.colorOf(cur))),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: Text(after, style: T.footnote.copyWith(color: g.muted, fontWeight: FontWeight.w700)),
-        ),
-      ]),
-      const SizedBox(height: 10),
-      SoilSlider(
-        value: cur,
-        labels: [copy.wet, copy.damp, 'خشکه'],
-        onChanged: pouring ? (_) {} : (v) => setState(() => s = v),
-      ),
-      const SizedBox(height: 10),
+      for (final (v, title, sub, icon, tone) in [
+        (Soil.dry, 'خشکه', 'آب بده؛ تا آب از زیر گلدون بزنه بیرون', Ph.dropFill, Tone.water),
+        (Soil.damp, copy.damp, '$dampAgain دوباره چک کن', Ph.clock, Tone.sun),
+        (Soil.wet, copy.wet, 'آب نده؛ زهکشی گلدون رو چک کن', Ph.warningCircle, Tone.clay),
+      ]) ...[
+        KOption(title: title, subtitle: sub, icon: icon, tone: tone, selected: cur == v, onTap: pouring ? () {} : () => setState(() => s = v)),
+        const SizedBox(height: 10),
+      ],
       AnimatedSize(
         duration: Motion.d(context, Motion.medium),
         curve: Motion.out,
         alignment: Alignment.topCenter,
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          decoration: ShapeDecoration(color: const Color(0xFFF8F6F1), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(16))),
-          child: Text(learn, style: T.footnote.copyWith(color: const Color(0xFF4D4D49), height: 1.8)),
-        ),
+        child: cur == null
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: KNote('$learn${after.isEmpty ? '' : ' · $after'}', icon: cur == Soil.dry ? Ph.dropFill : Ph.info, tone: cur == Soil.dry ? Tone.water : Tone.neutral),
+              ),
       ),
-      const SizedBox(height: 14),
-      Tactile(
-        onTap: cur == null ? null : _confirm,
-        width: double.infinity,
-        face: ctaColor,
-        haptic: TapFeel.light,
-        label: cta,
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (cur == Soil.dry) ...[const Icon(Ph.dropFill, size: 20, color: Colors.white), const SizedBox(width: 8)],
-          Text(cta, style: T.headline.copyWith(color: cur == null ? g.muted : Colors.white, fontWeight: FontWeight.w700, height: 1.2)),
-        ]),
-      ),
+      KButton(cta, cur == null ? null : _confirm, icon: cur == Soil.dry ? Ph.dropFill : null),
       if (widget.onLater != null)
-        TextButton(onPressed: pouring ? null : widget.onLater, child: Text(widget.laterText, style: T.callout.copyWith(color: g.muted))),
+        TextButton(onPressed: pouring ? null : widget.onLater, child: Text(widget.laterText, style: KT.sm.copyWith(color: K.mutedFg))),
     ]);
   }
 }
@@ -321,12 +287,7 @@ Future<int?> pickPastDay(BuildContext context, {required int earliest, required 
       const SizedBox(height: 12),
       Wrap(spacing: 8, runSpacing: 8, children: [
         for (var d = 0; d <= maxBack && d <= 4; d++)
-          ChoiceChip(
-            label: Text(label(d)),
-            selected: day == d,
-            onSelected: (_) => set(() => day = d),
-            materialTapTargetSize: MaterialTapTargetSize.padded,
-          ),
+          KChip(label(d), selected: day == d, onTap: () => set(() => day = d)),
       ]),
       if (maxBack > 4) ...[
         const SizedBox(height: 14),
