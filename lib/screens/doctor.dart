@@ -243,7 +243,7 @@ class _Bubble extends StatelessWidget {
         margin: const EdgeInsets.symmetric(vertical: 5),
         constraints: BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.8),
         padding: const EdgeInsets.all(12),
-        decoration: ShapeDecoration(color: user ? g.tint : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadiusDirectional.only(
+        decoration: ShapeDecoration(color: user ? g.tint : g.card, shape: RoundedSuperellipseBorder(side: user ? BorderSide.none : BorderSide(color: g.line), borderRadius: BorderRadiusDirectional.only(
             topStart: const Radius.circular(20),
             topEnd: const Radius.circular(20),
             bottomStart: Radius.circular(user ? 6 : 20),

@@ -31,7 +31,7 @@ class ProblemScreen extends StatelessWidget {
       backgroundColor: g.ground,
       appBar: AppBar(backgroundColor: g.ground, title: Text(p.kindFa, style: T.headline)),
       body: ListView(padding: EdgeInsets.fromLTRB(16, 4, 16, 32 + MediaQuery.of(context).padding.bottom), children: [
-        Text(p.nameFa, style: T.title1),
+        Text(p.nameFa, style: T.title1.copyWith(fontWeight: FontWeight.w800)),
         LtrText(p.nameEn, style: T.callout.copyWith(color: g.muted)),
         const SizedBox(height: 10),
         Wrap(spacing: 6, runSpacing: 6, children: [
@@ -110,7 +110,7 @@ class _Card extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: double.infinity,
         padding: const EdgeInsets.all(16),
-        decoration: ShapeDecoration(color: G.of(context).card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
+        decoration: ShapeDecoration(color: G.of(context).card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius, side: BorderSide(color: G.of(context).line))),
         child: child,
       );
 }

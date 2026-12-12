@@ -147,7 +147,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
           ),
         ),
         const SizedBox(height: 18),
-        const Text('امروز تموم شد', style: KT.title, textAlign: TextAlign.center),
+        Text('امروز تموم شد', style: KT.title, textAlign: TextAlign.center),
         const SizedBox(height: 16),
         GroupedSection(dividerInset: 16, rows: [
           for (final m in queue)
