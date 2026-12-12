@@ -16,6 +16,7 @@ dependencies:
   image_picker: ^1.1.2
   url_launcher: ^6.3.0
   permission_handler: ^11.3.1
+  flutter_svg: ^2.0.10
 
 dev_dependencies:
   flutter_test:
@@ -32,6 +33,7 @@ flutter:
     - assets/cutouts/
     - assets/illustrations/
     - assets/licenses/
+    - assets/icons/
   fonts:
     - family: Iconoir
       fonts:

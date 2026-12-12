@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/services.dart';
 
 import 'ph.dart';
@@ -393,16 +394,32 @@ class KTag extends StatelessWidget {
   final bool solid;
   const KTag(this.label, {super.key, this.tone = Tone.leaf, this.icon, this.solid = false});
 
+  // آیکن پیش‌فرض هر رنگ، مطابق کامپوننت Tag در فیگما
+  static const _toneSvg = {
+    Tone.water: 'assets/icons/droplet.svg',
+    Tone.sun: 'assets/icons/sun.svg',
+    Tone.leaf: 'assets/icons/leaf.svg',
+    Tone.clay: 'assets/icons/triangle-alert.svg',
+    Tone.neutral: 'assets/icons/info.svg',
+    Tone.primary: 'assets/icons/leaf.svg',
+  };
+  static const _generic = {Ph.leaf, Ph.sunDim, Ph.drop, Ph.dropFill};
+
   @override
   Widget build(BuildContext context) {
     final fg = solid ? (tone == Tone.neutral ? K.fg : K.onPrimary) : tone.fg;
     final bg = solid ? tone.fg : tone.bg;
+    final Widget glyph = icon == null || _generic.contains(icon)
+        ? SvgPicture.asset(_toneSvg[tone]!, width: 14, height: 14, colorFilter: ColorFilter.mode(fg, BlendMode.srcIn))
+        : Icon(icon, size: 14, color: fg);
     return Container(
-      padding: const EdgeInsetsDirectional.fromSTEB(10, 4, 10, 4),
+      height: 24,
+      padding: const EdgeInsetsDirectional.fromSTEB(8, 0, 10, 0),
       decoration: ShapeDecoration(color: bg, shape: const StadiumBorder()),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (icon != null) ...[Icon(icon, size: 13, color: fg), const SizedBox(width: 4)],
-        Text(label, style: KT.xb.copyWith(color: fg, height: 1.3)),
+        Text(label, style: KT.x.copyWith(fontSize: 12, fontWeight: FontWeight.w600, color: fg, height: 16 / 12)),
+        const SizedBox(width: 4),
+        glyph,
       ]),
     );
   }
@@ -757,15 +774,15 @@ class KWaterRing extends StatelessWidget {
             strokeWidth: size * 0.07,
             color: c,
             backgroundColor: K.muted,
-            strokeCap: StrokeCap.round,
+            strokeCap: StrokeCap.butt,
           ),
         ),
         if (due)
-          Text('امروز', style: KT.xb.copyWith(color: K.clay, fontSize: 11))
+          Text('امروز', style: KT.x.copyWith(color: K.clay, fontSize: 12, fontWeight: FontWeight.w600))
         else
           Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(_fa(daysLeft), style: KT.sb.copyWith(height: 1.1)),
-            Text('روز', style: KT.x.copyWith(fontSize: 10, color: K.mutedFg, height: 1.1)),
+            Text(_fa(daysLeft), style: KT.x.copyWith(fontSize: 14, fontWeight: FontWeight.w600, color: K.fg, height: 1.15)),
+            Text('روز', style: KT.x.copyWith(fontSize: 10, fontWeight: FontWeight.w400, color: K.mutedFg, height: 1.1)),
           ]),
       ]),
     );
