@@ -37,9 +37,11 @@ class IdSuccess extends IdResult {
   /// نتیجه‌ی نمایشی (بدون سرویس واقعی) — فقط برای دیدن فلوها
   final bool demo;
   final int? remainingToday;
-  IdSuccess(this.suggestions, {this.demo = false, this.remainingToday});
+  /// کاربر گفته «این نیست»: گزینه‌ها را برای انتخاب نشان بده
+  final bool forceUnsure;
+  IdSuccess(this.suggestions, {this.demo = false, this.remainingToday, this.forceUnsure = false});
   Suggestion? get best => suggestions.isEmpty ? null : suggestions.first;
-  bool get isConfident => !demo && (best?.probability ?? 0) >= IdResult.confident;
+  bool get isConfident => !demo && !forceUnsure && (best?.probability ?? 0) >= IdResult.confident;
 }
 
 /// اطمینان خیلی کم یا گیاهی در عکس نیست

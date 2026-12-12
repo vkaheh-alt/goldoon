@@ -56,9 +56,10 @@ jobs:
       - name: عکس صفحه‌ها
         id: shots
         continue-on-error: true
+        timeout-minutes: 8
         run: |
           set -o pipefail
-          flutter test test_screens --update-goldens 2>&1 | tail -n 120 | tee shots.txt
+          flutter test test_screens --update-goldens --timeout 60s 2>&1 | tail -n 150 | tee shots.txt
 
       - name: آپلود عکس صفحه‌ها
         if: always()

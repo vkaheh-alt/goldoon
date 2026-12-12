@@ -62,12 +62,12 @@ Future<void> shoot(WidgetTester tester, String name, Widget screen) async {
   await tester.pump(const Duration(milliseconds: 100));
   // عکس‌ها را واقعاً decode کن
   await tester.runAsync(() async {
+    final futures = <Future<void>>[];
     for (final e in find.byType(Image).evaluate()) {
       final img = e.widget as Image;
-      try {
-        await precacheImage(img.image, e);
-      } catch (_) {}
+      futures.add(precacheImage(img.image, e).timeout(const Duration(seconds: 4), onTimeout: () {}).catchError((_) {}));
     }
+    await Future.wait(futures).timeout(const Duration(seconds: 10), onTimeout: () => []);
   });
   for (var i = 0; i < 20; i++) {
     await tester.pump(const Duration(milliseconds: 100));

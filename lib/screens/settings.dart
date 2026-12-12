@@ -6,6 +6,7 @@ import '../config.dart';
 import '../data/app.dart';
 import '../health.dart';
 import '../routes.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -102,33 +103,73 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final g = G.of(context);
     final prefs = App.I.prefs;
-    return Scaffold(
-      backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: const Text('تنظیمات', style: T.headline)),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        GroupedSection(rows: [
-          ListRow(
-            title: Account.I.signedIn ? 'حساب کاربری' : 'ورود / ثبت‌نام',
-            subtitle: !Account.I.available
-                ? 'به‌زودی'
-                : Account.I.signedIn
-                    ? toFa(Account.I.phone)
-                    : 'پشتیبان گیاه‌ها روی حسابت؛ روی گوشی جدید هم برمی‌گردند',
-            leading: const RowIcon(Ph.userCircle, Color(0xFF3CF58C)),
-            value: Account.I.signedIn ? 'پشتیبان روشن' : null,
-            valueColor: g.tint,
-            onTap: !Account.I.available
-                ? null
-                : () async {
-                    if (Account.I.signedIn) {
-                      await openAccount(context);
-                    } else {
-                      await openLogin(context);
-                    }
-                    if (mounted) setState(() {});
-                  },
-          ),
-        ]),
+    final acc = Account.I;
+    Future<void> openAcc() async {
+      if (!acc.available) return;
+      if (acc.signedIn) {
+        await openAccount(context);
+      } else {
+        await openLogin(context);
+      }
+      if (mounted) setState(() {});
+    }
+
+    return KPage(title: 'تنظیمات', children: [
+        KCard(
+          color: K.primary,
+          border: null,
+          onTap: acc.available ? openAcc : null,
+          label: acc.signedIn ? 'حساب کاربری' : 'ورود',
+          child: Row(children: [
+            Container(
+              width: 56,
+              height: 56,
+              alignment: Alignment.center,
+              decoration: ShapeDecoration(color: K.leafBright, shape: kShape(18)),
+              child: acc.signedIn && acc.displayName.isNotEmpty
+                  ? Text(acc.displayName.characters.first, style: KT.h2.copyWith(color: K.night))
+                  : const Icon(Ph.userCircle, color: K.night, size: 28),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(acc.signedIn ? (acc.displayName.isEmpty ? 'حساب من' : acc.displayName) : 'ورود / ثبت‌نام', style: KT.pb.copyWith(color: K.onPrimary)),
+                Text(
+                  !acc.available
+                      ? 'به‌زودی'
+                      : acc.signedIn
+                          ? '${toFa(acc.phone)} · ${fa(App.I.myPlants.length)} گیاه · پشتیبان روشن'
+                          : 'پشتیبان گیاه‌ها؛ روی گوشی جدید هم برمی‌گردند',
+                  style: KT.x.copyWith(color: K.leafBright),
+                ),
+              ]),
+            ),
+            if (acc.available) const Icon(Ph.caretLeft, color: K.leafBright, size: 20),
+          ]),
+        ),
+        const SizedBox(height: 12),
+        KCard(
+          color: K.sunSubtle,
+          border: null,
+          onTap: () => openPaywall(context, 'settings'),
+          label: 'بَرگا پلاس',
+          child: Row(children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: ShapeDecoration(color: K.sun, shape: kShape(12)),
+              child: const Icon(Ph.crownSimpleFill, size: 20, color: Colors.white),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(prefs.subscribed ? 'بَرگا پلاس · فعال' : 'بَرگا پلاس', style: KT.pb),
+                Text('اسکن نامحدود و تشخیص بیماری با عکس', style: KT.x.copyWith(color: K.sun)),
+              ]),
+            ),
+            const Icon(Ph.caretLeft, size: 18, color: K.sun),
+          ]),
+        ),
         const SizedBox(height: 22),
         GroupedSection(rows: [
           ListRow(
@@ -219,12 +260,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             value: 'ضریب ${faFactor(prefs.calibration)}',
             onTap: () => openCalibration(context).then((_) => setState(() {})),
           ),
-          ListRow(
-            title: 'اشتراک بَرگا',
-            leading: const RowIcon(Ph.crownSimpleFill, Color(0xFF34C759)),
-            value: prefs.subscribed ? 'فعال' : 'رایگان',
-            onTap: () => openPaywall(context, 'settings'),
-          ),
         ]),
         const SizedBox(height: 22),
         GroupedSection(dividerInset: 16, rows: [
@@ -233,8 +268,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const ListRow(title: 'فونت', subtitle: 'وزیرمتن — SIL Open Font License'),
         ]),
         const SizedBox(height: 16),
-        Text('$appNameFa · نسخه‌ی ${toFa(appVersion)}', style: T.caption.copyWith(color: g.muted), textAlign: TextAlign.center),
-      ]),
-    );
+        Text('$appNameFa · نسخه‌ی ${toFa(appVersion)}', style: KT.x.copyWith(color: K.mutedFg), textAlign: TextAlign.center),
+      ]);
   }
 }
