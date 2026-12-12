@@ -364,7 +364,7 @@ class _EmptyToday extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: Stack(children: [
             Positioned(left: 0, right: 0, bottom: 0, height: 70, child: Container(color: K.muted)),
-            const Center(child: Icon(Ph.plant, size: 72, color: K.leaf)),
+            const Positioned(left: 0, right: 0, bottom: 40, height: 210, child: PlantFigure('epipremnum-aureum', shadow: false)),
           ]),
         ),
         const SizedBox(height: 20),

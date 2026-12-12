@@ -212,7 +212,7 @@ class _SpeciesBody extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(20, 14, 20, 12 + MediaQuery.of(context).padding.bottom),
             decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.bg.withOpacity(0), K.bg, K.bg], stops: const [0, 0.3, 1])),
             child: Row(children: [
-              KButton('تو خونه‌م زنده می‌مونه؟', () => openSurvive(context, p.id), variant: KVariant.outline, expand: false, icon: Ph.houseFill),
+              KButton('زنده می‌مونه؟', () => openSurvive(context, p.id), variant: KVariant.outline, expand: false, icon: Ph.houseFill),
               const SizedBox(width: 10),
               Expanded(child: KButton('اضافه به باغچه', () => openAddPlant(context, p.id), icon: Ph.plus)),
             ]),
