@@ -9,6 +9,7 @@ import '../data/watering.dart';
 import '../doctor.dart';
 import '../routes.dart';
 import '../ui/leaf.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -192,22 +193,19 @@ class _TripScreenState extends State<TripScreen> {
     Widget row(TripItem t, String sub) => ListRow(
           title: t.plant.nickname,
           subtitle: sub,
-          leading: PlantFigure(t.plant.speciesId, file: t.plant.photoPath, width: 44, height: 48, radius: BorderRadius.circular(14), shadow: false),
+          leading: PopOutPlant(t.plant.speciesId, file: t.plant.photoPath, size: 44, tile: K.leafSubtle),
         );
 
-    return Scaffold(
-      backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: Text('حالت سفر', style: T.headline.copyWith(fontWeight: FontWeight.w800))),
-      body: ListView(padding: EdgeInsets.fromLTRB(20, 0, 20, 24 + MediaQuery.of(context).padding.bottom), children: [
+    return KPage(title: 'حالت سفر', padding: EdgeInsets.fromLTRB(20, 0, 20, 24 + MediaQuery.of(context).padding.bottom), children: [
         Row(children: [
-          const Expanded(child: TwoWeight('نیستی؟', 'چند روز', boldFirst: true, size: 28)),
-          Illus(Ill.luggage, size: 72, float: true),
+          const Expanded(child: KTitle('چند روز نیستی؟', subtitle: 'برای هر گیاه می‌گم قبل از رفتن چی کار کنی.')),
+          const SizedBox(width: 12),
+          const KGlyph(Ph.suitcaseRolling, tone: Tone.water, size: 56),
         ]),
-        Text('برای هر گیاه می‌گم قبل از رفتن چی کار کنی.', style: T.callout.copyWith(color: g.muted)),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(26))),
+          decoration: ShapeDecoration(color: K.card, shape: kShape(24, side: K.border)),
           child: Column(children: [
             Row(children: [
               _round(Ph.minus, days > 1 ? () => _setDays(days - 1) : null),
@@ -290,8 +288,9 @@ class _TripScreenState extends State<TripScreen> {
             style: T.callout,
             decoration: InputDecoration(
               filled: true,
-              fillColor: g.card,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: BorderSide.none),
+              fillColor: K.card,
+              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: const BorderSide(color: K.border)),
+              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: const BorderSide(color: K.ring, width: 2)),
             ),
           ),
         ],
@@ -300,13 +299,11 @@ class _TripScreenState extends State<TripScreen> {
             icon: Ph.suitcaseRolling),
         const SizedBox(height: 6),
         Text('تا روز برگشت یادآوری نمی‌فرستم؛ روز برگشت، یادت می‌ندازم خاک گیاه‌ها رو چک کنی.',
-            textAlign: TextAlign.center, style: T.caption.copyWith(color: g.muted)),
-      ]),
-    );
+            textAlign: TextAlign.center, style: KT.x.copyWith(color: K.mutedFg)),
+      ]);
   }
 
   Widget _round(IconData icon, VoidCallback? onTap) {
-    final g = G.of(context);
     return Pressable(
       onTap: onTap,
       scale: 0.9,
@@ -314,8 +311,8 @@ class _TripScreenState extends State<TripScreen> {
       child: Container(
         width: 52,
         height: 52,
-        decoration: BoxDecoration(color: onTap == null ? g.fill : g.ink, shape: BoxShape.circle),
-        child: Icon(icon, color: onTap == null ? g.muted : Colors.white),
+        decoration: BoxDecoration(color: onTap == null ? K.muted : K.primary, shape: BoxShape.circle),
+        child: Icon(icon, color: onTap == null ? K.mutedFg : K.onPrimary),
       ),
     );
   }
@@ -324,7 +321,7 @@ class _TripScreenState extends State<TripScreen> {
     final g = G.of(context);
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
+      decoration: ShapeDecoration(color: K.card, shape: kShape(22, side: K.border)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AnimatedSwitcher(
           duration: Motion.d(context, Motion.fast),

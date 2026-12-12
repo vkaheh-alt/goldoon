@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../data/app.dart';
 import '../data/plant.dart';
 import '../routes.dart';
-import '../ui/glass.dart';
+import '../ui/kit.dart';
+import '../ui/visuals.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -107,21 +108,16 @@ class _SpeciesBody extends StatelessWidget {
         // لایه‌ی محتوا
         ListView(padding: EdgeInsets.zero, children: [
           SizedBox(
-            height: 430,
+            height: 400,
             child: Stack(fit: StackFit.expand, children: [
-              PlantPhoto(p.id),
-              // لایه‌ی تیره‌کننده‌ی بالا برای خوانایی دکمه‌های شیشه‌ی شفاف (قاعده‌ی clear glass)
-              const Align(
-                alignment: Alignment.topCenter,
-                child: SizedBox(
-                  height: 150,
-                  width: double.infinity,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                            begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x59000000), Color(0x00000000)])),
-                  ),
+              Container(
+                decoration: const ShapeDecoration(
+                  color: K.leafSubtle,
+                  shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.vertical(bottom: Radius.circular(36))),
                 ),
+                clipBehavior: Clip.antiAlias,
+                padding: EdgeInsets.only(top: top + 56, left: 40, right: 40),
+                child: PlantFigure(p.id, shadow: false, radius: BorderRadius.circular(28)),
               ),
               if (credit != null)
                 Positioned(
@@ -135,24 +131,24 @@ class _SpeciesBody extends StatelessWidget {
                       child: Text('Photo: ${credit.artist} · ${credit.license} · Wikimedia Commons',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 10, color: Color(0xD9FFFFFF), shadows: [Shadow(blurRadius: 4)])),
+                          style: const TextStyle(fontSize: 10, color: K.mutedFg)),
                     ),
                   ),
                 ),
             ]),
           ),
           Transform.translate(
-            offset: const Offset(0, -32),
+            offset: Offset.zero,
             child: Container(
-              decoration: ShapeDecoration(color: g.ground, shape: RoundedSuperellipseBorder(borderRadius: const BorderRadius.vertical(top: Radius.circular(34)))),
-              padding: const EdgeInsets.fromLTRB(16, 22, 16, 120),
+              color: K.bg,
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 130),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(p.nameFa, style: T.title1),
+                    Text(p.nameFa, style: KT.display.copyWith(fontSize: 32, height: 1.3)),
                     LtrText(p.scientificName + (p.family.isNotEmpty ? ' · ${p.family}' : ''),
-                        style: T.callout.copyWith(color: g.muted, fontStyle: FontStyle.italic)),
+                        style: KT.s.copyWith(color: K.mutedFg, fontStyle: FontStyle.italic)),
                   ]),
                 ),
                 if (hasPets && p.petToxicity != 'NON_TOXIC') ...[
@@ -160,15 +156,18 @@ class _SpeciesBody extends StatelessWidget {
                   BannerBox(p.petToxicityNoteFa, Ph.pawPrintFill, p.toxicPets ? BannerKind.danger : BannerKind.warning),
                 ],
                 const SizedBox(height: 12),
-                Wrap(spacing: 8, runSpacing: 8, children: [
-                  if (p.difficultyFa != null) Tag('نگهداری ${p.difficultyFa}', g.mint, g.tint),
-                  ...plantTags(context, p, long: true),
+                Wrap(spacing: 6, runSpacing: 6, children: [
+                  if (p.difficultyFa != null) KTag('نگهداری ${p.difficultyFa}', tone: Tone.leaf, icon: Ph.leaf),
+                  KTag(p.lightFa, tone: Tone.sun, icon: Ph.sunDim),
+                  KTag(p.waterShortFa, tone: Tone.water, icon: Ph.drop),
+                  KTag(switch (p.petToxicity) { 'TOXIC' => 'سمی برای پت', 'NON_TOXIC' => 'امن برای پت', _ => 'سمیت بررسی نشده' },
+                      tone: switch (p.petToxicity) { 'TOXIC' => Tone.clay, 'NON_TOXIC' => Tone.leaf, _ => Tone.neutral }, icon: Ph.pawPrintFill),
                 ]),
                 if (p.descriptionFa.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Text(p.descriptionFa, style: T.callout.copyWith(color: g.muted)),
+                    child: Text(p.descriptionFa, style: KT.s.copyWith(color: K.mutedFg)),
                   ),
                 ],
                 const SizedBox(height: 16),
@@ -200,33 +199,24 @@ class _SpeciesBody extends StatelessWidget {
           ),
         ]),
 
-        // لایه‌ی کنترل‌ها: شیشه
         Positioned(
-          top: top + 12,
-          right: 16,
-          child: GlassIconButton(
-            icon: Ph.arrowRight,
-            label: 'بازگشت',
-            variant: GlassVariant.clear,
-            onTap: () => Navigator.of(context).pop(),
-          ),
+          top: top + 6,
+          right: 12,
+          child: KIconButton(Ph.caretLeft, 'بازگشت', () => Navigator.of(context).pop(), variant: KVariant.outline, mirror: true),
         ),
         Positioned(
           left: 0,
           right: 0,
           bottom: 0,
-          child: GlassBottomBar(children: [
-            Expanded(
-              child: TintedCapsule(
-                text: 'تو خونه‌م زنده می‌مونه؟',
-                icon: Ph.houseFill,
-                expand: true,
-                onTap: () => openSurvive(context, p.id),
-              ),
-            ),
-            const SizedBox(width: 8),
-            FillCircleButton(icon: Ph.plus, label: 'افزودن به باغچه', onTap: () => openAddPlant(context, p.id)),
-          ]),
+          child: Container(
+            padding: EdgeInsets.fromLTRB(20, 14, 20, 12 + MediaQuery.of(context).padding.bottom),
+            decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [K.bg.withOpacity(0), K.bg, K.bg], stops: const [0, 0.3, 1])),
+            child: Row(children: [
+              KButton('تو خونه‌م زنده می‌مونه؟', () => openSurvive(context, p.id), variant: KVariant.outline, expand: false, icon: Ph.houseFill),
+              const SizedBox(width: 10),
+              Expanded(child: KButton('اضافه به باغچه', () => openAddPlant(context, p.id), icon: Ph.plus)),
+            ]),
+          ),
         ),
       ]),
     );

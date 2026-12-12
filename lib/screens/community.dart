@@ -13,6 +13,7 @@ import '../routes.dart';
 import '../ui/illus.dart';
 import '../ui/leaf.dart';
 import '../ui/ph.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -114,25 +115,11 @@ class _CommunityScreenState extends State<CommunityScreen> {
           child: ListView(
             padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 14, 20, tabBarSpace(context) + 80),
             children: [
-              const TwoWeight('جامعه‌ی', 'باغچه‌دارها', size: 28),
-              const SizedBox(height: 4),
-              Text('سؤالت رو با عکس بپرس؛ کسایی که همین گیاه رو دارن جواب می‌دن.', style: T.footnote.copyWith(color: g.muted)),
+              Text('از هم‌باغچه‌ای‌ها بپرس', style: KT.sm.copyWith(color: K.mutedFg)),
+              Text('جامعه', style: KT.title),
               const SizedBox(height: 14),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(children: [
-                  for (final (t, label) in [
-                    (_Tab.forYou, 'برای تو'),
-                    (_Tab.unanswered, 'بی‌جواب'),
-                    (_Tab.mine, 'سؤال‌های من'),
-                    (_Tab.faq, 'پرتکرار'),
-                  ])
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 8),
-                      child: _Chip(label, t == tab, () => _setTab(t)),
-                    ),
-                ]),
-              ),
+              KSegmented(const ['برای تو', 'بی‌جواب', 'سؤال‌های من', 'پرتکرار'],
+                  index: tab.index, onChanged: (i) => _setTab(_Tab.values[i])),
               const SizedBox(height: 14),
               ..._body(g),
             ],
@@ -142,9 +129,19 @@ class _CommunityScreenState extends State<CommunityScreen> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: Padding(
         padding: EdgeInsets.only(bottom: tabBarSpace(context) - bottom - 10),
-        child: SizedBox(
-          width: MediaQuery.of(context).size.width - 40,
-          child: PrimaryButton('سؤال بپرس', () => openAskCommunity(context), icon: Ph.camera),
+        child: KTap(
+          label: 'سؤال بپرس',
+          onTap: () => openAskCommunity(context),
+          child: Container(
+            height: 52,
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            decoration: ShapeDecoration(color: K.leafBright, shape: kShape(18), shadows: K.shadow),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Text('بپرس', style: KT.pb.copyWith(color: K.night)),
+              const SizedBox(width: 8),
+              const Icon(Ph.plus, size: 20, color: K.night),
+            ]),
+          ),
         ),
       ),
     );
@@ -218,34 +215,6 @@ class _CommunityScreenState extends State<CommunityScreen> {
         ),
       if (loading && list.isNotEmpty) const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator.adaptive())),
     ];
-  }
-}
-
-class _Chip extends StatelessWidget {
-  final String label;
-  final bool on;
-  final VoidCallback onTap;
-  const _Chip(this.label, this.on, this.onTap);
-
-  @override
-  Widget build(BuildContext context) {
-    final g = G.of(context);
-    return Pressable(
-      label: label,
-      scale: 0.94,
-      onTap: onTap,
-      child: Semantics(
-        selected: on,
-        child: AnimatedContainer(
-          duration: Motion.d(context, Motion.fast),
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          alignment: Alignment.center,
-          decoration: ShapeDecoration(color: on ? g.tint : g.card, shape: const StadiumBorder()),
-          child: Text(label, style: T.footnote.copyWith(color: on ? Colors.white : g.ink, fontWeight: FontWeight.w700)),
-        ),
-      ),
-    );
   }
 }
 
@@ -1059,8 +1028,8 @@ class _QuestionCard extends StatelessWidget {
     final g = G.of(context);
     final url = q.photoUrl(thumb: '');
     return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
+      padding: const EdgeInsets.all(16),
+      decoration: ShapeDecoration(color: K.card, shape: kShape(24, side: K.border)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (url != null) ...[
           Pressable(
@@ -1115,10 +1084,10 @@ class _Author extends StatelessWidget {
     final badge = roleFa(role);
     return Row(children: [
       Container(
-        width: 30,
-        height: 30,
+        width: 32,
+        height: 32,
         alignment: Alignment.center,
-        decoration: BoxDecoration(color: g.mint, shape: BoxShape.circle),
+        decoration: ShapeDecoration(color: K.leafSubtle, shape: kShape(11)),
         child: Text(name.isEmpty ? '؟' : name.characters.first, style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w800)),
       ),
       const SizedBox(width: 8),
@@ -1154,11 +1123,8 @@ class _AnswerCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
       decoration: ShapeDecoration(
-        color: g.card,
-        shape: RoundedSuperellipseBorder(
-          borderRadius: BorderRadius.circular(22),
-          side: solved ? BorderSide(color: G.leaf, width: 2) : BorderSide.none,
-        ),
+        color: solved ? K.leafSubtle : K.card,
+        shape: kShape(22, side: solved ? K.leafBright : K.border, width: solved ? 1.5 : 1),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (solved)

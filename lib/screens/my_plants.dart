@@ -185,7 +185,7 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
                 KSection(e.key, meta: '${fa(e.value.length)} گیاه'),
                 const SizedBox(height: 10),
                 for (var i = 0; i < e.value.length; i++)
-                  StaggerIn(index: i, child: Padding(padding: const EdgeInsets.only(bottom: 12), child: PlantCard(e.value[i]))),
+                  StaggerIn(index: i, child: Padding(padding: const EdgeInsets.only(bottom: 12), child: GardenCard(e.value[i]))),
               ],
             const CuttingsSection(),
           ],
@@ -196,9 +196,9 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
 }
 
 /// کارت گیاه در باغچه (کامپوننت Card/Plant فیگما): عکس بیرون‌زده، نام، جا، برچسب وضعیت، حلقه‌ی روزهای آب
-class PlantCard extends StatelessWidget {
+class GardenCard extends StatelessWidget {
   final MyPlant m;
-  const PlantCard(this.m, {super.key});
+  const GardenCard(this.m, {super.key});
 
   @override
   Widget build(BuildContext context) {

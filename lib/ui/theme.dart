@@ -154,8 +154,9 @@ class TwoWeight extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base = T.thin.copyWith(fontSize: size, color: color ?? G.of(context).ink);
-    final b = TextSpan(text: bold, style: base.copyWith(fontWeight: FontWeight.w900));
+    // طراحی بَرگا: تیتر یک‌وزنه‌ی پررنگ (ExtraBold)
+    final base = T.thin.copyWith(fontSize: size < 30 ? size : 28, fontWeight: FontWeight.w800, height: 1.35, color: color ?? const Color(0xFF1A1F1C));
+    final b = TextSpan(text: bold, style: base);
     final l = TextSpan(text: light);
     return Text.rich(TextSpan(style: base, children: boldFirst ? [b, const TextSpan(text: ' '), l] : [l, const TextSpan(text: ' '), b]),
         textAlign: align);
