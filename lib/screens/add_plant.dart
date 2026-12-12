@@ -4,7 +4,8 @@ import '../config.dart';
 import '../data/app.dart';
 import '../data/db.dart';
 import '../routes.dart';
-import '../ui/theme.dart';
+import '../ui/kit.dart';
+import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
 import 'my_plant.dart';
@@ -68,74 +69,63 @@ class _AddPlantScreenState extends State<AddPlantScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final g = G.of(context);
     final p = App.I.plants.byId(widget.speciesId);
-    return Scaffold(
-      backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: const Text('افزودن به باغچه', style: T.headline)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
-        Center(child: PlantBubble(widget.speciesId, 96)),
-        const SizedBox(height: 8),
-        Text(p?.nameFa ?? '', style: T.title2, textAlign: TextAlign.center),
-        const SizedBox(height: 20),
-        Text('اسمش رو چی بذاریم؟', style: T.footnote.copyWith(color: g.muted)),
-        const SizedBox(height: 6),
-        TextField(
-          controller: _name,
-          onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: g.card,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
-          ),
-        ),
-        const SizedBox(height: 18),
-        Text('کجاست؟', style: T.footnote.copyWith(color: g.muted)),
-        const SizedBox(height: 6),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final r in _rooms)
-            ChoiceChip(
-              label: Text(r),
-              selected: room == r,
-              onSelected: (_) => setState(() => room = r),
-              shape: const StadiumBorder(),
-              showCheckmark: false,
-            ),
-        ]),
-        const SizedBox(height: 18),
-        Text('هر چند روز یه بار خاکش رو چک کنیم؟', style: T.footnote.copyWith(color: g.muted)),
-        const SizedBox(height: 6),
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
+    Widget label(String t) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(t, style: KT.sm));
+    return KPage(
+      title: 'جزئیات گیاه',
+      footer: [KButton('اضافه به باغچه', _name.text.trim().isEmpty ? null : _save, loading: saving, icon: Ph.plus)],
+      children: [
+        KCard(
+          color: K.leafSubtle,
+          border: null,
+          padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
           child: Row(children: [
-            IconButton.filledTonal(onPressed: days > 1 ? () => setState(() => days--) : null, icon: const Icon(Ph.minus)),
-            Expanded(child: Text('${fa(days)} روز', style: T.title2, textAlign: TextAlign.center)),
-            IconButton.filledTonal(onPressed: days < 60 ? () => setState(() => days++) : null, icon: const Icon(Ph.plus)),
+            PopOutPlant(widget.speciesId, size: 56, tile: K.card),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(p?.nameFa ?? '', style: KT.pb),
+                if (p != null) LtrText(p.scientificName, style: KT.x.copyWith(color: K.leaf, fontStyle: FontStyle.italic)),
+              ]),
+            ),
           ]),
         ),
-        const SizedBox(height: 6),
-        if (p != null)
-          Text(
-            p.waterClass == 'CUSTOM'
-                ? 'پیشنهاد طبق منبع؛ با فصل عوض می‌شه.'
-                : 'پیشنهاد اپ بر اساس قاعده‌ی «${p.waterShortFa}». قبل از آب دادن خاک رو لمس کن.',
-            style: T.footnote.copyWith(color: g.muted),
-          ),
-        const SizedBox(height: 14),
-        Container(
-          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
-          child: SwitchListTile(
-            value: justBought,
-            onChanged: (v) => setState(() => justBought = v),
-            title: const Text('تازه خریدیش؟', style: T.bodyMedium),
-            subtitle: Text('دو هفته‌ی اول، قدم‌به‌قدم کمکت می‌کنم جا بیفته', style: T.footnote.copyWith(color: g.muted)),
-            shape: RoundedSuperellipseBorder(borderRadius: sectionRadius),
-          ),
+        const SizedBox(height: 20),
+        KField(label: 'یه اسم خودمونی', controller: _name, onChanged: (_) => setState(() {}), maxLength: 30),
+        const SizedBox(height: 20),
+        label('کجای خونه‌ست؟'),
+        Wrap(spacing: 8, runSpacing: 8, children: [for (final r in _rooms) KChip(r, selected: room == r, onTap: () => setState(() => room = r))]),
+        const SizedBox(height: 20),
+        label('هر چند روز یه بار خاکش رو چک کنیم؟'),
+        KCard(
+          padding: const EdgeInsets.all(10),
+          child: Row(children: [
+            KIconButton(Ph.minus, 'یک روز کمتر', days > 1 ? () => setState(() => days--) : null, variant: KVariant.secondary),
+            Expanded(child: Text('${fa(days)} روز', style: KT.h2, textAlign: TextAlign.center)),
+            KIconButton(Ph.plus, 'یک روز بیشتر', days < 60 ? () => setState(() => days++) : null, variant: KVariant.secondary),
+          ]),
         ),
-        const SizedBox(height: 24),
-        PrimaryButton('ذخیره', _name.text.trim().isEmpty ? null : _save, loading: saving),
-      ]),
+        if (p != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            p.waterClass == 'CUSTOM' ? 'پیشنهاد طبق منبع؛ با فصل عوض می‌شه.' : 'پیشنهاد بر اساس قاعده‌ی «${p.waterShortFa}». قبل از آب دادن خاک رو لمس کن.',
+            style: KT.x.copyWith(color: K.mutedFg),
+          ),
+        ],
+        const SizedBox(height: 16),
+        KCard(
+          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+          child: Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('تازه خریدیش؟', style: KT.sb),
+                Text('دو هفته‌ی اول، قدم‌به‌قدم کمکت می‌کنم جا بیفته', style: KT.x.copyWith(color: K.mutedFg)),
+              ]),
+            ),
+            Switch(value: justBought, onChanged: (v) => setState(() => justBought = v)),
+          ]),
+        ),
+      ],
     );
   }
 }
