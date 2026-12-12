@@ -4,6 +4,7 @@ import '../data/app.dart';
 import '../data/plant.dart';
 import '../routes.dart';
 import '../ui/glass.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -181,39 +182,18 @@ class _Question<V> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final g = G.of(context);
     return Container(
-      margin: const EdgeInsets.only(bottom: 14),
+      margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
-      decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: sectionRadius)),
+      decoration: ShapeDecoration(color: K.card, shape: kShape(22, side: K.border)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title, style: T.headline),
-        Text(hint, style: T.footnote.copyWith(color: g.muted)),
-        const SizedBox(height: 10),
-        Container(
-          padding: const EdgeInsets.all(2),
-          decoration: ShapeDecoration(color: g.fill, shape: StadiumBorder()),
-          child: Row(children: [
-            for (final e in options.entries)
-              Expanded(
-                child: Semantics(
-                  selected: e.key == selected,
-                  button: true,
-                  child: GestureDetector(
-                    onTap: () => onPick(e.key),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      height: 36,
-                      alignment: Alignment.center,
-                      decoration: ShapeDecoration(color: e.key == selected ? g.card : Colors.transparent, shape: StadiumBorder(), shadows: e.key == selected ? const [BoxShadow(color: Color(0x1F000000), blurRadius: 6, offset: Offset(0, 2))] : null),
-                      child: Text(e.value,
-                          style: T.callout.copyWith(fontWeight: e.key == selected ? FontWeight.w700 : FontWeight.w500, height: 1.2)),
-                    ),
-                  ),
-                ),
-              ),
-          ]),
-        ),
+        Text(title, style: KT.pb),
+        const SizedBox(height: 2),
+        Text(hint, style: KT.sm.copyWith(color: K.mutedFg)),
+        const SizedBox(height: 12),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final e in options.entries) KChip(e.value, selected: e.key == selected, onTap: () => onPick(e.key)),
+        ]),
       ]),
     );
   }
