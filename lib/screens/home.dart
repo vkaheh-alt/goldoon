@@ -334,14 +334,19 @@ class _TodayHero extends StatelessWidget {
         label: '$title. $nextText',
         art: const MotionIllustration(illRelax),
         side: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: const BoxDecoration(color: K.primary, shape: BoxShape.circle),
-            child: const Icon(Ph.check, color: K.leafBright, size: 24),
-          ),
-          const SizedBox(height: 8),
-          Text(title, textAlign: TextAlign.center, style: KT.pb.copyWith(fontSize: 16, fontWeight: FontWeight.w900, color: K.primary, height: 1.3)),
+          Text(title, textAlign: TextAlign.center, style: KT.pb.copyWith(fontSize: 18, fontWeight: FontWeight.w900, color: K.primary, height: 1.3)),
+          if (done.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              for (var k = 0; k < done.length.clamp(1, 6); k++)
+                Container(
+                  width: k == done.length.clamp(1, 6) - 1 ? 16 : 8,
+                  height: 4,
+                  margin: const EdgeInsets.symmetric(horizontal: 2),
+                  decoration: const ShapeDecoration(color: K.primary, shape: StadiumBorder()),
+                ),
+            ]),
+          ],
         ]),
         barText: nextText,
         action: 'دیدن باغچه',
