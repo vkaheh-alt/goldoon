@@ -13,6 +13,7 @@ import 'package:goldoon/screens/advisor.dart';
 import 'package:goldoon/screens/care_more.dart';
 import 'package:goldoon/screens/account.dart';
 import 'package:goldoon/screens/diagnose.dart';
+import 'package:goldoon/screens/paywall.dart';
 
 import 'harness.dart';
 
@@ -39,6 +40,7 @@ void main() {
     '11_trip': () => const TripScreen(),
     '02_login': () => const LoginScreen(),
     '08_diagnose': () => const DiagnoseScreen(),
+    '14_paywall': () => const PaywallScreen(reason: 'settings'),
     '01_onboarding': () => const OnboardingScreen(),
   };
   for (final e in shots.entries) {
