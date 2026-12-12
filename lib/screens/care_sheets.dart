@@ -609,12 +609,7 @@ Future<bool> showEditPlantSheet(BuildContext context, MyPlant m) async {
   return false;
 }
 
-const leafRadiusSmall = BorderRadius.only(
-  topRight: Radius.circular(26),
-  bottomLeft: Radius.circular(26),
-  topLeft: Radius.circular(8),
-  bottomRight: Radius.circular(8),
-);
+const leafRadiusSmall = BorderRadius.all(Radius.circular(18));
 
 // ───────────── نکته‌ی فصل ─────────────
 

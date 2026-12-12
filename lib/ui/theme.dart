@@ -87,14 +87,10 @@ class G {
   static const softShadow = [BoxShadow(color: Color(0x14000000), blurRadius: 24, offset: Offset(0, 10), spreadRadius: -12)];
 }
 
-/// شکل امضای گلدون: برگ — دو گوشه‌ی مقابل خیلی گرد، دو گوشه‌ی دیگر کم‌انحنا
-BorderRadius leafRadius(double big, double small, {bool flip = false}) => flip
-    ? BorderRadius.only(
-        topLeft: Radius.circular(small), topRight: Radius.circular(big),
-        bottomRight: Radius.circular(small), bottomLeft: Radius.circular(big))
-    : BorderRadius.only(
-        topLeft: Radius.circular(big), topRight: Radius.circular(small),
-        bottomRight: Radius.circular(big), bottomLeft: Radius.circular(small));
+/// از نسخه‌ی ۰٫۱۵ فرم‌ها ساده‌اند: گوشه‌های یکسان (نرمی با RoundedSuperellipseBorder).
+/// امضای قبلی «برگ‌شکل» حذف شد؛ این تابع برای سازگاری، شعاع یکسان برمی‌گرداند.
+BorderRadius leafRadius(double big, double small, {bool flip = false}) =>
+    BorderRadius.circular(((big + small) / 2).clamp(0, 32).toDouble());
 
 /// زمان‌بندی مشترک حرکت‌ها
 class Motion {

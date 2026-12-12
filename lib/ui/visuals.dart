@@ -81,6 +81,50 @@ class PlantFigure extends StatelessWidget {
   }
 }
 
+/// امضای بصری بَرگا: عکس بدون‌زمینه‌ی گیاه از بالای قاب کاشی‌اش بیرون می‌زند.
+/// اگر نسخه‌ی بدون زمینه نداریم (یا عکس خود کاربر است)، همان عکس داخل قاب گرد می‌نشیند.
+class PopOutPlant extends StatelessWidget {
+  final String? speciesId;
+  final String? file;
+  final double size;
+  final Color? tile;
+  final double? radius;
+  /// چقدر بلندتر از قاب (۱٫۳۲ یعنی ۳۲٪ بیرون می‌زند)
+  final double rise;
+  const PopOutPlant(this.speciesId, {super.key, this.file, this.size = 64, this.tile, this.radius, this.rise = 1.32});
+
+  @override
+  Widget build(BuildContext context) {
+    final g = G.of(context);
+    final r = BorderRadius.circular(radius ?? size * 0.28);
+    if (!PlantFigure.isCutout(speciesId, file)) {
+      return PlantPhoto(speciesId, file: file, width: size, height: size, radius: r);
+    }
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(clipBehavior: Clip.none, children: [
+        Positioned.fill(
+          child: DecoratedBox(decoration: ShapeDecoration(color: tile ?? g.mint, shape: RoundedSuperellipseBorder(borderRadius: r))),
+        ),
+        Positioned(
+          left: -size * 0.12,
+          right: -size * 0.12,
+          bottom: size * 0.03,
+          height: size * rise,
+          child: Image.asset(
+            PlantRepository.cutoutAsset(speciesId!),
+            fit: BoxFit.contain,
+            alignment: Alignment.bottomCenter,
+            cacheHeight: (size * rise * 3).round(),
+            errorBuilder: (_, __, ___) => PlantPhoto(speciesId, radius: r),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
 // ───────────── حلقه‌ی آب دور دکمه ─────────────
 
 /// حلقه‌ی نازک دور دکمه‌ی آب: هرچه به موعد نزدیک‌تر، کمان کوتاه‌تر (۱ = تازه آب خورده)

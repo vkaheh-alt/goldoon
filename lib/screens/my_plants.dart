@@ -190,7 +190,6 @@ class _PlantCard extends StatelessWidget {
     final (_, lightStatus) = lightLabel(m);
     final lowLight = lightStatus == LuxStatus.low || lightStatus == LuxStatus.dark;
     final due = m.isDueToday;
-    final cut = PlantFigure.isCutout(m.speciesId, m.photoPath);
     final askSoil = App.I.prefs.askSoil;
     return Pressable(
       onTap: () => openMyPlant(context, m.id),
@@ -198,17 +197,13 @@ class _PlantCard extends StatelessWidget {
       haptic: false,
       label: m.nickname,
       child: Container(
-        padding: const EdgeInsetsDirectional.fromSTEB(10, 10, 14, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 14, 14),
         decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
         child: Row(children: [
-          Container(
-            width: 72,
-            height: 72,
-            decoration: ShapeDecoration(color: G.card2, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18))),
-            clipBehavior: Clip.antiAlias,
-            child: PlantFigure(m.speciesId, file: m.photoPath, width: 72, height: 72, radius: BorderRadius.circular(18), shadow: false,
-                alignment: cut ? Alignment.bottomCenter : Alignment.center),
-          ),
+          PopOutPlant(m.speciesId,
+              file: m.photoPath,
+              size: 64,
+              tile: due ? g.waterBg : lowLight ? g.warnBg : g.mint),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [

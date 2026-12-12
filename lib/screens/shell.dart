@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/material.dart';
 
 import '../data/app.dart';
@@ -80,7 +82,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
                 const CommunityScreen(),
               ]),
             ),
-            Positioned(left: 0, right: 0, bottom: 0, child: FloatingTabBar(index: i)),
+            Positioned(left: 0, right: 0, bottom: 0, child: FloatingTabBar(index: i, dark: i == 3)),
           ]),
         );
       },
@@ -102,75 +104,113 @@ const _tabs = [
   _Tab('جامعه', Ph.users, Ph.users),
 ];
 
-/// تب‌بار شناور طراحی ۳: کپسول سفید با سایه‌ی نرم؛ تب فعال یک قرص زیتونی کم‌رنگ است که نامش با حرکت فنری باز می‌شود؛
-/// دکمه‌ی دوربین (شناسایی) دایره‌ی زیتونی وسط نوار.
+/// تب‌بار شناور به سبک iOS: کپسول شیشه‌ای مات (بلور پس‌زمینه) با پنج تب برچسب‌دار؛
+/// تب فعال یک کپسول سبز کم‌رنگ است. دکمه‌ی دوربین (شناسایی) دایره‌ی جدا در سمت پایانی نوار است.
 class FloatingTabBar extends StatelessWidget {
   final int index;
   final bool dark;
   const FloatingTabBar({super.key, required this.index, this.dark = false});
 
+  // ترتیب نمایش (راست به چپ): امروز، باغچه، دانشنامه، نور، جامعه
+  static const _order = [0, 1, 2, 3, 4];
+
   @override
   Widget build(BuildContext context) {
     final g = G.of(context);
+    final accent = dark ? const Color(0xFF74C69D) : g.tint;
+    final idle = dark ? Colors.white.withOpacity(0.75) : g.ink.withOpacity(0.82);
+    final ground = dark ? const Color(0xFF0A1C14) : g.ground;
     Widget tab(int t) {
       final on = t == index;
-      return Pressable(
-        label: _tabs[t].label,
-        scale: 0.9,
-        onTap: () {
-          ScaffoldMessenger.of(context).hideCurrentSnackBar();
-          tabIndex.value = t;
-        },
-        child: Semantics(
-          selected: on,
-          child: AnimatedContainer(
-            duration: Motion.d(context, Motion.medium),
-            curve: Motion.spring,
-            height: 44,
-            padding: EdgeInsets.symmetric(horizontal: on ? 10 : 8),
-            decoration: ShapeDecoration(color: on ? const Color(0x292D6A4F) : Colors.transparent, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(on ? _tabs[t].iconOn : _tabs[t].icon, size: 22, color: on ? g.tint : G.faint),
-              AnimatedSize(
-                duration: Motion.d(context, Motion.medium),
-                curve: Motion.out,
-                child: on
-                    ? Padding(
-                        padding: const EdgeInsetsDirectional.only(start: 6),
-                        child: Text(_tabs[t].label, style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w800, height: 1.2)),
-                      )
-                    : const SizedBox.shrink(),
+      return Expanded(
+        child: Pressable(
+          label: _tabs[t].label,
+          scale: 0.9,
+          onTap: () {
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            tabIndex.value = t;
+          },
+          child: Semantics(
+            selected: on,
+            child: AnimatedContainer(
+              duration: Motion.d(context, Motion.medium),
+              curve: Motion.out,
+              height: 54,
+              decoration: ShapeDecoration(
+                color: on ? accent.withOpacity(dark ? 0.16 : 0.10) : Colors.transparent,
+                shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(27)),
               ),
-            ]),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Icon(on ? _tabs[t].iconOn : _tabs[t].icon, size: 23, color: on ? accent : idle),
+                const SizedBox(height: 2),
+                Text(_tabs[t].label,
+                    maxLines: 1,
+                    overflow: TextOverflow.fade,
+                    softWrap: false,
+                    style: T.tab.copyWith(fontSize: 10.5, color: on ? accent : idle, fontWeight: on ? FontWeight.w800 : FontWeight.w600)),
+              ]),
+            ),
           ),
         ),
       );
     }
 
-    return SafeArea(
-      top: false,
-      minimum: const EdgeInsets.fromLTRB(20, 0, 20, 18),
+    final bottom = MediaQuery.of(context).padding.bottom;
+    return IgnorePointer(
+      ignoring: false,
       child: Container(
-        height: 66,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: ShapeDecoration(color: Colors.white, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(33)), shadows: const [BoxShadow(color: Color(0x30000000), blurRadius: 30, offset: Offset(0, 12), spreadRadius: -14)]),
-        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          tab(0),
-          tab(1),
-          // دکمه‌ی دوربین: مهم‌ترین کار اپ
+        // لبه‌ی محوشونده‌ی پایین صفحه (مثل scroll edge در iOS) تا متن زیر نوار خوانا نماند
+        padding: EdgeInsets.fromLTRB(14, 22, 14, bottom > 0 ? bottom : 16),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [ground.withOpacity(0), ground.withOpacity(0.85), ground],
+            stops: const [0, 0.55, 1],
+          ),
+        ),
+        child: Row(children: [
+          Expanded(
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(31)),
+                shadows: const [
+                  BoxShadow(color: Color(0x1F12241A), blurRadius: 28, offset: Offset(0, 8)),
+                  BoxShadow(color: Color(0x0F12241A), blurRadius: 3, offset: Offset(0, 1)),
+                ],
+              ),
+              child: ClipRSuperellipse(
+                borderRadius: BorderRadius.circular(31),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                  child: Container(
+                    height: 62,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    decoration: ShapeDecoration(
+                      color: dark ? const Color(0xFF1C3328).withOpacity(0.72) : Colors.white.withOpacity(0.72),
+                      shape: RoundedSuperellipseBorder(
+                        borderRadius: BorderRadius.circular(31),
+                        side: BorderSide(color: Colors.white.withOpacity(dark ? 0.12 : 0.95)),
+                      ),
+                    ),
+                    child: Row(children: [for (final t in _order) tab(t)]),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          // دکمه‌ی دوربین: مهم‌ترین کار اپ، جدا از تب‌ها
           Tactile(
             label: 'شناسایی گیاه با دوربین',
-            width: 54,
-            height: 54,
-            radius: BorderRadius.circular(27),
-            face: G.leaf,
+            width: 62,
+            height: 62,
+            radius: BorderRadius.circular(31),
+            face: dark ? const Color(0xFF74C69D) : g.tint,
             haptic: TapFeel.medium,
             onTap: () => openScan(context),
-            child: const Icon(Ph.scan, color: Colors.white, size: 25),
+            child: Icon(Ph.scan, color: dark ? const Color(0xFF0A1C14) : const Color(0xFFF4F1EA), size: 26),
           ),
-          tab(4),
-          tab(2),
-          tab(3),
         ]),
       ),
     );
