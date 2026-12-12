@@ -59,6 +59,8 @@ Future<void> shoot(WidgetTester tester, String name, Widget screen) async {
     builder: (c, child) => Directionality(textDirection: TextDirection.rtl, child: child!),
     home: screen,
   ));
+  // ignore: avoid_print
+  print('[$name] pumped');
   await tester.pump(const Duration(milliseconds: 100));
   // عکس‌ها را واقعاً decode کن
   await tester.runAsync(() async {
@@ -69,8 +71,12 @@ Future<void> shoot(WidgetTester tester, String name, Widget screen) async {
     }
     await Future.wait(futures).timeout(const Duration(seconds: 10), onTimeout: () => []);
   });
+  // ignore: avoid_print
+  print('[$name] images');
   for (var i = 0; i < 20; i++) {
     await tester.pump(const Duration(milliseconds: 100));
   }
+  // ignore: avoid_print
+  print('[$name] capture');
   await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/$name.png'));
 }

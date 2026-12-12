@@ -58,8 +58,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: |
-          set -o pipefail
-          flutter test test_screens --update-goldens --timeout 60s 2>&1 | tail -n 150 | tee shots.txt
+          timeout 420 flutter test test_screens --update-goldens --timeout 45s -r expanded > shots.txt 2>&1; echo "exit $?" >> shots.txt; tail -n 60 shots.txt
 
       - name: آپلود عکس صفحه‌ها
         if: always()
@@ -75,8 +74,7 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          [ -d test_screens/goldens ] || exit 0
-          d=$(mktemp -d); cp -r test_screens/goldens/. "$d"/; cp shots.txt "$d"/ 2>/dev/null || true
+          d=$(mktemp -d); cp -r test_screens/goldens/. "$d"/ 2>/dev/null || true; cp shots.txt "$d"/ 2>/dev/null || true
           cd "$d"; git init -q -b ci-screens
           git config user.name ci; git config user.email ci@users.noreply.github.com
           git add -A; git commit -qm "screens ${GITHUB_SHA::7}"

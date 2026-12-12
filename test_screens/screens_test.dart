@@ -45,6 +45,8 @@ void main() {
   };
   for (final e in shots.entries) {
     testWidgets(e.key, (t) async {
+      // ignore: avoid_print
+      print('[${e.key}] setup');
       await setupApp();
       await shoot(t, e.key, e.value());
     });
