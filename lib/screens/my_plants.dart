@@ -4,8 +4,8 @@ import '../account.dart';
 import '../data/app.dart';
 import '../data/db.dart';
 import '../routes.dart';
+import '../ui/kit.dart';
 import '../ui/leaf.dart';
-import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -42,200 +42,252 @@ class MyPlantsScreen extends StatefulWidget {
 class _MyPlantsScreenState extends State<MyPlantsScreen> {
   /// فیلتر: null = همه، '#thirsty'، '#lowlight' یا نام اتاق
   String? filter;
+  bool shelf = false;
+  bool searching = false;
+  String query = '';
 
-  bool _match(MyPlant m) => switch (filter) {
-        null => true,
-        '#thirsty' => m.isDueToday,
-        '#lowlight' => lightLabel(m).$2 == LuxStatus.low || lightLabel(m).$2 == LuxStatus.dark,
-        final r => m.room == r,
-      };
+  bool _match(MyPlant m) {
+    if (query.trim().isNotEmpty) {
+      final q = query.trim();
+      final p = App.I.plants.byId(m.speciesId);
+      if (!m.nickname.contains(q) && !m.room.contains(q) && !(p?.nameFa.contains(q) ?? false)) return false;
+    }
+    return switch (filter) {
+      null => true,
+      '#thirsty' => m.isDueToday,
+      '#lowlight' => lightLabel(m).$2 == LuxStatus.low || lightLabel(m).$2 == LuxStatus.dark,
+      final r => m.room == r,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: App.I,
       builder: (context, _) {
-        final g = G.of(context);
         final list = App.I.myPlants;
         final due = list.where((m) => m.isDueToday).length;
         final low = list.where((m) => const [LuxStatus.low, LuxStatus.dark].contains(lightLabel(m).$2)).length;
         final rooms = list.map((m) => m.room).toSet().toList();
-        final shown = list.where(_match).toList();
-        final top = MediaQuery.of(context).padding.top + 14;
+        final shown = list.where(_match).toList()..sort((a, b) => a.nextWaterAt.compareTo(b.nextWaterAt));
+        final top = MediaQuery.of(context).padding.top + 12;
+
+        final header = Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(list.isEmpty ? 'هنوز گیاهی نیست' : '${fa(list.length)} گیاه${due > 0 ? ' · ${fa(due)} تا تشنه' : ''}',
+                  style: KT.sm.copyWith(color: K.mutedFg)),
+              Text('باغچه', style: KT.title),
+            ]),
+          ),
+          if (list.isNotEmpty) ...[
+            KIconButton(shelf ? Ph.listChecks : Ph.stack, shelf ? 'نمای فهرست' : 'نمای قفسه', () => setState(() => shelf = !shelf)),
+            KIconButton(Ph.magnifyingGlass, 'جستجو', () => setState(() {
+                  searching = !searching;
+                  if (!searching) query = '';
+                })),
+          ],
+          KIconButton(Ph.plus, 'افزودن گیاه', () => openScan(context), variant: KVariant.outline),
+        ]);
 
         if (list.isEmpty) {
           return Padding(
             padding: EdgeInsets.fromLTRB(20, top, 20, tabBarSpace(context)),
             child: Column(children: [
-              const Align(alignment: AlignmentDirectional.centerStart, child: Text('باغچه‌ی من', style: T.largeTitle)),
-              const Expanded(
+              header,
+              Expanded(
                 child: Center(
-                  child: StateMessage(Ph.plant, 'باغچه‌ت هنوز خالیه!',
-                      'با یه عکس از اولین گلدونت، شناسنامه‌ش رو بساز تا برنامه‌ی آب و جای مناسبش رو پیدا کنیم.'),
+                  child: SingleChildScrollView(
+                    child: KEmpty(
+                      icon: Ph.plant,
+                      tone: Tone.leaf,
+                      title: 'باغچه‌ت هنوز خالیه',
+                      body: 'با یه عکس از اولین گلدونت، شناسنامه‌ش رو بساز تا برنامه‌ی آب و جای مناسبش رو پیدا کنیم.',
+                      actions: [
+                        KButton('افزودن اولین گیاه', () => openScan(context), icon: Ph.plus),
+                        KButton('از دانشنامه انتخاب کن', () => tabIndex.value = 2, variant: KVariant.ghost, size: KSize.lg),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-              PrimaryButton('افزودن اولین گیاه', () => openScan(context), icon: Ph.plus),
-              TextButton(
-                onPressed: () => tabIndex.value = 2,
-                child: Text('یا از دانشنامه انتخاب کن', style: T.callout.copyWith(color: g.tint, fontWeight: FontWeight.w600)),
               ),
             ]),
           );
         }
 
-        // فهرست ساده: تشنه‌ها اول، بعد به ترتیب نوبت آب بعدی
-        final sorted = [...shown]..sort((a, b) => a.nextWaterAt.compareTo(b.nextWaterAt));
+        // گروه‌بندی بر اساس اتاق
+        final byRoom = <String, List<MyPlant>>{};
+        for (final m in shown) {
+          byRoom.putIfAbsent(m.room, () => []).add(m);
+        }
 
         return ListView(
           padding: EdgeInsets.fromLTRB(20, top, 20, tabBarSpace(context)),
           children: [
-            Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('${fa(list.length)} گیاه · ${fa(rooms.length)} اتاق',
-                      style: T.footnote.copyWith(color: g.muted, fontWeight: FontWeight.w600)),
-                  const TwoWeight('من', 'باغچه‌ی', boldFirst: true, size: 28),
-                ]),
-              ),
-              if (list.isNotEmpty && !App.I.extras.onTrip) ...[
-                Pressable(
-                  label: 'دارم می‌رم سفر',
-                  scale: 0.88,
-                  onTap: () => openTrip(context),
-                  child: Container(
-                    width: 46,
-                    height: 46,
-                    decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: G.softShadow),
-                    child: const Icon(Ph.suitcaseRolling, size: 21, color: Color(0xFF2F7FB8)),
-                  ),
+            header,
+            if (searching) ...[
+              const SizedBox(height: 12),
+              Row(children: [
+                Expanded(child: KField(hint: 'اسم گیاه یا اتاق…', autofocus: true, onChanged: (v) => setState(() => query = v))),
+                const SizedBox(width: 8),
+                GestureDetector(
+                  onTap: () => setState(() {
+                    searching = false;
+                    query = '';
+                  }),
+                  child: Text('لغو', style: KT.sb.copyWith(color: K.leaf)),
                 ),
-                const SizedBox(width: 10),
-              ],
-              Pressable(
-                label: 'افزودن گیاه',
-                scale: 0.88,
-                onTap: () => openScan(context),
-                child: Container(
-                  width: 46,
-                  height: 46,
-                  decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: G.softShadow),
-                  child: Icon(Ph.plus, color: g.ink, size: 24),
-                ),
-              ),
-            ]),
+              ]),
+            ],
             const SizedBox(height: 14),
             SizedBox(
-              height: 42,
+              height: 38,
               child: ListView(scrollDirection: Axis.horizontal, children: [
-                _pill(context, 'همه', filter == null, () => setState(() => filter = null)),
-                if (due > 0) _pill(context, 'تشنه · ${fa(due)}', filter == '#thirsty', () => setState(() => filter = filter == '#thirsty' ? null : '#thirsty')),
-                if (low > 0) _pill(context, 'کم‌نور · ${fa(low)}', filter == '#lowlight', () => setState(() => filter = filter == '#lowlight' ? null : '#lowlight')),
+                KChip('همه', selected: filter == null, onTap: () => setState(() => filter = null)),
+                if (due > 0) ...[
+                  const SizedBox(width: 8),
+                  KChip('تشنه · ${fa(due)}', dot: K.clayAccent, selected: filter == '#thirsty', onTap: () => setState(() => filter = filter == '#thirsty' ? null : '#thirsty')),
+                ],
+                if (low > 0) ...[
+                  const SizedBox(width: 8),
+                  KChip('نور کم · ${fa(low)}', dot: K.sun, selected: filter == '#lowlight', onTap: () => setState(() => filter = filter == '#lowlight' ? null : '#lowlight')),
+                ],
                 if (rooms.length > 1)
-                  for (final r in rooms) _pill(context, r, filter == r, () => setState(() => filter = filter == r ? null : r)),
+                  for (final r in rooms) ...[
+                    const SizedBox(width: 8),
+                    KChip(r, selected: filter == r, onTap: () => setState(() => filter = filter == r ? null : r)),
+                  ],
               ]),
             ),
             if (Account.I.available && !Account.I.signedIn) ...[
               const SizedBox(height: 14),
-              BannerBox('با ورود، از گیاه‌ها و تاریخچه‌شون پشتیبان بگیر تا با عوض کردن گوشی گم نشن.', Ph.cloudArrowUp,
-                  BannerKind.neutral, action: 'ورود', onAction: () => openLogin(context)),
+              KNote('با ورود، از گیاه‌ها و تاریخچه‌شون پشتیبان بگیر تا با عوض کردن گوشی گم نشن.',
+                  icon: Ph.cloudArrowUp, tone: Tone.water, action: 'ورود', onAction: () => openLogin(context)),
             ],
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             if (shown.isEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 40),
-                child: Text('موردی نیست', textAlign: TextAlign.center, style: T.callout.copyWith(color: g.muted)),
+              KEmpty(
+                icon: Ph.magnifyingGlass,
+                title: query.isNotEmpty ? '«$query» تو باغچه‌ت نیست' : 'موردی نیست',
+                body: query.isNotEmpty ? 'شاید با اسم دیگه‌ای ذخیره‌ش کردی. یا همین الان اضافه‌ش کن.' : null,
+                actions: query.isNotEmpty
+                    ? [
+                        KButton('جستجو در دانشنامه', () => tabIndex.value = 2, variant: KVariant.outline, size: KSize.lg),
+                        KButton('اضافه‌اش کن', () => openScan(context), size: KSize.lg, icon: Ph.plus),
+                      ]
+                    : const [],
               )
+            else if (shelf)
+              _Shelves(shown)
             else
-              for (var i = 0; i < sorted.length; i++)
-                StaggerIn(
-                  index: i,
-                  child: Padding(padding: const EdgeInsets.only(bottom: 10), child: _PlantCard(sorted[i])),
-                ),
+              for (final e in byRoom.entries) ...[
+                const SizedBox(height: 10),
+                KSection(e.key, meta: '${fa(e.value.length)} گیاه'),
+                const SizedBox(height: 10),
+                for (var i = 0; i < e.value.length; i++)
+                  StaggerIn(index: i, child: Padding(padding: const EdgeInsets.only(bottom: 12), child: PlantCard(e.value[i]))),
+              ],
             const CuttingsSection(),
           ],
         );
       },
     );
   }
+}
 
-  Widget _pill(BuildContext context, String text, bool on, VoidCallback onTap) {
-    final g = G.of(context);
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
-      child: Pressable(
-        onTap: onTap,
-        scale: 0.94,
-        child: AnimatedContainer(
-          duration: Motion.d(context, Motion.medium),
-          curve: Motion.out,
-          alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: ShapeDecoration(color: on ? g.ink : Colors.white, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(21))),
-          child: Text(text,
-              style: T.footnote.copyWith(color: on ? Colors.white : g.ink, fontWeight: on ? FontWeight.w800 : FontWeight.w600, height: 1.2)),
+/// کارت گیاه در باغچه (کامپوننت Card/Plant فیگما): عکس بیرون‌زده، نام، جا، برچسب وضعیت، حلقه‌ی روزهای آب
+class PlantCard extends StatelessWidget {
+  final MyPlant m;
+  const PlantCard(this.m, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final (_, lightStatus) = lightLabel(m);
+    final lowLight = lightStatus == LuxStatus.low || lightStatus == LuxStatus.dark;
+    final due = m.isDueToday;
+    final days = HomeScreen.daysLeft(m);
+    final askSoil = App.I.prefs.askSoil;
+    final (tagText, tone, icon) = due
+        ? ('امروز آب', Tone.clay, Ph.dropFill)
+        : lowLight
+            ? ('نور کمه', Tone.sun, Ph.sunDim)
+            : days <= 1
+                ? ('فردا آب', Tone.water, Ph.drop)
+                : ('حالش خوبه', Tone.leaf, Ph.leaf);
+    return KCard(
+      padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+      onTap: () => openMyPlant(context, m.id),
+      label: m.nickname,
+      child: Row(children: [
+        PopOutPlant(m.speciesId, file: m.photoPath, size: 64, tile: tone.bg),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(m.nickname, maxLines: 1, overflow: TextOverflow.ellipsis, style: KT.pb),
+            Text(m.room, maxLines: 1, overflow: TextOverflow.ellipsis, style: KT.x.copyWith(color: K.mutedFg)),
+            const SizedBox(height: 6),
+            KTag(tagText, tone: tone, icon: icon),
+          ]),
         ),
-      ),
+        const SizedBox(width: 8),
+        KTap(
+          label: askSoil ? 'خاک ${m.nickname} رو چک کن' : 'به ${m.nickname} آب دادم',
+          scale: 0.9,
+          onTap: () => waterTap(context, m),
+          child: KWaterRing(fraction: HomeScreen.waterLeft(m), daysLeft: days),
+        ),
+      ]),
     );
   }
 }
 
-/// ردیف یک گیاه در فهرست «گیاه‌های من»
-class _PlantCard extends StatelessWidget {
-  final MyPlant m;
-  const _PlantCard(this.m);
+/// نمای قفسه: گیاه‌ها روی طبقه‌های چوبی، دوتا دوتا
+class _Shelves extends StatelessWidget {
+  final List<MyPlant> plants;
+  const _Shelves(this.plants);
 
   @override
   Widget build(BuildContext context) {
-    final g = G.of(context);
-    final (_, lightStatus) = lightLabel(m);
-    final lowLight = lightStatus == LuxStatus.low || lightStatus == LuxStatus.dark;
-    final due = m.isDueToday;
-    final askSoil = App.I.prefs.askSoil;
-    return Pressable(
-      onTap: () => openMyPlant(context, m.id),
-      scale: 0.98,
-      haptic: false,
-      label: m.nickname,
-      child: Container(
-        padding: const EdgeInsetsDirectional.fromSTEB(14, 14, 14, 14),
-        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
-        child: Row(children: [
-          PopOutPlant(m.speciesId,
-              file: m.photoPath,
-              size: 64,
-              tile: due ? g.waterBg : lowLight ? g.warnBg : g.mint),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text(m.nickname, style: T.callout.copyWith(fontWeight: FontWeight.w700, height: 1.35), maxLines: 1, overflow: TextOverflow.ellipsis),
-              Text(m.room, maxLines: 1, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: g.muted)),
-              const SizedBox(height: 4),
-              Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                Text(due ? 'آب: امروز' : 'آب: ${relativeDayFa(m.nextWaterAt)}',
-                    style: T.footnote.copyWith(fontWeight: FontWeight.w800, color: due ? G.water : g.ink, height: 1.3)),
-                if (lowLight) Tag('کم‌نور', g.warnBg, g.warnFg),
+    final rows = <List<MyPlant>>[];
+    for (var i = 0; i < plants.length; i += 2) {
+      rows.add(plants.sublist(i, (i + 2).clamp(0, plants.length)));
+    }
+    return Column(children: [
+      for (final r in rows)
+        Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: SizedBox(
+            height: 230,
+            child: Stack(children: [
+              Positioned(left: 0, right: 0, top: 168, height: 12, child: Container(decoration: ShapeDecoration(color: K.paper, shape: kShape(6)))),
+              Positioned(left: 0, right: 0, top: 180, height: 6, child: Container(decoration: ShapeDecoration(color: K.muted, shape: kShape(3)))),
+              Row(children: [
+                for (final m in r)
+                  Expanded(
+                    child: KTap(
+                      label: m.nickname,
+                      onTap: () => openMyPlant(context, m.id),
+                      child: Column(children: [
+                        SizedBox(height: 170, child: PlantFigure(m.speciesId, file: m.photoPath, shadow: false, radius: BorderRadius.circular(20))),
+                        const SizedBox(height: 20),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          decoration: ShapeDecoration(color: K.card, shape: StadiumBorder(side: const BorderSide(color: K.border))),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            if (m.isDueToday) ...[Container(width: 7, height: 7, decoration: const BoxDecoration(color: K.clayAccent, shape: BoxShape.circle)), const SizedBox(width: 6)],
+                            Text(m.nickname, style: KT.xb),
+                            const SizedBox(width: 6),
+                            Text(m.isDueToday ? 'امروز' : relativeDayFa(m.nextWaterAt), style: KT.x.copyWith(color: K.mutedFg)),
+                          ]),
+                        ),
+                      ]),
+                    ),
+                  ),
+                if (r.length == 1) const Expanded(child: SizedBox()),
               ]),
             ]),
           ),
-          const SizedBox(width: 8),
-          Pressable(
-            label: askSoil ? 'خاک ${m.nickname} رو چک کن' : 'به ${m.nickname} آب دادم',
-            scale: 0.88,
-            onTap: () => waterTap(context, m),
-            child: WaterRing(
-              fraction: HomeScreen.waterLeft(m),
-              size: 48,
-              child: Container(
-                width: 38,
-                height: 38,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(color: due ? G.water : g.ink, shape: BoxShape.circle),
-                child: const Icon(Ph.dropFill, size: 18, color: Colors.white),
-              ),
-            ),
-          ),
-        ]),
-      ),
-    );
+        ),
+    ]);
   }
 }
