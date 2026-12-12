@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
@@ -150,7 +151,7 @@ class FloatingTabBar extends StatelessWidget {
                 shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(27)),
               ),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                SvgPicture.asset(_svg[t], width: 23, height: 23, colorFilter: ColorFilter.mode(on ? accent : idle, BlendMode.srcIn)),
+                _TabIcon(t, on, SvgPicture.asset(_svg[t], width: 23, height: 23, colorFilter: ColorFilter.mode(on ? accent : idle, BlendMode.srcIn))),
                 const SizedBox(height: 2),
                 Text(_tabs[t].label,
                     maxLines: 1,
@@ -224,4 +225,77 @@ class FloatingTabBar extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// حرکت آیکن تب هنگام انتخاب — هر آیکن حرکت مخصوص خودش را دارد:
+/// خانه کمی فشرده و کشیده می‌شود، جوانه از پایین قد می‌کشد، کتاب ورق می‌خورد،
+/// خورشید می‌چرخد و حباب گفتگو تکان می‌خورد. همه با فنر نرم و کمتر از ۷۰۰ میلی‌ثانیه.
+class _TabIcon extends StatefulWidget {
+  final int tab;
+  final bool active;
+  final Widget child;
+  const _TabIcon(this.tab, this.active, this.child);
+
+  @override
+  State<_TabIcon> createState() => _TabIconState();
+}
+
+class _TabIconState extends State<_TabIcon> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 680));
+
+  @override
+  void didUpdateWidget(_TabIcon old) {
+    super.didUpdateWidget(old);
+    if (widget.active && !old.active && !(MediaQuery.maybeOf(context)?.disableAnimations ?? false)) {
+      _c.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  // فنر میرا: از ۰ به ۱ با یک‌بار عبور نرم
+  static double _spring(double t) => 1 - math.exp(-6 * t) * math.cos(9 * t);
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        child: widget.child,
+        builder: (context, child) {
+          if (!_c.isAnimating) return child!;
+          final t = _c.value;
+          final sp = _spring(t);
+          final m = Matrix4.identity();
+          var align = Alignment.center;
+          switch (widget.tab) {
+            case 0: // خانه: فشرده و رها
+              final sx = 1 + 0.18 * math.sin(math.pi * t) * (1 - t);
+              final sy = 1 - 0.16 * math.sin(math.pi * t) * (1 - t);
+              m.translate(0.0, -3 * math.sin(math.pi * t));
+              m.scale(sx, sy);
+              align = Alignment.bottomCenter;
+            case 1: // جوانه: قد کشیدن از ریشه
+              final sy = 0.55 + 0.45 * sp;
+              m.scale(1.0, sy);
+              m.rotateZ(0.12 * math.sin(3 * math.pi * t) * (1 - t));
+              align = Alignment.bottomCenter;
+            case 2: // کتاب: ورق خوردن
+              final sx = 1 - 0.45 * math.sin(math.pi * math.min(1, t * 1.6));
+              m.scale(sx.abs() < 0.2 ? 0.2 : sx, 1.0);
+            case 3: // خورشید: چرخش با کمی درخشش
+              m.rotateZ(math.pi / 2 * sp);
+              final sc = 1 + 0.14 * math.sin(math.pi * t);
+              m.scale(sc, sc);
+            default: // جامعه: تکان دوستانه
+              m.rotateZ(0.32 * math.sin(4 * math.pi * t) * (1 - t));
+              final sc = 1 + 0.1 * math.sin(math.pi * t);
+              m.scale(sc, sc);
+          }
+          return Transform(transform: m, alignment: align, child: child);
+        },
+      );
 }

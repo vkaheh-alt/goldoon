@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../account.dart';
@@ -5,7 +7,9 @@ import '../data/app.dart';
 import '../data/db.dart';
 import '../data/season_tips.dart';
 import '../routes.dart';
+import '../ui/illustrations.dart';
 import '../ui/kit.dart';
+import '../ui/motion_illustration.dart';
 import '../ui/ph.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -223,15 +227,15 @@ class _WeekStrip extends StatelessWidget {
             return Container(
               margin: const EdgeInsets.symmetric(horizontal: 2),
               padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: ShapeDecoration(color: on ? K.primary : Colors.transparent, shape: kShape(16)),
+              decoration: ShapeDecoration(color: on ? K.leafBright : Colors.transparent, shape: kShape(11)),
               child: Column(children: [
-                Text(_wd[d.weekday]!, style: KT.x.copyWith(color: on ? K.leafBright : K.mutedFg)),
-                Text(fa(j[2]), style: KT.sb.copyWith(fontSize: 15, color: on ? K.onPrimary : K.fg)),
+                Text(_wd[d.weekday]!, style: KT.x.copyWith(color: on ? K.fgAlt : K.mutedFg)),
+                Text(fa(j[2]), style: KT.sb.copyWith(fontSize: 14, color: on ? K.onPrimary : K.fg)),
                 const SizedBox(height: 3),
                 Container(
                   width: 5,
                   height: 5,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: water ? (on ? K.leafBright : K.water) : Colors.transparent),
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: water ? K.fgAlt : Colors.transparent),
                 ),
               ]),
             );
@@ -241,7 +245,79 @@ class _WeekStrip extends StatelessWidget {
   }
 }
 
-/// کارت خلاصه‌ی امروز (سبز جنگلی؛ وقتی همه انجام شد سبز روشن)
+/// کارت مراقبت امروز (طبق کارت «قرار سبز امروز» فیگما): تصویرسازی متحرک + شمار کار + نوار اقدام.
+/// همین قالب برای «همه انجام شد» و «باغچه‌ی خالی» هم به‌کار می‌رود.
+class CareCard extends StatelessWidget {
+  final Widget art;
+  final Widget side;
+  final String barText;
+  final String action;
+  final VoidCallback onAction;
+  final String label;
+  const CareCard({super.key, required this.art, required this.side, required this.barText, required this.action, required this.onAction, required this.label});
+
+  static const _bar = Color(0xFFFBF0D6);
+  static const _btn = Color(0xFF2D6A4F);
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        label: label,
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: ShapeDecoration(color: K.leafBright, shape: kShape(25)),
+          child: Column(children: [
+            SizedBox(
+              height: 194,
+              child: Row(children: [
+                Expanded(child: side),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 210,
+                  child: Stack(children: [
+                    // هاله‌ی کرم پشت تصویر
+                    Positioned(
+                      left: 29,
+                      top: 21,
+                      width: 152,
+                      height: 152,
+                      child: Container(decoration: const BoxDecoration(color: K.bg, shape: BoxShape.circle)),
+                    ),
+                    Positioned(left: 6, top: 7, width: 198, height: 180, child: art),
+                  ]),
+                ),
+              ]),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              height: 50,
+              padding: const EdgeInsetsDirectional.fromSTEB(6, 0, 12, 0),
+              decoration: ShapeDecoration(color: _bar, shape: kShape(17)),
+              child: Row(children: [
+                KTap(
+                  label: action,
+                  onTap: onAction,
+                  scale: 0.96,
+                  child: Container(
+                    height: 38,
+                    constraints: const BoxConstraints(minWidth: 132),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    alignment: Alignment.center,
+                    decoration: ShapeDecoration(color: _btn, shape: kShape(12)),
+                    child: Text(action, style: KT.sb.copyWith(fontSize: 14, fontWeight: FontWeight.w700, color: _bar, height: 22 / 14)),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(barText, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, style: KT.x.copyWith(fontSize: 12, color: K.night, height: 18 / 12)),
+                ),
+              ]),
+            ),
+          ]),
+        ),
+      );
+}
+
 class _TodayHero extends StatelessWidget {
   final List<MyPlant> due, done;
   final MyPlant? next;
@@ -251,63 +327,51 @@ class _TodayHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final allDone = due.isEmpty;
-    final total = due.length + done.length;
-    final bg = allDone ? K.leafBright : K.primary;
-    final fg = allDone ? K.night : K.onPrimary;
-    final sub = allDone ? K.primary : K.leafBright;
-    final title = allDone
-        ? (done.isEmpty ? 'امروز کاری نیست' : 'همه سیراب‌ان!')
-        : due.length == 1
-            ? 'یه کار برای امروز'
-            : '${fa(due.length)} کار برای امروز';
-    final subtitle = allDone
-        ? (next == null ? 'از گیاه‌هات لذت ببر' : 'بعدی: ${relativeDayFa(next!.nextWaterAt)} · ${next!.nickname}')
-        : App.I.prefs.askSoil
-            ? 'قبل از آب، خاکشون رو لمس کن'
-            : 'نوبت آب ${due.first.nickname}${due.length > 1 ? ' و بقیه' : ''}';
-    final pics = [...due, ...done, if (next != null) next!].where((m) => PlantFigure.isCutout(m.speciesId, m.photoPath)).map((m) => m.speciesId).toSet().take(2).toList();
-    return KTap(
-      onTap: allDone ? null : onCheck,
-      label: '$title. $subtitle',
-      scale: 0.98,
-      child: Container(
-        height: 160,
-        decoration: ShapeDecoration(color: bg, shape: kShape(28)),
-        clipBehavior: Clip.antiAlias,
-        child: Stack(children: [
-          for (var k = pics.length - 1; k >= 0; k--)
-            Positioned(
-              left: k == 0 ? -4 : 96,
-              bottom: -8,
-              width: k == 0 ? 140 : 96,
-              height: k == 0 ? 150 : 100,
-              child: ExcludeSemantics(child: PlantFigure(pics[k], shadow: false)),
-            ),
-          PositionedDirectional(
-            top: 22,
-            start: 22,
-            end: pics.isEmpty ? 22 : 140,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, style: KT.title.copyWith(color: fg, fontWeight: FontWeight.w900)),
-              Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis, style: KT.sm.copyWith(color: sub)),
-            ]),
+    if (allDone) {
+      final title = done.isEmpty ? 'امروز کاری نیست' : 'همه سیراب!';
+      final nextText = next == null ? 'از گیاه‌هات لذت ببر' : 'بعدی: ${relativeDayFa(next!.nextWaterAt)} · ${next!.nickname}';
+      return CareCard(
+        label: '$title. $nextText',
+        art: const MotionIllustration(illRelax),
+        side: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: const BoxDecoration(color: K.primary, shape: BoxShape.circle),
+            child: const Icon(Ph.check, color: K.leafBright, size: 24),
           ),
-          if (total > 0)
-            PositionedDirectional(
-              start: 22,
-              bottom: 24,
-              child: Row(children: [
-                for (var k = 0; k < total.clamp(1, 6); k++)
-                  Container(
-                    width: 36,
-                    height: 8,
-                    margin: const EdgeInsetsDirectional.only(end: 6),
-                    decoration: ShapeDecoration(color: k < done.length ? (allDone ? K.primary : K.leafBright) : fg.withOpacity(0.2), shape: const StadiumBorder()),
-                  ),
-              ]),
+          const SizedBox(height: 8),
+          Text(title, textAlign: TextAlign.center, style: KT.pb.copyWith(fontSize: 16, fontWeight: FontWeight.w900, color: K.primary, height: 1.3)),
+        ]),
+        barText: nextText,
+        action: 'دیدن باغچه',
+        onAction: () => tabIndex.value = 1,
+      );
+    }
+    final total = due.length + done.length;
+    final minutes = math.max(1, (due.length * 1.5).round());
+    return CareCard(
+      label: '${fa(due.length)} کار برای امروز',
+      art: const MotionIllustration(illHero, flip: true, fx: gardenerFx),
+      side: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Text(fa(due.length), style: KT.display.copyWith(fontSize: 37, fontWeight: FontWeight.w900, color: K.primary, height: 39 / 37)),
+        Text('کار برای امروز', style: KT.sb.copyWith(fontSize: 13, fontWeight: FontWeight.w700, color: K.primary, height: 17 / 13)),
+        const SizedBox(height: 4),
+        Row(mainAxisSize: MainAxisSize.min, children: [
+          for (var k = 0; k < total.clamp(1, 6); k++)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 320),
+              curve: Curves.easeOutCubic,
+              width: k == done.length ? 16 : 8,
+              height: 4,
+              margin: const EdgeInsets.symmetric(horizontal: 2),
+              decoration: ShapeDecoration(color: K.primary.withOpacity(k <= done.length ? 1 : 0.3), shape: const StadiumBorder()),
             ),
         ]),
-      ),
+      ]),
+      barText: 'حدود ${fa(minutes)} دقیقه وقت می‌گیره',
+      action: 'شروع مراقبت امروز',
+      onAction: onCheck,
     );
   }
 }
@@ -352,25 +416,24 @@ class TaskRow extends StatelessWidget {
   }
 }
 
-/// وقتی باغچه خالی است
+/// وقتی باغچه خالی است (همان قالب کارت مراقبت)
 class _EmptyToday extends StatelessWidget {
   const _EmptyToday();
 
   @override
   Widget build(BuildContext context) => Column(children: [
-        Container(
-          height: 280,
-          decoration: ShapeDecoration(color: K.paper, shape: kShape(32)),
-          clipBehavior: Clip.antiAlias,
-          child: Stack(children: [
-            Positioned(left: 0, right: 0, bottom: 0, height: 70, child: Container(color: K.muted)),
-            const Positioned(left: 0, right: 0, bottom: 40, height: 210, child: PlantFigure('epipremnum-aureum', shadow: false)),
+        CareCard(
+          label: 'باغچه‌ت هنوز خالیه',
+          art: const MotionIllustration(illEmpty),
+          side: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text('باغچه‌ت هنوز خالیه', textAlign: TextAlign.center, style: KT.pb.copyWith(fontSize: 16, fontWeight: FontWeight.w900, color: K.primary, height: 1.35)),
+            const SizedBox(height: 4),
+            Text('اولین گیاهت رو اضافه کن', textAlign: TextAlign.center, style: KT.x.copyWith(fontSize: 12, color: K.primary)),
           ]),
+          barText: 'هر روز می‌گم دقیقاً چی لازم داره',
+          action: 'اضافه کردن گیاه',
+          onAction: () => openScan(context),
         ),
-        const SizedBox(height: 20),
-        const KTitle('باغچه‌ت هنوز خالیه', subtitle: 'یه گیاه اضافه کن تا هر روز بدونی دقیقاً چی لازم داره.', align: TextAlign.center),
-        const SizedBox(height: 20),
-        KButton('اضافه کردن اولین گیاه', () => openScan(context), icon: Ph.plus),
         const SizedBox(height: 8),
         KButton('نمی‌دونم چی بخرم · مشاور گیاه', () => openAdvisor(context), variant: KVariant.ghost, size: KSize.lg),
       ]);
