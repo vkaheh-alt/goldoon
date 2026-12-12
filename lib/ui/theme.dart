@@ -181,13 +181,16 @@ ThemeData buildTheme(Brightness b) {
   );
   return base.copyWith(
     textTheme: base.textTheme.apply(fontFamily: 'Vazirmatn', bodyColor: g.ink, displayColor: g.ink),
-    appBarTheme: AppBarTheme(
-      backgroundColor: g.ground,
-      foregroundColor: g.ink,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Color(0xFFF4F1EA),
+      foregroundColor: Color(0xFF1A1F1C),
       elevation: 0,
       scrolledUnderElevation: 0,
+      centerTitle: false,
+      titleSpacing: 4,
       surfaceTintColor: Colors.transparent,
       systemOverlayStyle: SystemUiOverlayStyle.dark,
+      titleTextStyle: TextStyle(fontFamily: 'Vazirmatn', fontSize: 20, fontWeight: FontWeight.w800, color: Color(0xFF1A1F1C)),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: g.card,

@@ -6,6 +6,7 @@ import '../data/extras.dart';
 import '../data/plant.dart';
 import '../routes.dart';
 import '../ui/leaf.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -38,10 +39,9 @@ class PlacePicker extends StatelessWidget {
             child: AnimatedContainer(
               duration: Motion.d(context, Motion.medium),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: ShapeDecoration(color: on ? const Color(0xFFEAF6EF) : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: on ? G.leaf : Colors.transparent, width: 2))),
+              decoration: ShapeDecoration(color: K.card, shape: kShape(20, side: on ? K.primary : K.border, width: on ? 2 : 1)),
               child: Row(children: [
-                Icon(p.estimated && p.measuredAt == null ? Ph.sunHorizon : Ph.sunFill,
-                    color: on ? g.tint : g.warnFg, size: 22),
+                KGlyph(p.estimated && p.measuredAt == null ? Ph.sunHorizon : Ph.sunFill, tone: Tone.sun, size: 40),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -49,7 +49,7 @@ class PlacePicker extends StatelessWidget {
                     Text(sub, style: T.caption.copyWith(color: g.muted)),
                   ]),
                 ),
-                if (on) Icon(Ph.checkCircleFill, color: g.tint),
+                KRadio(on),
               ]),
             ),
           ),
@@ -161,19 +161,18 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
   Widget _purpose() {
     final g = G.of(context);
     final opts = [
-      (Purpose.home, Ill.house, 'خونه‌ی خودم', 'با نور همون اتاق'),
-      (Purpose.gift, Ill.gift, 'هدیه', 'کم‌دردسر و بی‌خطر برای هر کسی'),
-      (Purpose.office, Ill.office, 'محل کار', 'آخر هفته‌ها بی‌آب'),
-      (Purpose.sunny, Ill.sun, 'کنار پنجره‌ی آفتابی', 'آفتاب مستقیم'),
+      (Purpose.home, Ph.house, Tone.leaf, 'خونه‌ی خودم', 'با نور همون اتاق'),
+      (Purpose.gift, Ph.giftFill, Tone.clay, 'هدیه', 'کم‌دردسر و بی‌خطر برای هر کسی'),
+      (Purpose.office, Ph.briefcaseFill, Tone.water, 'محل کار', 'آخر هفته‌ها بی‌آب'),
+      (Purpose.sunny, Ph.sun, Tone.sun, 'کنار پنجره‌ی آفتابی', 'آفتاب مستقیم'),
     ];
     return _frame(
       cta: 'ادامه',
       onNext: purpose == null ? null : () => setState(() => step = purpose == Purpose.gift ? 2 : 1),
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Center(child: Illus(Ill.pottedPlant, size: 120, float: true)),
-        const SizedBox(height: 10),
-        const TwoWeight('رو برای چی می‌خوای؟', 'گیاه', boldFirst: true, size: 28),
-        Text('با ۳ سؤال کوتاه، گیاه‌هایی رو نشونت می‌دم که اون‌جا زنده می‌مونن.', style: T.callout.copyWith(color: g.muted)),
+        const KGlyph(Ph.giftFill, tone: Tone.sun, size: 56),
+        const SizedBox(height: 14),
+        const KTitle('چه گیاهی بخرم؟', subtitle: 'با ۳ سؤال کوتاه، گیاه‌هایی رو نشونت می‌دم که اون‌جا زنده می‌مونن.'),
         const SizedBox(height: 16),
         GridView.count(
           crossAxisCount: 2,
@@ -183,7 +182,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
           crossAxisSpacing: 10,
           childAspectRatio: 1.15,
           children: [
-            for (final (k, icon, title, sub) in opts)
+            for (final (k, icon, tone, title, sub) in opts)
               Semantics(
                 selected: purpose == k,
                 child: Pressable(
@@ -193,12 +192,12 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
                   child: AnimatedContainer(
                     duration: Motion.d(context, Motion.medium),
                     padding: const EdgeInsets.all(14),
-                    decoration: ShapeDecoration(color: purpose == k ? g.tint : g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(24))),
+                    decoration: ShapeDecoration(color: K.card, shape: kShape(22, side: purpose == k ? K.primary : K.border, width: purpose == k ? 2 : 1)),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Illus(icon, size: 44),
+                      Row(children: [KGlyph(icon, tone: tone, size: 44), const Spacer(), KRadio(purpose == k)]),
                       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(title, style: T.callout.copyWith(fontWeight: FontWeight.w800, color: purpose == k ? Colors.white : g.ink)),
-                        Text(sub, style: T.caption.copyWith(fontSize: 11, color: purpose == k ? Colors.white : g.muted)),
+                        Text(title, style: KT.sb),
+                        Text(sub, style: KT.x.copyWith(fontSize: 11, color: K.mutedFg)),
                       ]),
                     ]),
                   ),
@@ -216,13 +215,11 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
   }
 
   Widget _place() {
-    final g = G.of(context);
     return _frame(
       cta: 'ادامه',
       onNext: place == null ? null : () => setState(() => step = 2),
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const TwoWeight('می‌ذاریش؟', 'کجا', boldFirst: true, size: 28),
-        Text('نور مهم‌ترین چیزه. اگه قبلاً نور جایی رو سنجیدی، همونو انتخاب کن.', style: T.callout.copyWith(color: g.muted)),
+        const KTitle('کجا می‌ذاریش؟', subtitle: 'نور مهم‌ترین چیزه. اگه قبلاً نور جایی رو سنجیدی، همونو انتخاب کن.'),
         const SizedBox(height: 16),
         ListenableBuilder(
           listenable: App.I,
@@ -237,9 +234,9 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
     Widget yesNo(String q, bool? v, ValueChanged<bool> set, {String yes = 'آره', String no = 'نه'}) => Container(
           margin: const EdgeInsets.only(bottom: 10),
           padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
-          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(22))),
+          decoration: ShapeDecoration(color: K.card, shape: kShape(22, side: K.border)),
           child: Row(children: [
-            Expanded(child: Text(q, style: T.callout.copyWith(fontWeight: FontWeight.w700))),
+            Expanded(child: Text(q, style: KT.sb)),
             for (final (label, val) in [(yes, true), (no, false)]) ...[
               const SizedBox(width: 6),
               Pressable(
@@ -251,8 +248,8 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
                   height: 42,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   alignment: Alignment.center,
-                  decoration: ShapeDecoration(color: v == val ? g.ink : g.fill, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(21))),
-                  child: Text(label, style: T.footnote.copyWith(fontWeight: FontWeight.w700, color: v == val ? Colors.white : g.ink)),
+                  decoration: ShapeDecoration(color: v == val ? K.primary : K.muted, shape: const StadiumBorder()),
+                  child: Text(label, style: KT.sb.copyWith(color: v == val ? K.onPrimary : K.fg)),
                 ),
               ),
             ],
@@ -263,7 +260,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
       cta: 'ببین چی پیشنهاد می‌کنم',
       onNext: (gift || pets != null) && (purpose == Purpose.office || weekly != null) ? () => setState(() => step = 3) : null,
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const TwoWeight('کوتاه دیگه', 'دو سؤال', boldFirst: true, size: 28),
+        const KTitle('دو سؤال کوتاه دیگه'),
         const SizedBox(height: 16),
         if (!gift) yesNo('گربه یا سگ داری؟', pets, (v) => setState(() => pets = v)),
         if (gift)
@@ -331,9 +328,9 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
       child: Container(
         height: 34,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(17))),
+        decoration: ShapeDecoration(color: K.muted, shape: const StadiumBorder()),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(text, style: T.caption.copyWith(fontWeight: FontWeight.w700)),
+          Text(text, style: KT.xb),
           const SizedBox(width: 4),
           Icon(Ph.pencilSimpleFill, size: 13, color: g.muted),
         ]),
