@@ -47,12 +47,12 @@ void main() {
     testWidgets(e.key, (t) async {
       // ignore: avoid_print
       print('[${e.key}] setup');
-      await setupApp();
+      await t.runAsync(() => setupApp().timeout(const Duration(seconds: 20)));
       await shoot(t, e.key, e.value());
     });
   }
   testWidgets('03_today_empty', (t) async {
-    await setupApp(empty: true);
+    await t.runAsync(() => setupApp(empty: true).timeout(const Duration(seconds: 20)));
     await shoot(t, '03_today_empty', tabbed(0, const HomeScreen()));
   });
 }
