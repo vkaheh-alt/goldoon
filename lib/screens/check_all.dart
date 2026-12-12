@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/app.dart';
 import '../data/db.dart';
 import '../data/watering.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -52,7 +53,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
         padding: EdgeInsets.fromLTRB(16, top + 12, 16, 0),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            FillIconButton(Ph.x, 'بستن', () => Navigator.of(context).pop()),
+            KIconButton(Ph.x, 'بستن', () => Navigator.of(context).pop(), variant: KVariant.outline),
             const SizedBox(width: 12),
             Expanded(
               child: Semantics(
@@ -64,7 +65,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
                       child: AnimatedContainer(
                         duration: Motion.d(context, Motion.medium),
                         height: 6,
-                        decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(3)), color: k < i ? g.tint : (k == i ? G.leaf.withOpacity(0.45) : const Color(0xFFDADAD6))),
+                        decoration: ShapeDecoration(shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(3)), color: k < i ? K.primary : (k == i ? K.leafBright : K.border)),
                       ),
                     ),
                   ],
@@ -88,7 +89,6 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
   }
 
   Widget _card(BuildContext context, MyPlant m) {
-    final g = G.of(context);
     final p = App.I.plants.byId(m.speciesId);
     return SingleChildScrollView(
       key: ValueKey(m.id),
@@ -96,17 +96,17 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Container(
           height: 200,
-          decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(32))),
+          decoration: ShapeDecoration(color: K.paper, shape: kShape(28)),
           clipBehavior: Clip.antiAlias,
           child: Row(children: [
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(8, 20, 20, 20),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.end, children: [
-                  Text(m.room, style: T.caption.copyWith(color: g.tint, fontWeight: FontWeight.w800)),
-                  Text(m.nickname, maxLines: 2, overflow: TextOverflow.ellipsis, style: T.title2.copyWith(fontSize: 24, height: 1.3)),
+                  Text(m.room, style: KT.xb.copyWith(color: K.leaf)),
+                  Text(m.nickname, maxLines: 2, overflow: TextOverflow.ellipsis, style: KT.h1.copyWith(height: 1.3)),
                   Text('${p?.nameFa ?? ''} · آخرین آب ${relativeDayFa(m.lastWateredAt)}',
-                      maxLines: 2, overflow: TextOverflow.ellipsis, style: T.caption.copyWith(color: G.faint)),
+                      maxLines: 2, overflow: TextOverflow.ellipsis, style: KT.sm.copyWith(color: K.mutedFg)),
                 ]),
               ),
             ),
@@ -141,13 +141,13 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
             height: 96,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: g.mint,
+              color: K.leafSubtle,
             ),
-            child: Icon(Ph.check, size: 48, color: g.tint),
+            child: const Icon(Ph.check, size: 48, color: K.primary),
           ),
         ),
         const SizedBox(height: 18),
-        const Text('امروز تموم شد', style: T.title1, textAlign: TextAlign.center),
+        const Text('امروز تموم شد', style: KT.title, textAlign: TextAlign.center),
         const SizedBox(height: 16),
         GroupedSection(dividerInset: 16, rows: [
           for (final m in queue)
