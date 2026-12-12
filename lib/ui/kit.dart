@@ -447,7 +447,7 @@ class KTag extends StatelessWidget {
     Tone.neutral: 'assets/icons/info.svg',
     Tone.primary: 'assets/icons/leaf.svg',
   };
-  static const _generic = {Ph.leaf, Ph.sunDim, Ph.drop, Ph.dropFill};
+  static const _generic = [Ph.leaf, Ph.sunDim, Ph.drop, Ph.dropFill];
 
   @override
   Widget build(BuildContext context) {
