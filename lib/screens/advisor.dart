@@ -135,8 +135,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
                 tooltip: 'فهرست خرید',
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const WishlistScreen())),
                 icon: const Icon(Ph.bookmarkSimpleFill),
-              ),
-          ],
+              ), ...kHomeActions(context)],
         ),
         body: AnimatedSwitcher(
           duration: Motion.d(context, Motion.medium),
@@ -421,7 +420,7 @@ class WishlistScreen extends StatelessWidget {
         final ids = App.I.extras.wishlist;
         return Scaffold(
           backgroundColor: g.ground,
-          appBar: AppBar(backgroundColor: g.ground, title: Text('فهرست خرید', style: T.headline.copyWith(fontWeight: FontWeight.w800))),
+          appBar: AppBar(backgroundColor: g.ground, title: Text('فهرست خرید', style: T.headline.copyWith(fontWeight: FontWeight.w800)), actions: kHomeActions(context)),
           body: ids.isEmpty
               ? const Center(child: StateMessage(Ph.bookmarkSimple, 'فهرست خالیه', 'از مشاور خرید، گیاه‌های دلخواهت رو ذخیره کن.'))
               : ListView(padding: const EdgeInsets.all(20), children: [
@@ -466,7 +465,7 @@ class _SurviveScreenState extends State<SurviveScreen> {
   Widget build(BuildContext context) {
     final g = G.of(context);
     final p = App.I.plants.byId(widget.speciesId);
-    if (p == null) return Scaffold(appBar: AppBar());
+    if (p == null) return Scaffold(appBar: AppBar(actions: kHomeActions(context)));
     return Scaffold(
       backgroundColor: g.ground,
       appBar: AppBar(
@@ -476,8 +475,7 @@ class _SurviveScreenState extends State<SurviveScreen> {
           onPressed: () => place == null ? Navigator.of(context).pop() : setState(() => place = null),
           icon: const Icon(Ph.arrowRight),
         ),
-        title: Text('زنده می‌مونه؟', style: T.headline.copyWith(fontWeight: FontWeight.w800)),
-      ),
+        title: Text('زنده می‌مونه؟', style: T.headline.copyWith(fontWeight: FontWeight.w800)), actions: kHomeActions(context)),
       body: AnimatedSwitcher(
         duration: Motion.d(context, Motion.medium),
         child: place == null ? _pick(p) : _result(p, place!),

@@ -93,6 +93,8 @@ class _ScanScreenState extends State<ScanScreen> {
               _glassBtn(Ph.x, 'بستن', () => Navigator.of(context).pop()),
               const Spacer(),
               _glassBtn(Ph.slidersHorizontal, 'تنظیمات شناسایی', () => openSettings(context)),
+              const SizedBox(width: 10),
+              const KHomeButton(glass: true),
             ]),
           ),
           if (result == null || busy) ...[

@@ -151,6 +151,8 @@ class _MyPlantScreenState extends State<MyPlantScreen> {
                         KIconButton(Ph.caretLeft, 'بازگشت', () => Navigator.of(context).pop(), variant: KVariant.outline, mirror: true),
                         const Spacer(),
                         KIconButton(Ph.pencilSimple, 'ویرایش گیاه', () => _edit(m), variant: KVariant.outline),
+                        const SizedBox(width: 8),
+                        const KHomeButton(),
                       ]),
                     ),
                     if (p != null)

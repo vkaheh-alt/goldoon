@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../data/app.dart';
 import '../native.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -69,7 +70,7 @@ class _CalibrationScreenState extends State<CalibrationScreen> {
     final stable = LuxMath.isStable(window);
     return Scaffold(
       backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: const Text('کالیبره کردن لوکس‌متر', style: T.headline)),
+      appBar: AppBar(backgroundColor: g.ground, title: const Text('کالیبره کردن لوکس‌متر', style: T.headline), actions: kHomeActions(context)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         GroupedSection(dividerInset: 16, rows: [
           for (final (i, t) in [

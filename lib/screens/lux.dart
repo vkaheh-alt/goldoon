@@ -9,6 +9,7 @@ import '../data/app.dart';
 import '../data/plant.dart';
 import '../native.dart';
 import '../routes.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -201,6 +202,7 @@ class _LuxScreenState extends State<LuxScreen> {
                     ),
                     const SizedBox(width: 8),
                     _GlassCircle(icon: Ph.question, label: 'راهنما', onTap: _guide),
+                    if (!widget.fromTab) ...[const SizedBox(width: 8), const KHomeButton(glass: true)],
                   ]),
                   const SizedBox(height: 12),
                   Align(

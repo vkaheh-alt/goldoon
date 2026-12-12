@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/app.dart';
 import '../data/diseases.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -20,7 +21,7 @@ class ProblemScreen extends StatelessWidget {
     final p = repo.byId(id);
     if (p == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(actions: kHomeActions(context)),
         body: const Center(child: StateMessage(Ph.question, 'پیدا نشد', '')),
       );
     }
@@ -29,7 +30,7 @@ class ProblemScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: Text(p.kindFa, style: T.headline)),
+      appBar: AppBar(backgroundColor: g.ground, title: Text(p.kindFa, style: T.headline), actions: kHomeActions(context)),
       body: ListView(padding: EdgeInsets.fromLTRB(16, 4, 16, 32 + MediaQuery.of(context).padding.bottom), children: [
         Text(p.nameFa, style: T.title1.copyWith(fontWeight: FontWeight.w800)),
         LtrText(p.nameEn, style: T.callout.copyWith(color: g.muted)),
@@ -245,7 +246,7 @@ class ProblemsScreen extends StatelessWidget {
     final all = App.I.diseases.problems;
     return Scaffold(
       backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: const Text('آفت‌ها و بیماری‌ها', style: T.headline)),
+      appBar: AppBar(backgroundColor: g.ground, title: const Text('آفت‌ها و بیماری‌ها', style: T.headline), actions: kHomeActions(context)),
       body: ListView(padding: EdgeInsets.fromLTRB(16, 4, 16, 32 + MediaQuery.of(context).padding.bottom), children: [
         for (final k in _order)
           if (all.where((p) => p.kind == k).isNotEmpty) ...[

@@ -190,7 +190,7 @@ class _DiagnoseScreenState extends State<DiagnoseScreen> {
                         ),
                 ),
                 const SizedBox(width: 12),
-                FillIconButton(Ph.house, 'صفحه‌ی اصلی', () => Navigator.of(context).popUntil((r) => r.isFirst)),
+                const KHomeButton(),
               ]),
             ),
             Padding(

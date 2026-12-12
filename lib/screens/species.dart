@@ -19,7 +19,7 @@ class SpeciesScreen extends StatelessWidget {
     final p = App.I.plants.byId(id);
     if (p == null) {
       return Scaffold(
-        appBar: AppBar(),
+        appBar: AppBar(actions: kHomeActions(context)),
         body: const Center(
           child: StateMessage(Ph.wind, 'این گیاه در دانشنامه نیست', 'شاید از نسخه‌ی جدید دانشنامه حذف شده. از جستجو پیداش کن.'),
         ),
@@ -204,6 +204,7 @@ class _SpeciesBody extends StatelessWidget {
           right: 12,
           child: KIconButton(Ph.caretLeft, 'بازگشت', () => Navigator.of(context).pop(), variant: KVariant.outline, mirror: true),
         ),
+        Positioned(top: top + 6, left: 12, child: const KHomeButton()),
         Positioned(
           left: 0,
           right: 0,

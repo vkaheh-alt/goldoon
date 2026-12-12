@@ -10,6 +10,7 @@ import '../data/db.dart';
 import '../doctor.dart';
 import '../routes.dart';
 import '../ui/glass.dart';
+import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -121,8 +122,7 @@ class _DoctorScreenState extends State<DoctorScreen> {
               if (title != null) Text(title, style: T.caption.copyWith(color: g.muted)),
             ]),
           ),
-        ]),
-      ),
+        ]), actions: kHomeActions(context)),
       body: !DoctorService.available
           ? const Center(
               child: StateMessage(Ph.firstAidKit, 'گیاه‌پزشک هنوز وصل نیست',

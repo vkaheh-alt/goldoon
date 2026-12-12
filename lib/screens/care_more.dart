@@ -396,13 +396,13 @@ class PropagateScreen extends StatelessWidget {
     final g = G.of(context);
     final app = App.I;
     final p = app.plants.byId(speciesId);
-    if (p == null || p.propagationFa == null) return Scaffold(appBar: AppBar());
+    if (p == null || p.propagationFa == null) return Scaffold(appBar: AppBar(actions: kHomeActions(context)));
     final stem = isStemCutting(p);
     final offSeason = summerOnly(p) && !isSummerMonth(DateTime.now().month);
     final name = parentName ?? p.nameFa;
     return Scaffold(
       backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: Text(stem ? 'قلمه‌ی ساقه' : 'تکثیر', style: T.headline.copyWith(fontWeight: FontWeight.w800))),
+      appBar: AppBar(backgroundColor: g.ground, title: Text(stem ? 'قلمه‌ی ساقه' : 'تکثیر', style: T.headline.copyWith(fontWeight: FontWeight.w800)), actions: kHomeActions(context)),
       body: ListView(padding: EdgeInsets.fromLTRB(20, 0, 20, 24 + MediaQuery.of(context).padding.bottom), children: [
         Row(children: [
           SizedBox(width: 80, height: 96, child: PlantFigure(p.id, radius: BorderRadius.circular(18))),
@@ -626,7 +626,7 @@ class _AskScreenState extends State<AskScreen> {
 
     return Scaffold(
       backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: Text('گیاهم چشه؟', style: T.headline.copyWith(fontWeight: FontWeight.w800))),
+      appBar: AppBar(backgroundColor: g.ground, title: Text('گیاهم چشه؟', style: T.headline.copyWith(fontWeight: FontWeight.w800)), actions: kHomeActions(context)),
       body: ListView(padding: EdgeInsets.fromLTRB(20, 0, 20, 24 + MediaQuery.of(context).padding.bottom), children: [
         Row(children: [
           Illus(asked && matches.isNotEmpty ? Ill.magnifier : Ill.stethoscope, size: 70),

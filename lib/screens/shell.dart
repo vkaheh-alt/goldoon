@@ -1,6 +1,7 @@
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import '../ui/kit.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../data/app.dart';
@@ -29,6 +30,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     shellMounted = true;
+    KNav.onHome = () => tabIndex.value = 0;
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _handleLaunch());
   }

@@ -74,6 +74,8 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
             ),
             const SizedBox(width: 12),
             Text('${fa(done ? queue.length : i + 1)} از ${fa(queue.length)}', style: T.footnote.copyWith(color: g.muted)),
+            const SizedBox(width: 8),
+            const KHomeButton(),
           ]),
           Expanded(
             child: queue.isEmpty

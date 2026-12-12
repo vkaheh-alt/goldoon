@@ -478,7 +478,7 @@ class _AskCommunityScreenState extends State<AskCommunityScreen> {
     final ctx = _context;
     return Scaffold(
       backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: const Text('سؤال تازه', style: T.headline)),
+      appBar: AppBar(backgroundColor: g.ground, title: const Text('سؤال تازه', style: T.headline), actions: kHomeActions(context)),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 24), children: [
         // گیاه
         Pressable(
@@ -946,8 +946,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
                 if (qq.mine) const PopupMenuItem(value: 'delete', child: Text('پاک کردن سؤال')),
                 if (!qq.mine) const PopupMenuItem(value: 'report', child: Text('گزارش سؤال')),
               ],
-            ),
-        ],
+            ), ...kHomeActions(context)],
       ),
       body: loading
           ? const Center(child: CircularProgressIndicator.adaptive())
@@ -1263,7 +1262,7 @@ class _PhotoView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: Colors.black,
-        appBar: AppBar(backgroundColor: Colors.black, foregroundColor: Colors.white),
+        appBar: AppBar(backgroundColor: Colors.black, foregroundColor: Colors.white, actions: kHomeActions(context)),
         body: Center(child: InteractiveViewer(maxScale: 4, child: Image.network(url))),
       );
 }
@@ -1383,7 +1382,7 @@ class FaqScreen extends StatelessWidget {
     final sources = <String, DxSource>{for (final p in probs) for (final s in p.sources) s.url: s};
     return Scaffold(
       backgroundColor: g.ground,
-      appBar: AppBar(backgroundColor: g.ground, title: const Text('پرسش‌های پرتکرار', style: T.headline)),
+      appBar: AppBar(backgroundColor: g.ground, title: const Text('پرسش‌های پرتکرار', style: T.headline), actions: kHomeActions(context)),
       body: f == null
           ? const Center(child: StateMessage(Ph.question, 'پیدا نشد', ''))
           : ListView(padding: EdgeInsets.fromLTRB(20, 4, 20, 32 + MediaQuery.of(context).padding.bottom), children: [

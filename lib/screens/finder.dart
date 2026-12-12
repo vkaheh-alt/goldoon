@@ -143,6 +143,8 @@ class _FinderScreenState extends State<FinderScreen> {
                 ),
               ),
             ),
+            const SizedBox(width: 8),
+            const KHomeButton(),
           ]),
         ),
         Positioned(
@@ -255,6 +257,7 @@ class FinderResultsScreen extends StatelessWidget {
           right: 16,
           child: GlassIconButton(icon: Ph.arrowRight, label: 'بازگشت', onTap: () => Navigator.of(context).pop()),
         ),
+        Positioned(top: top + 12, left: 16, child: const KHomeButton()),
         Positioned(
           left: 0,
           right: 0,

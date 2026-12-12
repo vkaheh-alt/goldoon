@@ -229,6 +229,49 @@ class KIconButton extends StatelessWidget {
   }
 }
 
+// ───────────── برگشت به خانه از هر جای اپ ─────────────
+
+/// Shell این را تنظیم می‌کند تا بعد از بستن همه‌ی صفحه‌ها، تب «امروز» انتخاب شود
+class KNav {
+  static VoidCallback? onHome;
+}
+
+void kGoHome(BuildContext context) {
+  Navigator.of(context, rootNavigator: true).popUntil((r) => r.isFirst);
+  KNav.onHome?.call();
+}
+
+/// دکمه‌ی خانه (همان آیکن تب «امروز») — گوشه‌ی بالا چپ همه‌ی صفحه‌های داخلی.
+/// روی صفحه‌های اصلی (وقتی صفحه‌ای برای بستن نیست) چیزی نشان نمی‌دهد.
+class KHomeButton extends StatelessWidget {
+  final bool glass;
+  const KHomeButton({super.key, this.glass = false});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!(ModalRoute.of(context)?.canPop ?? false)) return const SizedBox.shrink();
+    final fg = glass ? Colors.white : K.fg;
+    return KTap(
+      label: 'خانه',
+      onTap: () => kGoHome(context),
+      scale: 0.9,
+      child: Container(
+        width: 44,
+        height: 44,
+        alignment: Alignment.center,
+        decoration: ShapeDecoration(
+          color: glass ? Colors.white.withOpacity(0.14) : Colors.white,
+          shape: CircleBorder(side: BorderSide(color: glass ? Colors.white.withOpacity(0.22) : K.border)),
+        ),
+        child: SvgPicture.asset('assets/icons/home-2.svg', width: 20, height: 20, colorFilter: ColorFilter.mode(fg, BlendMode.srcIn)),
+      ),
+    );
+  }
+}
+
+/// برای AppBarهای قدیمی‌تر: دکمه‌ی خانه در انتهای actions (سمت چپ)
+List<Widget> kHomeActions(BuildContext context) => const [KHomeButton(), SizedBox(width: 12)];
+
 // ───────────── ساختار صفحه ─────────────
 
 /// سرصفحه‌ی راست‌به‌چپ: بازگشت در راست، عنوان، کار اضافه در چپ
@@ -250,7 +293,8 @@ class KHeader extends StatelessWidget {
         else
           const SizedBox(width: 8),
         Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: KT.h3.copyWith(color: color))),
-        if (action != null) action! else const SizedBox(width: 44),
+        if (action != null) ...[action!, const SizedBox(width: 8)],
+        if (back) const KHomeButton() else if (action == null) const SizedBox(width: 44),
       ]),
     );
   }
