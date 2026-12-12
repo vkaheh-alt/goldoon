@@ -53,6 +53,23 @@ jobs:
           set -o pipefail
           flutter test 2>&1 | tee test.txt
 
+      - name: عکس صفحه‌ها
+        id: shots
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          flutter test test_screens --update-goldens 2>&1 | tail -n 120 | tee shots.txt
+
+      - name: آپلود عکس صفحه‌ها
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens
+          path: |
+            test_screens/goldens/
+            shots.txt
+          if-no-files-found: ignore
+
       - name: کلیدها و امضای ثابت نسخه‌ی تست
         env:
           PLANTNET_KEY: ${{ secrets.PLANTNET_KEY }}
