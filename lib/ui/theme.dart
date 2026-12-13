@@ -30,8 +30,8 @@ class G {
   static const light = G(
     ground: Color(0xFFF4F1EA),
     card: Colors.white,
-    mint: Color(0xFFDDF1E5),
-    tint: Color(0xFF1B4332),
+    mint: Color(0xFFD6F7DA),
+    tint: Color(0xFF316C3E),
     ink: Color(0xFF1A1F1C),
     muted: Color(0xFF6B6A63),
     line: Color(0xFFE2DCCF),
@@ -73,7 +73,7 @@ class G {
   static G of(BuildContext context) => light;
 
   /// زیتونی روشن برای سطح‌های بزرگ و تزئینی (پنل پایین، کمان نورسنج، دکمه‌ی دوربین)
-  static const leaf = Color(0xFF2D6A4F);
+  static const leaf = Color(0xFF316C3E);
   /// زیتونی تیره‌تر برای دکمه‌ی داخل پنل سبز
   static const leafDeep = Color(0xFF0F2E22);
   /// کارت دوم (فیلد جستجو، ردیف‌های داخل کارت)
@@ -109,11 +109,11 @@ class LuxPalette {
   static const bg = Color(0xFFF4F1EA);
   static const card = Colors.white;
   static const track = Color(0xFFEFEBE2);
-  static const band = Color(0xFFDDF1E5);
+  static const band = Color(0xFFD6F7DA);
   static const muted = Color(0xFF6E6E6A);
-  static const green = Color(0xFF2D6A4F);
-  static const goodBg = Color(0xFFDDF1E5);
-  static const goodFg = Color(0xFF1B4332);
+  static const green = Color(0xFF316C3E);
+  static const goodBg = Color(0xFFD6F7DA);
+  static const goodFg = Color(0xFF25522E);
   static const lowBg = Color(0xFFF3EBDC);
   static const lowFg = Color(0xFF8A6420);
   static const lowNum = Color(0xFFB07B2C);
@@ -213,7 +213,7 @@ ThemeData buildTheme(Brightness b) {
       behavior: SnackBarBehavior.floating,
       backgroundColor: const Color(0xFF1B1B1B),
       contentTextStyle: const TextStyle(fontFamily: 'Vazirmatn', color: Colors.white, fontSize: 15),
-      actionTextColor: const Color(0xFF95D5B2),
+      actionTextColor: const Color(0xFF88D295),
       shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20)),
     ),
   );

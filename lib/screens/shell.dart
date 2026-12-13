@@ -127,9 +127,9 @@ class FloatingTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final g = G.of(context);
     // طبق فیگما: نوار همیشه شیشه‌ی روشن است؛ فقط لبه‌ی محو پایین روی صفحه‌ی نور تیره می‌شود
-    const accent = Color(0xFF1B4332);
+    const accent = K.primaryStrong;
     const idle = Color(0xFF2B3A32);
-    final ground = dark ? const Color(0xFF0A1C14) : g.ground;
+    final ground = dark ? K.nightDeep : g.ground;
     Widget tab(int t) {
       final on = t == index;
       return Expanded(
@@ -147,7 +147,7 @@ class FloatingTabBar extends StatelessWidget {
               curve: Motion.out,
               height: 54,
               decoration: ShapeDecoration(
-                color: on ? accent.withOpacity(0.10) : Colors.transparent,
+                color: on ? K.primary.withOpacity(0.16) : Colors.transparent,
                 shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(27)),
               ),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -216,10 +216,10 @@ class FloatingTabBar extends StatelessWidget {
             width: 62,
             height: 62,
             radius: BorderRadius.circular(31),
-            face: g.tint,
+            face: K.primary,
             haptic: TapFeel.medium,
             onTap: () => openScan(context),
-            child: SvgPicture.asset('assets/icons/scan-face.svg', width: 26, height: 26, colorFilter: const ColorFilter.mode(Color(0xFFF4F1EA), BlendMode.srcIn)),
+            child: SvgPicture.asset('assets/icons/scan-face.svg', width: 26, height: 26, colorFilter: const ColorFilter.mode(K.onPrimary, BlendMode.srcIn)),
           ),
         ]),
       ),

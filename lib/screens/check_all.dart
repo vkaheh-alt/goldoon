@@ -145,7 +145,7 @@ class _CheckAllScreenState extends State<CheckAllScreen> {
               shape: BoxShape.circle,
               color: K.leafSubtle,
             ),
-            child: const Icon(Ph.check, size: 48, color: K.primary),
+            child: const Icon(Ph.check, size: 48, color: K.primaryStrong),
           ),
         ),
         const SizedBox(height: 18),

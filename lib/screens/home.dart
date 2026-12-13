@@ -227,15 +227,15 @@ class _WeekStrip extends StatelessWidget {
             return Container(
               margin: const EdgeInsets.symmetric(horizontal: 2),
               padding: const EdgeInsets.symmetric(vertical: 8),
-              decoration: ShapeDecoration(color: on ? K.leafBright : Colors.transparent, shape: kShape(11)),
+              decoration: ShapeDecoration(color: on ? K.primary : Colors.transparent, shape: kShape(11)),
               child: Column(children: [
-                Text(_wd[d.weekday]!, style: KT.x.copyWith(color: on ? K.fgAlt : K.mutedFg)),
+                Text(_wd[d.weekday]!, style: KT.x.copyWith(color: on ? K.onPrimary.withOpacity(0.75) : K.mutedFg)),
                 Text(fa(j[2]), style: KT.sb.copyWith(fontSize: 14, color: on ? K.onPrimary : K.fg)),
                 const SizedBox(height: 3),
                 Container(
                   width: 5,
                   height: 5,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: water ? K.fgAlt : Colors.transparent),
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: water ? (on ? K.onPrimary : K.fgAlt) : Colors.transparent),
                 ),
               ]),
             );
@@ -257,7 +257,7 @@ class CareCard extends StatelessWidget {
   const CareCard({super.key, required this.art, required this.side, required this.barText, required this.action, required this.onAction, required this.label});
 
   static const _bar = Color(0xFFFBF0D6);
-  static const _btn = Color(0xFF2D6A4F);
+  static const _btn = K.primaryDeep;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -265,7 +265,7 @@ class CareCard extends StatelessWidget {
         label: label,
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: ShapeDecoration(color: K.leafBright, shape: kShape(25)),
+          decoration: ShapeDecoration(color: K.primary, shape: kShape(25)),
           child: Column(children: [
             SizedBox(
               height: 194,
@@ -334,7 +334,7 @@ class _TodayHero extends StatelessWidget {
         label: '$title. $nextText',
         art: const MotionIllustration(illRelax),
         side: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Text(title, textAlign: TextAlign.center, style: KT.pb.copyWith(fontSize: 18, fontWeight: FontWeight.w900, color: K.primary, height: 1.3)),
+          Text(title, textAlign: TextAlign.center, style: KT.pb.copyWith(fontSize: 18, fontWeight: FontWeight.w900, color: K.onPrimary, height: 1.3)),
           if (done.isNotEmpty) ...[
             const SizedBox(height: 6),
             Row(mainAxisSize: MainAxisSize.min, children: [
@@ -343,7 +343,7 @@ class _TodayHero extends StatelessWidget {
                   width: k == done.length.clamp(1, 6) - 1 ? 16 : 8,
                   height: 4,
                   margin: const EdgeInsets.symmetric(horizontal: 2),
-                  decoration: const ShapeDecoration(color: K.primary, shape: StadiumBorder()),
+                  decoration: const ShapeDecoration(color: K.onPrimary, shape: StadiumBorder()),
                 ),
             ]),
           ],
@@ -359,8 +359,8 @@ class _TodayHero extends StatelessWidget {
       label: '${fa(due.length)} کار برای امروز',
       art: const MotionIllustration(illHero, flip: true, fx: gardenerFx),
       side: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(fa(due.length), style: KT.display.copyWith(fontSize: 37, fontWeight: FontWeight.w900, color: K.primary, height: 39 / 37)),
-        Text('کار برای امروز', style: KT.sb.copyWith(fontSize: 13, fontWeight: FontWeight.w700, color: K.primary, height: 17 / 13)),
+        Text(fa(due.length), style: KT.display.copyWith(fontSize: 37, fontWeight: FontWeight.w900, color: K.onPrimary, height: 39 / 37)),
+        Text('کار برای امروز', style: KT.sb.copyWith(fontSize: 13, fontWeight: FontWeight.w700, color: K.onPrimary, height: 17 / 13)),
         const SizedBox(height: 4),
         Row(mainAxisSize: MainAxisSize.min, children: [
           for (var k = 0; k < total.clamp(1, 6); k++)
@@ -370,7 +370,7 @@ class _TodayHero extends StatelessWidget {
               width: k == done.length ? 16 : 8,
               height: 4,
               margin: const EdgeInsets.symmetric(horizontal: 2),
-              decoration: ShapeDecoration(color: K.primary.withOpacity(k <= done.length ? 1 : 0.3), shape: const StadiumBorder()),
+              decoration: ShapeDecoration(color: K.onPrimary.withOpacity(k <= done.length ? 1 : 0.3), shape: const StadiumBorder()),
             ),
         ]),
       ]),
@@ -431,9 +431,9 @@ class _EmptyToday extends StatelessWidget {
           label: 'باغچه‌ت هنوز خالیه',
           art: const MotionIllustration(illEmpty),
           side: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            Text('باغچه‌ت هنوز خالیه', textAlign: TextAlign.center, style: KT.pb.copyWith(fontSize: 16, fontWeight: FontWeight.w900, color: K.primary, height: 1.35)),
+            Text('باغچه‌ت هنوز خالیه', textAlign: TextAlign.center, style: KT.pb.copyWith(fontSize: 16, fontWeight: FontWeight.w900, color: K.onPrimary, height: 1.35)),
             const SizedBox(height: 4),
-            Text('اولین گیاهت رو اضافه کن', textAlign: TextAlign.center, style: KT.x.copyWith(fontSize: 12, color: K.primary)),
+            Text('اولین گیاهت رو اضافه کن', textAlign: TextAlign.center, style: KT.x.copyWith(fontSize: 12, color: K.onPrimary)),
           ]),
           barText: 'هر روز می‌گم دقیقاً چی لازم داره',
           action: 'اضافه کردن گیاه',

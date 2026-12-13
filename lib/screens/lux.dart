@@ -672,11 +672,11 @@ class _LiveDotState extends State<_LiveDot> with SingleTickerProviderStateMixin 
 /// پالت شب نورسنج (طراحی بَرگا)
 class _N {
   static const top = Color(0xFF173A2B);
-  static const mid = Color(0xFF0F2A1F);
-  static const bottom = Color(0xFF0A1C14);
+  static const mid = Color(0xFF0E2715);
+  static const bottom = Color(0xFF071F0D);
   static const fg = Color(0xFFF4F1EA);
   static const mute = Color(0xA6F4F1EA);
-  static const leaf = Color(0xFF74C69D);
+  static const leaf = Color(0xFF88D295);
   static const sun = Color(0xFFE8B04A);
   static const clay = Color(0xFFE07A5F);
   static ShapeDecoration glass(double r) => ShapeDecoration(
@@ -810,14 +810,14 @@ class _NightDialPainter extends CustomPainter {
             ..style = PaintingStyle.stroke
             ..strokeWidth = 4
             ..strokeCap = StrokeCap.round
-            ..color = const Color(0xFF74C69D));
+            ..color = const Color(0xFF88D295));
       for (final f in [from!, to!]) {
-        canvas.drawCircle(c + Offset(math.cos(_a(f)) * rb, math.sin(_a(f)) * rb), 4, Paint()..color = const Color(0xFF74C69D));
+        canvas.drawCircle(c + Offset(math.cos(_a(f)) * rb, math.sin(_a(f)) * rb), 4, Paint()..color = const Color(0xFF88D295));
       }
       if (bandLabel != null) {
         final mid = _a((from! + to!) / 2);
         final tp = TextPainter(
-          text: TextSpan(text: bandLabel, style: const TextStyle(fontFamily: 'Vazirmatn', fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF74C69D))),
+          text: TextSpan(text: bandLabel, style: const TextStyle(fontFamily: 'Vazirmatn', fontSize: 10, fontWeight: FontWeight.w800, color: Color(0xFF88D295))),
           textDirection: TextDirection.rtl,
         )..layout(maxWidth: 160);
         var p = c + Offset(math.cos(mid) * (rb + 14), math.sin(mid) * (rb + 14)) - Offset(tp.width / 2, tp.height);

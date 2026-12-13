@@ -258,7 +258,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     width: 36,
                     height: 36,
                     decoration: ShapeDecoration(color: K.primary, shape: kShape(11)),
-                    child: const Icon(Ph.dropFill, size: 18, color: K.leafBright),
+                    child: const Icon(Ph.dropFill, size: 18, color: K.onPrimary),
                   ),
                 ]),
               ),
@@ -295,14 +295,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 top: 28,
                 width: 120,
                 height: 160,
-                child: DecoratedBox(decoration: ShapeDecoration(shape: kShape(24, side: K.leafBright, width: 3))),
+                child: DecoratedBox(decoration: ShapeDecoration(shape: kShape(24, side: K.primaryDeep, width: 3))),
               ),
               PositionedDirectional(
                 start: 22,
                 top: 26,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('با دوربین اسکن کن', style: KT.h3.copyWith(color: K.onPrimary, fontWeight: FontWeight.w800)),
-                  Text('چند ثانیه، حتی بدون دونستن اسم', style: KT.sm.copyWith(color: K.leafBright)),
+                  Text('چند ثانیه، حتی بدون دونستن اسم', style: KT.sm.copyWith(color: K.onPrimary.withOpacity(0.72))),
                 ]),
               ),
               PositionedDirectional(
@@ -311,7 +311,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: Container(
                   height: 40,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  decoration: ShapeDecoration(color: K.onPrimary, shape: const StadiumBorder()),
+                  decoration: ShapeDecoration(color: K.cream, shape: const StadiumBorder()),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Text('باز کردن دوربین', style: KT.sb.copyWith(color: K.night)),
                     const SizedBox(width: 8),

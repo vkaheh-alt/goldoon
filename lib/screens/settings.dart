@@ -140,11 +140,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       : acc.signedIn
                           ? '${toFa(acc.phone)} · ${fa(App.I.myPlants.length)} گیاه · پشتیبان روشن'
                           : 'پشتیبان گیاه‌ها؛ روی گوشی جدید هم برمی‌گردند',
-                  style: KT.x.copyWith(color: K.leafBright),
+                  style: KT.x.copyWith(color: K.onPrimary.withOpacity(0.72)),
                 ),
               ]),
             ),
-            if (acc.available) const Icon(Ph.caretLeft, color: K.leafBright, size: 20),
+            if (acc.available) const Icon(Ph.caretLeft, color: K.onPrimary, size: 20),
           ]),
         ),
         const SizedBox(height: 12),

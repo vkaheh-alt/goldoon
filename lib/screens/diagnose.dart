@@ -694,7 +694,7 @@ class _AskCard extends StatelessWidget {
             width: 42,
             height: 42,
             decoration: ShapeDecoration(color: const Color(0x1FFFFFFF), shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(14))),
-            child: const Icon(Ph.users, color: Color(0xFF95D5B2), size: 22),
+            child: const Icon(Ph.users, color: Color(0xFF88D295), size: 22),
           ),
           const SizedBox(width: 10),
           Expanded(

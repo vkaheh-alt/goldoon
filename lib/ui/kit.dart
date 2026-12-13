@@ -16,32 +16,36 @@ class K {
   static const bg = Color(0xFFF4F1EA);
   static const fg = Color(0xFF1A1F1C);
   static const fgAlt = Color(0xFF3F4A43);
-  static const primary = Color(0xFF1B4332);
-  static const primaryHover = Color(0xFF2D6A4F);
-  static const onPrimary = Color(0xFFF7F4EE);
-  static const secondary = Color(0xFFE4EFE7);
-  static const onSecondary = Color(0xFF1B4332);
+  // رنگ اصلی بَرگا: سبز #4DA660 — متن روی آن تیره است (کنتراست ۵٫۷)
+  static const primary = Color(0xFF4DA660); // green-500
+  static const primaryHover = Color(0xFF3B894C); // green-600
+  static const onPrimary = Color(0xFF071F0D); // green-950
+  static const primaryStrong = Color(0xFF316C3E); // green-700 · متن و آیکن سبز روی زمینه‌ی روشن
+  static const primaryDeep = Color(0xFF18391E); // green-900 · سطح تیره با متن کرم
+  static const cream = Color(0xFFF7F4EE); // متن روشن روی سطح تیره
+  static const secondary = Color(0xFFE3F3E5);
+  static const onSecondary = Color(0xFF25522E); // green-800
   static const muted = Color(0xFFECE7DC);
   static const mutedFg = Color(0xFF6B6A63);
   static const border = Color(0xFFE2DCCF);
   static const card = Colors.white;
   static const destructive = Color(0xFFB5523A);
   static const destructiveSubtle = Color(0xFFF8E4DD);
-  static const ring = Color(0xFF74C69D);
+  static const ring = Color(0xFF88D295); // green-300
   // barga brand (light)
   static const water = Color(0xFF24679A);
   static const waterSubtle = Color(0xFFE3EFF8);
   static const sun = Color(0xFF8A600B);
   static const sunSubtle = Color(0xFFFBF0D6);
-  static const leaf = Color(0xFF2D6A4F);
-  static const leafBright = Color(0xFF74C69D);
-  static const leafSubtle = Color(0xFFDDF1E5);
+  static const leaf = Color(0xFF316C3E); // green-700
+  static const leafBright = Color(0xFF88D295); // green-300
+  static const leafSubtle = Color(0xFFD6F7DA); // green-100
   static const clay = Color(0xFFB5523A);
   static const clayAccent = Color(0xFFE07A5F);
   static const claySubtle = Color(0xFFF8E4DD);
   static const paper = Color(0xFFE9E3D6);
-  static const night = Color(0xFF0F2A1F);
-  static const nightDeep = Color(0xFF0A1C14);
+  static const night = Color(0xFF0E2715);
+  static const nightDeep = Color(0xFF071F0D);
 
   static const shadow = [
     BoxShadow(color: Color(0x1412241A), blurRadius: 24, offset: Offset(0, 8), spreadRadius: -8),
@@ -66,7 +70,7 @@ extension ToneColors on Tone {
         Tone.leaf => K.leafSubtle,
         Tone.clay => K.claySubtle,
         Tone.neutral => K.muted,
-        Tone.primary => K.primary,
+        Tone.primary => K.primaryStrong,
       };
 }
 
@@ -167,7 +171,7 @@ class KButton extends StatelessWidget {
       KVariant.outline => (Colors.white.withOpacity(0.7), K.fg, K.border),
       KVariant.ghost => (Colors.transparent, K.fgAlt, null),
       KVariant.destructive => (K.destructive, Colors.white, null),
-      KVariant.light => (K.onPrimary, K.night, null),
+      KVariant.light => (K.cream, K.night, null),
     };
     final enabled = onTap != null && !loading;
     final text = size == KSize.xl ? KT.pb.copyWith(fontSize: 15) : size == KSize.sm ? KT.xb : KT.sb;
@@ -212,7 +216,7 @@ class KIconButton extends StatelessWidget {
       KVariant.primary => (K.primary, K.onPrimary, null),
       KVariant.secondary => (K.secondary, K.onSecondary, null),
       KVariant.outline => (Colors.white, K.fg, K.border),
-      KVariant.light => (K.onPrimary, K.night, null),
+      KVariant.light => (K.cream, K.night, null),
       _ => (Colors.transparent, K.fg, null),
     };
     return KTap(
@@ -451,7 +455,7 @@ class KTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = solid ? (tone == Tone.neutral ? K.fg : K.onPrimary) : tone.fg;
+    final fg = solid ? (tone == Tone.neutral ? K.fg : (tone == Tone.primary ? K.onPrimary : K.cream)) : tone.fg;
     final bg = solid ? tone.fg : tone.bg;
     final Widget glyph = icon == null || _generic.contains(icon)
         ? SvgPicture.asset(_toneSvg[tone]!, width: 14, height: 14, colorFilter: ColorFilter.mode(fg, BlendMode.srcIn))

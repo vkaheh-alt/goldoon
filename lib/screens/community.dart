@@ -489,7 +489,7 @@ class _AskCommunityScreenState extends State<AskCommunityScreen> {
             padding: const EdgeInsets.all(12),
             decoration: ShapeDecoration(color: g.card, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(20))),
             child: Row(children: [
-              if (sp != null) PlantBubble(sp, 40) else const RowIcon(Ph.plant, Color(0xFF2D6A4F)),
+              if (sp != null) PlantBubble(sp, 40) else const RowIcon(Ph.plant, Color(0xFF316C3E)),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

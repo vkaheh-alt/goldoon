@@ -346,7 +346,7 @@ class StateMessage extends StatelessWidget {
 /// رنگ‌ها و سایه‌های مشترک دکمه‌های «دانه»
 class Seed {
   static const top = Color(0xFF8AA864);
-  static const mid = Color(0xFF1B4332);
+  static const mid = Color(0xFF316C3E);
   static const bottom = Color(0xFF0F2E22);
   static const core = Colors.white;
   /// (قدیمی) لبه‌ی زیرین؛ در طراحی ۳ دکمه‌ها تخت‌اند
@@ -519,7 +519,7 @@ void showToast(BuildContext context, String text, {String? action, VoidCallback?
     content: Row(children: [
       const Icon(Ph.checkCircleFill, size: 20, color: K.leafBright),
       const SizedBox(width: 10),
-      Expanded(child: Text(text, style: KT.sm.copyWith(color: K.onPrimary, height: 1.4))),
+      Expanded(child: Text(text, style: KT.sm.copyWith(color: K.cream, height: 1.4))),
     ]),
     duration: const Duration(seconds: 4),
     // پیام‌های دکمه‌دار در فلاتر جدید به‌طور پیش‌فرض ماندگارند؛ این‌جا باید خودش برود

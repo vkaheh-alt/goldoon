@@ -341,7 +341,7 @@ class AccountScreen extends StatelessWidget {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(a.displayName.isEmpty ? 'بدون اسم' : a.displayName, style: KT.pb.copyWith(color: K.onPrimary)),
-                    Text('${toFa(a.phone)} · ${fa(App.I.myPlants.length)} گیاه', style: KT.x.copyWith(color: K.leafBright)),
+                    Text('${toFa(a.phone)} · ${fa(App.I.myPlants.length)} گیاه', style: KT.x.copyWith(color: K.onPrimary.withOpacity(0.72))),
                   ]),
                 ),
               ]),

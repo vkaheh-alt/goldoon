@@ -268,7 +268,7 @@ class _AdvisorScreenState extends State<AdvisorScreen> {
             padding: const EdgeInsets.all(14),
             decoration: ShapeDecoration(color: g.mint, shape: RoundedSuperellipseBorder(borderRadius: BorderRadius.circular(18))),
             child: Text('برای هدیه، چون جای گیرنده رو نمی‌دونیم، فقط گیاه‌های بی‌خطر برای حیوون و سازگار با نور کم تا متوسط رو پیشنهاد می‌کنم.',
-                style: T.footnote.copyWith(color: const Color(0xFF1B4332), height: 1.8)),
+                style: T.footnote.copyWith(color: const Color(0xFF25522E), height: 1.8)),
           ),
         if (purpose != Purpose.office)
           yesNo('چقدر بهش سر می‌زنی؟', weekly, (v) => setState(() => weekly = v), yes: 'هفته‌ای یه بار', no: 'هر روز'),
@@ -552,7 +552,7 @@ class _SurviveScreenState extends State<SurviveScreen> {
             Icon(Ph.sunFill, color: g.warnFg, size: 20),
             const SizedBox(width: 8),
             Expanded(child: Text('نور', style: T.callout.copyWith(fontWeight: FontWeight.w800))),
-            Tag(verdictFa(v), v == LightVerdict.good ? g.mint : g.warnBg, v == LightVerdict.good ? const Color(0xFF1B4332) : g.warnFg),
+            Tag(verdictFa(v), v == LightVerdict.good ? g.mint : g.warnBg, v == LightVerdict.good ? const Color(0xFF25522E) : g.warnFg),
           ]),
           const SizedBox(height: 6),
           Center(child: LuxGauge(lux: pl.lux, target: p.target, width: 240)),
