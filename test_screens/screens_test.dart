@@ -14,6 +14,7 @@ import 'package:goldoon/screens/care_more.dart';
 import 'package:goldoon/screens/account.dart';
 import 'package:goldoon/screens/diagnose.dart';
 import 'package:goldoon/screens/paywall.dart';
+import 'package:goldoon/ui/art.dart';
 
 import 'harness.dart';
 
@@ -42,6 +43,9 @@ void main() {
     '08_diagnose': () => const DiagnoseScreen(),
     '14_paywall': () => const PaywallScreen(reason: 'settings'),
     '01_onboarding': () => const OnboardingScreen(),
+    '15_plus_done': () => const PlusActivatedScreen(),
+    '16_error_offline': () => const ErrorScreen(),
+    '16_error_general': () => const ErrorScreen(offline: false),
   };
   for (final e in shots.entries) {
     testWidgets(e.key, (t) async {

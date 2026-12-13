@@ -4,6 +4,7 @@ import '../account.dart';
 import '../data/app.dart';
 import '../data/db.dart';
 import '../routes.dart';
+import '../ui/art.dart';
 import '../ui/kit.dart';
 import '../ui/leaf.dart';
 import '../ui/visuals.dart';
@@ -166,17 +167,22 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
             ],
             const SizedBox(height: 8),
             if (shown.isEmpty)
-              KEmpty(
-                icon: Ph.magnifyingGlass,
-                title: query.isNotEmpty ? '«$query» تو باغچه‌ت نیست' : 'موردی نیست',
-                body: query.isNotEmpty ? 'شاید با اسم دیگه‌ای ذخیره‌ش کردی. یا همین الان اضافه‌ش کن.' : null,
-                actions: query.isNotEmpty
-                    ? [
-                        KButton('جستجو در دانشنامه', () => tabIndex.value = 2, variant: KVariant.outline, size: KSize.lg),
-                        KButton('اضافه‌اش کن', () => openScan(context), size: KSize.lg, icon: Ph.plus),
-                      ]
-                    : const [],
-              )
+              query.isNotEmpty
+                  ? Padding(
+                      padding: const EdgeInsets.only(top: 4, bottom: 24),
+                      child: ArtState(
+                        fill: false,
+                        artHeight: 210,
+                        art: 'empty_search',
+                        title: 'توی باغچه‌ت نیست',
+                        body: 'گیاهی به اسم «$query» توی باغچه‌ت نداری. می‌خوای اضافه‌ش کنی یا توی دانشنامه دنبالش بگردی؟',
+                        actions: [
+                          PillButton('اضافه کردن گیاه', () => openScan(context), icon: Ph.plus),
+                          PillButton('جستجو در دانشنامه', () => tabIndex.value = 2, icon: Ph.bookOpenText, outline: true, height: 52),
+                        ],
+                      ),
+                    )
+                  : const KEmpty(icon: Ph.magnifyingGlass, title: 'موردی نیست')
             else if (shelf)
               _Shelves(shown)
             else

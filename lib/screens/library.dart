@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/app.dart';
 import '../data/plant.dart';
 import '../routes.dart';
+import '../ui/art.dart';
 import '../ui/kit.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -21,6 +22,13 @@ class _LibraryScreenState extends State<LibraryScreen> {
   String? tag;
 
   static const _tags = {'PET_SAFE': 'ایمن برای حیوانات', 'LOW_LIGHT': 'کم‌نور', 'BEGINNER': 'مناسب مبتدی'};
+
+  /// پیشنهاد «شاید منظورت»: گیاه‌هایی که با چند حرف اول جستجو جور درمیان
+  List<Plant> _suggest(PlantRepository repo) {
+    final q = _q.text.trim();
+    if (q.length < 3) return const [];
+    return repo.search(q.substring(0, 3), null).take(3).toList();
+  }
 
   @override
   void dispose() {
@@ -97,11 +105,40 @@ class _LibraryScreenState extends State<LibraryScreen> {
             const SizedBox(height: 14),
           ],
           if (results.isEmpty)
-            KEmpty(
-              icon: Ph.magnifyingGlass,
-              title: _q.text.isNotEmpty ? '«${_q.text}» پیدا نشد' : 'گیاهی با این فیلتر نیست',
-              body: 'املای دیگه رو امتحان کن یا با دوربین بشناس',
-              actions: [KButton('اسکن با دوربین', () => openScan(context), variant: KVariant.outline, size: KSize.lg, icon: Ph.camera)],
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 24),
+              child: ArtState(
+                fill: false,
+                artHeight: 210,
+                art: 'empty_search',
+                title: _q.text.isNotEmpty ? 'چیزی پیدا نکردیم' : 'گیاهی با این فیلتر نیست',
+                body: _q.text.isNotEmpty
+                    ? 'برای «${_q.text}» گیاهی توی دانشنامه نیست. یه املای دیگه امتحان کن یا با دوربین شناساییش کن.'
+                    : 'یه فیلتر دیگه رو امتحان کن.',
+                extra: [
+                  if (_suggest(repo).isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    Text('شاید منظورت این بود', style: KT.xm.copyWith(color: K.mutedFg)),
+                    const SizedBox(height: 8),
+                    Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+                      for (final p in _suggest(repo))
+                        KTap(
+                          label: p.nameFa,
+                          onTap: () => setState(() {
+                            _q.text = p.nameFa;
+                            tag = null;
+                          }),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            decoration: const ShapeDecoration(color: Colors.white, shape: StadiumBorder(side: BorderSide(color: K.border))),
+                            child: Text(p.nameFa, style: KT.sb),
+                          ),
+                        ),
+                    ]),
+                  ],
+                ],
+                actions: [PillButton('شناسایی با دوربین', () => openScan(context), icon: Ph.scan)],
+              ),
             ),
         ]),
       ),

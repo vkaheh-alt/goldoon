@@ -10,6 +10,7 @@ import '../config.dart';
 import '../data/app.dart';
 import '../identify.dart';
 import '../routes.dart';
+import '../ui/art.dart';
 import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
@@ -366,10 +367,11 @@ class _ScanScreenState extends State<ScanScreen> {
         body = _message(Ph.binoculars, Tone.clay, 'اینجا گیاهی ندیدم',
             'شاید گلدون خالیه یا گیاه خیلی دوره. گیاه رو وسط کادر بذار، پس‌زمینه‌ی شلوغ رو کم کن و از نور پنجره استفاده کن. از سهمیه‌ات کم نشد.');
       case IdOffline _:
-        body = _message(Ph.wifiSlash, Tone.water, 'اینترنت وصل نیست',
-            'عکس رو نگه داشتم؛ وقتی وصل شدی از صفحه‌ی «امروز» دوباره امتحان کن. تا اون موقع از دانشنامه پیداش کن.');
+        body = _artMessage('err_offline', const StatusPill('بدون اتصال', icon: Ph.wifiSlash, bg: K.destructiveSubtle, fg: K.destructive),
+            'اینترنتت قطع شده', 'عکس رو نگه داشتم؛ وقتی وصل شدی از صفحه‌ی «امروز» دوباره امتحان کن. تا اون موقع از دانشنامه پیداش کن.');
       case IdServerDown _:
-        body = _message(Ph.cloudSlash, Tone.sun, 'سرور شناسایی در دسترس نیست', 'چند دقیقه دیگه دوباره امتحان کن. از سهمیه‌ات کم نشد.');
+        body = _artMessage('err_general', const StatusPill('سرور در دسترس نیست', icon: Ph.cloudSlash, bg: K.sunSubtle, fg: K.sun),
+            'یه آفت افتاد به کارمون!', 'سرور شناسایی الان جواب نمی‌ده. چند دقیقه دیگه دوباره امتحان کن. از سهمیه‌ات کم نشد.');
       case IdServiceProblem e:
         body = _message(Ph.key, Tone.clay, 'نتونستم شناسایی کنم', e.message);
     }
@@ -387,6 +389,21 @@ class _ScanScreenState extends State<ScanScreen> {
       ),
     );
   }
+
+  List<Widget> _artMessage(String art, Widget pill, String title, String text) => [
+        ArtState(
+          fill: false,
+          artHeight: 190,
+          art: art,
+          pill: pill,
+          title: title,
+          body: text,
+          actions: [
+            PillButton('دوباره عکس بگیر', () => _pick(ImageSource.camera), icon: Ph.arrowCounterClockwise),
+            PillButton('جستجو در دانشنامه', () => Navigator.of(context).pop(), outline: true, height: 52),
+          ],
+        ),
+      ];
 
   List<Widget> _message(IconData icon, Tone tone, String title, String text) => [
         Align(alignment: AlignmentDirectional.centerStart, child: KGlyph(icon, tone: tone, size: 56)),

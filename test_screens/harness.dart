@@ -73,6 +73,8 @@ Future<void> shoot(WidgetTester tester, String name, Widget screen) async {
   });
   // ignore: avoid_print
   print('[$name] images');
+  // SVGها از asset به‌صورت ناهمگام بار می‌شوند
+  await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
   for (var i = 0; i < 20; i++) {
     await tester.pump(const Duration(milliseconds: 100));
   }
