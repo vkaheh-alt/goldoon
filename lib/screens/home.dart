@@ -275,14 +275,7 @@ class CareCard extends StatelessWidget {
                 SizedBox(
                   width: 210,
                   child: Stack(children: [
-                    // هاله‌ی کرم پشت تصویر
-                    Positioned(
-                      left: 29,
-                      top: 21,
-                      width: 152,
-                      height: 152,
-                      child: Container(decoration: const BoxDecoration(color: K.bg, shape: BoxShape.circle)),
-                    ),
+                    // بدون پس‌زمینه پشت تصویر (طبق فیگما)
                     Positioned(left: 6, top: 7, width: 198, height: 180, child: art),
                   ]),
                 ),

@@ -1,7 +1,7 @@
 name: goldoon
 description: بَرگا (Barga) — شناسایی گیاه، راهنمای نگهداری و لوکس‌متر
 publish_to: "none"
-version: 0.19.0+19
+version: 0.20.0+20
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -32,6 +32,15 @@ flutter:
     - assets/photos/
     - assets/cutouts/
     - assets/illustrations/
+    - assets/illustrations/anim/ob_welcome/
+    - assets/illustrations/anim/ob_experience/
+    - assets/illustrations/anim/ob_reminders/
+    - assets/illustrations/anim/ob_first/
+    - assets/illustrations/anim/plus/
+    - assets/illustrations/anim/plus_done/
+    - assets/illustrations/anim/err_offline/
+    - assets/illustrations/anim/err_general/
+    - assets/illustrations/anim/empty_search/
     - assets/licenses/
     - assets/icons/
   fonts:

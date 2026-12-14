@@ -1,27 +1,26 @@
 import 'dart:math' as math;
-import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import 'figma_motion.dart';
 import 'kit.dart';
 import 'ph.dart';
 import 'theme.dart';
 
 /// تصویرسازی‌های فیگما (صفحه‌ی «01c Onboarding · تصویرسازی» و «14 اشتراک · خطا · خالی»)
-/// بدون قاب پشت؛ با حرکت دوستانه: ورود فنری با بلور، شناور ماندن آرام، و «پرش» کوچک با هر واکنش.
+/// بدون قاب پشت. حرکت داخل تصویر دقیقاً همان موشنی است که روی تصویرسازی‌ها در فیگما ساخته شده
+/// (برگ‌ها، حباب‌ها، ستاره‌ها و … هرکدام جدا) — کل تصویر جابه‌جا نمی‌شود؛ فقط هنگام ورود آرام ظاهر می‌شود.
 class Art extends StatefulWidget {
-  /// نام فایل در assets/illustrations بدون پسوند (مثلاً ob_welcome)
+  /// نام تصویرسازی (مثلاً ob_welcome)
   final String name;
 
-  /// با هر بار true شدن، ورود دوباره پخش می‌شود
+  /// صفحه فعال است؛ موشن فقط در این حالت پخش می‌شود و ورود دوباره اجرا می‌شود
   final bool play;
 
-  /// هر بار عوض شود، تصویر یک پرش کوچک و شاد می‌کند
+  /// (نگه‌داشته برای سازگاری؛ دیگر کل تصویر را تکان نمی‌دهد)
   final int react;
-
-  /// تأخیر ورود
   final Duration delay;
   final Alignment alignment;
   final String? label;
@@ -29,31 +28,29 @@ class Art extends StatefulWidget {
   const Art(this.name,
       {super.key, this.play = true, this.react = 0, this.delay = Duration.zero, this.alignment = Alignment.bottomCenter, this.label});
 
+  /// تصویرسازی‌هایی که در فیگما موشن دارند
+  static const animated = {
+    'ob_welcome', 'ob_experience', 'ob_reminders', 'ob_first', 'plus', 'plus_done', 'err_offline', 'err_general', 'empty_search',
+  };
+
   @override
   State<Art> createState() => _ArtState();
 }
 
-class _ArtState extends State<Art> with TickerProviderStateMixin {
-  late final AnimationController _in = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
-  late final AnimationController _idle = AnimationController(vsync: this, duration: const Duration(milliseconds: 6400));
-  late final AnimationController _hop = AnimationController(vsync: this, duration: const Duration(milliseconds: 620));
-  bool _reduced = false;
+class _ArtState extends State<Art> with SingleTickerProviderStateMixin {
+  late final AnimationController _in = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _reduced = Motion.reduced(context);
-    if (_reduced) {
+    if (Motion.reduced(context)) {
       _in.value = 1;
-      _idle.stop();
-    } else if (!_idle.isAnimating) {
-      _idle.repeat();
-      if (widget.play && _in.value == 0) _enter();
+    } else if (widget.play && _in.value == 0 && !_in.isAnimating) {
+      _enter();
     }
   }
 
   void _enter() {
-    if (_reduced) return;
     _in.value = 0;
     Future.delayed(widget.delay, () {
       if (mounted) _in.forward(from: 0);
@@ -63,52 +60,27 @@ class _ArtState extends State<Art> with TickerProviderStateMixin {
   @override
   void didUpdateWidget(Art old) {
     super.didUpdateWidget(old);
-    if (widget.play && !old.play) _enter();
-    if (widget.react != old.react && !_reduced) _hop.forward(from: 0);
+    if (widget.play && !old.play && !Motion.reduced(context)) _enter();
   }
 
   @override
   void dispose() {
     _in.dispose();
-    _idle.dispose();
-    _hop.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final pic = RepaintBoundary(
-      child: SvgPicture.asset('assets/illustrations/${widget.name}.svg', fit: BoxFit.contain, alignment: widget.alignment),
-    );
+    final pic = Art.animated.contains(widget.name)
+        ? FigmaMotion(widget.name, play: widget.play, alignment: widget.alignment)
+        : RepaintBoundary(
+            child: SvgPicture.asset('assets/illustrations/${widget.name}.svg', fit: BoxFit.contain, alignment: widget.alignment),
+          );
     return Semantics(
       label: widget.label,
       image: widget.label != null,
       excludeSemantics: true,
-      child: AnimatedBuilder(
-        animation: Listenable.merge([_in, _idle, _hop]),
-        child: pic,
-        builder: (context, child) {
-          if (_reduced) return child!;
-          final t = _in.value;
-          final e = const FriendlySpring().transform(t);
-          final a = _idle.value * 2 * math.pi;
-          final h = math.sin(_hop.value * math.pi) * (1 - _hop.value * 0.35);
-          final dy = (1 - e) * 28 + math.sin(a) * 3.2 - h * 12;
-          final scale = 0.93 + 0.07 * e + h * 0.025;
-          final rot = math.sin(a + 1.3) * 0.006 + math.sin(_hop.value * math.pi * 2) * 0.012 * (1 - _hop.value);
-          Widget w = Transform.translate(
-            offset: Offset(0, dy),
-            child: Transform.rotate(
-              angle: rot,
-              alignment: Alignment.bottomCenter,
-              child: Transform.scale(scale: scale, alignment: Alignment.bottomCenter, child: child),
-            ),
-          );
-          final blur = (1 - Curves.easeOut.transform(t)) * 10;
-          if (blur > 0.3) w = ImageFiltered(imageFilter: ImageFilter.blur(sigmaX: blur, sigmaY: blur), child: w);
-          return Opacity(opacity: Curves.easeOut.transform(t.clamp(0.0, 1.0)), child: w);
-        },
-      ),
+      child: FadeTransition(opacity: CurvedAnimation(parent: _in, curve: Curves.easeOut), child: pic),
     );
   }
 }

@@ -5,6 +5,7 @@ import '../data/plant.dart';
 import '../routes.dart';
 import '../ui/art.dart';
 import '../ui/kit.dart';
+import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -63,7 +64,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 : IconButton(tooltip: 'پاک کردن', onPressed: () => setState(_q.clear), icon: const Icon(Ph.x, color: K.mutedFg)),
           ),
           const SizedBox(height: 14),
-          if (browsing) ...[
+          if (_q.text.isEmpty) ...[
+            // کارت‌های مجموعه همیشه کارت می‌مانند؛ انتخاب‌شده با قاب سبز و تیک مشخص می‌شود
             SizedBox(
               height: 150,
               child: Row(children: [
@@ -72,13 +74,28 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   Expanded(
                     child: KTap(
                       label: cols[i].$2,
-                      onTap: () => setState(() => tag = cols[i].$1),
-                      child: Container(
-                        decoration: ShapeDecoration(color: cols[i].$4, shape: kShape(24)),
+                      onTap: () => setState(() => tag = tag == cols[i].$1 ? null : cols[i].$1),
+                      child: AnimatedContainer(
+                        duration: Motion.medium,
+                        curve: Curves.easeOutCubic,
+                        decoration: ShapeDecoration(
+                          color: cols[i].$4,
+                          shape: kShape(24, side: tag == cols[i].$1 ? K.primary : null, width: 2),
+                        ),
                         clipBehavior: Clip.antiAlias,
                         child: Stack(children: [
                           Positioned(left: 4, right: 4, top: 40, bottom: -4, child: PlantFigure(cols[i].$3, shadow: false)),
                           PositionedDirectional(start: 12, top: 12, end: 8, child: Text(cols[i].$2, style: KT.xb)),
+                          PositionedDirectional(
+                            end: 8,
+                            bottom: 8,
+                            child: AnimatedScale(
+                              duration: Motion.medium,
+                              curve: Curves.easeOutBack,
+                              scale: tag == cols[i].$1 ? 1 : 0,
+                              child: const Icon(Ph.checkCircleFill, size: 22, color: K.primary),
+                            ),
+                          ),
                         ]),
                       ),
                     ),
@@ -87,22 +104,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ]),
             ),
             const SizedBox(height: 14),
-            const FinderEntryCard(),
-            const SizedBox(height: 18),
-            KSection('همه از الف تا ی', meta: '${fa(repo.all.length)} گونه'),
-            const SizedBox(height: 10),
-          ] else ...[
-            SizedBox(
-              height: 38,
-              child: ListView(scrollDirection: Axis.horizontal, children: [
-                KChip('همه', selected: tag == null, onTap: () => setState(() => tag = null)),
-                for (final e in _tags.entries) ...[
-                  const SizedBox(width: 8),
-                  KChip(e.value, selected: tag == e.key, onTap: () => setState(() => tag = tag == e.key ? null : e.key)),
-                ],
-              ]),
+            if (browsing) ...[
+              const FinderEntryCard(),
+              const SizedBox(height: 18),
+            ],
+            KSection(
+              browsing ? 'همه از الف تا ی' : cols.firstWhere((c) => c.$1 == tag, orElse: () => (tag!, _tags[tag] ?? '', '', K.muted)).$2,
+              meta: '${fa(results.length)} گونه',
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 10),
           ],
           if (results.isEmpty)
             Padding(
