@@ -12,6 +12,7 @@ import '../identify.dart';
 import '../routes.dart';
 import '../ui/art.dart';
 import '../ui/kit.dart';
+import '../ui/profile_button.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -93,7 +94,7 @@ class _ScanScreenState extends State<ScanScreen> {
             child: Row(children: [
               _glassBtn(Ph.x, 'بستن', () => Navigator.of(context).pop()),
               const Spacer(),
-              _glassBtn(Ph.slidersHorizontal, 'تنظیمات شناسایی', () => openSettings(context)),
+              const ProfileButton(glass: true),
               const SizedBox(width: 10),
               const KHomeButton(glass: true),
             ]),

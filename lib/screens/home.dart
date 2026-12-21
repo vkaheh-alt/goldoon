@@ -11,6 +11,7 @@ import '../ui/illustrations.dart';
 import '../ui/kit.dart';
 import '../ui/motion_illustration.dart';
 import '../ui/ph.dart';
+import '../ui/profile_button.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -74,18 +75,7 @@ class HomeScreen extends StatelessWidget {
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: KT.h1),
               ]),
             ),
-            Stack(clipBehavior: Clip.none, children: [
-              KIconButton(Ph.bellFill, 'یادآوری‌ها و تنظیمات', () => openSettings(context), variant: KVariant.outline),
-              if (due.isNotEmpty)
-                const PositionedDirectional(
-                  top: 6,
-                  end: 8,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(color: K.clayAccent, shape: BoxShape.circle, border: Border.fromBorderSide(BorderSide(color: Colors.white, width: 2))),
-                    child: SizedBox(width: 11, height: 11),
-                  ),
-                ),
-            ]),
+            const ProfileButton(),
           ]),
           if (app.extras.onTrip) ...[
             const SizedBox(height: 16),

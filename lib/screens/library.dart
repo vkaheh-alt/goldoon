@@ -5,6 +5,7 @@ import '../data/plant.dart';
 import '../routes.dart';
 import '../ui/art.dart';
 import '../ui/kit.dart';
+import '../ui/profile_button.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -43,6 +44,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final results = repo.search(_q.text, tag);
     final browsing = _q.text.isEmpty && tag == null;
     const cols = [
+      (null, 'همه', 'monstera-deliciosa', K.cream),
       ('PET_SAFE', 'امن برای پت', 'pilea-peperomioides', K.waterSubtle),
       ('LOW_LIGHT', 'کم‌نورپسند', 'zamioculcas-zamiifolia', K.muted),
       ('BEGINNER', 'برای تازه‌کارها', 'crassula-ovata', K.leafSubtle),
@@ -52,8 +54,15 @@ class _LibraryScreenState extends State<LibraryScreen> {
       SliverPadding(
         padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 12, 20, 0),
         sliver: SliverList.list(children: [
-          Text('راهنمای نگهداری ${fa(repo.all.length)} گیاه آپارتمانی', style: KT.sm.copyWith(color: K.mutedFg)),
-          Text('دانشنامه', style: KT.title),
+          Row(children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('راهنمای نگهداری ${fa(repo.all.length)} گیاه', style: KT.sm.copyWith(color: K.mutedFg)),
+                Text('دانشنامه', style: KT.title),
+              ]),
+            ),
+            const ProfileButton(),
+          ]),
           const SizedBox(height: 12),
           KField(
             controller: _q,
@@ -68,19 +77,25 @@ class _LibraryScreenState extends State<LibraryScreen> {
             // کارت‌های مجموعه همیشه کارت می‌مانند؛ انتخاب‌شده با قاب سبز و تیک مشخص می‌شود
             SizedBox(
               height: 150,
-              child: Row(children: [
-                for (var i = 0; i < cols.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 10),
-                  Expanded(
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                clipBehavior: Clip.none,
+                itemCount: cols.length,
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                itemBuilder: (_, i) {
+                  final on = tag == cols[i].$1;
+                  return SizedBox(
+                    width: 124,
                     child: KTap(
                       label: cols[i].$2,
-                      onTap: () => setState(() => tag = tag == cols[i].$1 ? null : cols[i].$1),
+                      // «همه» فیلتر را برمی‌دارد؛ بقیه با زدن دوباره خاموش می‌شوند
+                      onTap: () => setState(() => tag = (cols[i].$1 == null || on) ? null : cols[i].$1),
                       child: AnimatedContainer(
                         duration: Motion.medium,
                         curve: Curves.easeOutCubic,
                         decoration: ShapeDecoration(
                           color: cols[i].$4,
-                          shape: kShape(24, side: tag == cols[i].$1 ? K.primary : null, width: 2),
+                          shape: kShape(24, side: on ? K.primary : null, width: 2),
                         ),
                         clipBehavior: Clip.antiAlias,
                         child: Stack(children: [
@@ -92,16 +107,16 @@ class _LibraryScreenState extends State<LibraryScreen> {
                             child: AnimatedScale(
                               duration: Motion.medium,
                               curve: Curves.easeOutBack,
-                              scale: tag == cols[i].$1 ? 1 : 0,
+                              scale: on ? 1 : 0,
                               child: const Icon(Ph.checkCircleFill, size: 22, color: K.primary),
                             ),
                           ),
                         ]),
                       ),
                     ),
-                  ),
-                ],
-              ]),
+                  );
+                },
+              ),
             ),
             const SizedBox(height: 14),
             if (browsing) ...[
@@ -109,7 +124,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
               const SizedBox(height: 18),
             ],
             KSection(
-              browsing ? 'همه از الف تا ی' : cols.firstWhere((c) => c.$1 == tag, orElse: () => (tag!, _tags[tag] ?? '', '', K.muted)).$2,
+              browsing ? 'همه از الف تا ی' : cols.firstWhere((c) => c.$1 == tag, orElse: () => (tag, _tags[tag] ?? '', '', K.muted)).$2,
               meta: '${fa(results.length)} گونه',
             ),
             const SizedBox(height: 10),

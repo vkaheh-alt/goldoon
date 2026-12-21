@@ -6,6 +6,7 @@ import '../data/db.dart';
 import '../routes.dart';
 import '../ui/art.dart';
 import '../ui/kit.dart';
+import '../ui/profile_button.dart';
 import '../ui/leaf.dart';
 import '../ui/visuals.dart';
 import '../ui/widgets.dart';
@@ -89,6 +90,8 @@ class _MyPlantsScreenState extends State<MyPlantsScreen> {
                 })),
           ],
           KIconButton(Ph.plus, 'افزودن گیاه', () => openScan(context), variant: KVariant.outline),
+          const SizedBox(width: 8),
+          const ProfileButton(),
         ]);
 
         if (list.isEmpty) {

@@ -14,6 +14,7 @@ import '../ui/illus.dart';
 import '../ui/leaf.dart';
 import '../ui/ph.dart';
 import '../ui/kit.dart';
+import '../ui/profile_button.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
@@ -115,8 +116,15 @@ class _CommunityScreenState extends State<CommunityScreen> {
           child: ListView(
             padding: EdgeInsets.fromLTRB(20, MediaQuery.of(context).padding.top + 14, 20, tabBarSpace(context) + 80),
             children: [
-              Text('از هم‌باغچه‌ای‌ها بپرس', style: KT.sm.copyWith(color: K.mutedFg)),
-              Text('جامعه', style: KT.title),
+              Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('از هم‌باغچه‌ای‌ها بپرس', style: KT.sm.copyWith(color: K.mutedFg)),
+                    Text('جامعه', style: KT.title),
+                  ]),
+                ),
+                const ProfileButton(),
+              ]),
               const SizedBox(height: 14),
               KSegmented(const ['برای تو', 'بی‌جواب', 'سؤال‌های من', 'پرتکرار'],
                   index: tab.index, onChanged: (i) => _setTab(_Tab.values[i])),
