@@ -1,12 +1,13 @@
 {
- "version": 4,
+ "version": 5,
  "reviewed": false,
  "method": {
   "lightFa": "دسته‌های نور طبق UMN و MU Extension: کم ۵۰ تا ۲۵۰ فوت‌کندل، متوسط ۲۵۰ تا ۱۰۰۰، زیاد بیش از ۱۰۰۰ (هر فوت‌کندل ≈ ۱۰٫۷۶ لوکس). سقف بازه‌ی مناسب بر اساس تحمل آفتاب مستقیم قرارداد اپ است.",
   "waterFa": "قاعده‌ی آب‌دهی از منبع است. فاصله‌ی روزهای یادآور فقط برای بررسی خاک است و پیشنهاد اپ است، مگر جایی که منبع عدد داده باشد.",
   "toxicityFa": "سمیت برای حیوانات از ASPCA یا منابع دانشگاهی که به ASPCA ارجاع داده‌اند.",
   "v3": "گیاه‌های جدید از جدول نگهداری باغ گل رضوان (rezvangol.ir)؛ نور با همان قرارداد فوت‌کندل UMN به لوکس تبدیل شده؛ سمیت گیاه‌های جدید بررسی نشده.",
-  "v4": "متن گیاه‌های رضوان‌گل به جمله‌ی کامل بازنویسی شد؛ سمیت ۴۰ گیاه از صفحه‌های ASPCA (در صورت نبودن گونه، با احتیاط از روی همان جنس)؛ مترادف‌های علمی برای تطبیق شناسایی."
+  "v4": "متن گیاه‌های رضوان‌گل به جمله‌ی کامل بازنویسی شد؛ سمیت ۴۰ گیاه از صفحه‌های ASPCA (در صورت نبودن گونه، با احتیاط از روی همان جنس)؛ مترادف‌های علمی برای تطبیق شناسایی.",
+  "v5": "۸۰ گیاه تازه (دسته‌ی ۱ و ۲) از NC State Extension Plant Toolbox، ASPCA و برای چند گیاه UF/IFAS و RHS؛ نور با همان قرارداد فوت‌کندل UMN. این گیاه‌ها reviewed=false دارند و در اپ «در انتظار تأیید متخصص» نشان داده می‌شوند. سمیتِ هم‌جنس یا فقط-NC State در یادداشت سمیت مشخص شده."
  },
  "plants": [
   {
@@ -5007,6 +5008,4482 @@
     }
    ],
    "synonyms": []
+  },
+  {
+   "id": "alocasia-amazonica",
+   "scientificName": "Alocasia × amazonica",
+   "nameFa": "آلوکازیا آمازونیکا",
+   "aliasesFa": [
+    "آلوکازیا پولی",
+    "گوش فیل آمازونی"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار سطح خاک کمی خشک شود؛ در زمستان کمتر آب بده.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی غنی از مواد آلی با زهکش خوب (همراه پرلیت).",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Alocasia spp.؛ نیاز به تأیید متخصص).",
+   "difficulty": 2,
+   "art": "MONSTERA",
+   "tags": [],
+   "descriptionFa": "برگ‌های تیره‌ی پیکانی با رگبرگ‌های سفید پررنگ دارد. جای گرم و روشن بدون آفتاب مستقیم و هوای مرطوب می‌خواهد. در زمستان ممکن است رشدش متوقف شود و چند برگ بریزد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "نقطه‌های ریز زرد و تار نازک زیر برگ",
+     "causeFa": "کنه‌ی تارتن در هوای خشک",
+     "fixFa": "برگ‌ها را بشوی و رطوبت را بالا ببر"
+    },
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Alocasia",
+     "url": "https://plants.ces.ncsu.edu/plants/alocasia/"
+    },
+    {
+     "title": "ASPCA – Alocasia spp.",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/alocasia"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "alocasia-zebrina",
+   "scientificName": "Alocasia zebrina",
+   "nameFa": "آلوکازیا زبرینا",
+   "aliasesFa": [
+    "آلوکازیا گورخری"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار سطح خاک کمی خشک شود؛ در زمستان کمتر آب بده.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی غنی از مواد آلی با زهکش خوب (همراه پرلیت).",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Alocasia spp.؛ نیاز به تأیید متخصص).",
+   "difficulty": 2,
+   "art": "MONSTERA",
+   "tags": [],
+   "descriptionFa": "دمبرگ‌هایش نقش راه‌راه گورخری دارد و برگ‌ها پیکانی‌اند. نور روشن غیرمستقیم، خاک نم‌دار ولی نه خیس و رطوبت بالا می‌خواهد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "نقطه‌های ریز زرد و تار نازک زیر برگ",
+     "causeFa": "کنه‌ی تارتن در هوای خشک",
+     "fixFa": "برگ‌ها را بشوی و رطوبت را بالا ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Alocasia",
+     "url": "https://plants.ces.ncsu.edu/plants/alocasia/"
+    },
+    {
+     "title": "ASPCA – Alocasia spp.",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/alocasia"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "colocasia-esculenta",
+   "scientificName": "Colocasia esculenta",
+   "nameFa": "کلوکاسیا",
+   "aliasesFa": [
+    "گوش فیل",
+    "قلقاس",
+    "تارو"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "نگذار خاک خشک شود؛ خاک همیشه نم‌دار بماند.",
+   "tempMinC": 13,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک غنی و نم‌نگه‌دار.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است.",
+   "difficulty": 2,
+   "art": "MONSTERA",
+   "tags": [],
+   "descriptionFa": "برگ‌های خیلی بزرگ قلبی‌شکل دارد و از غده (کورم) رشد می‌کند. نیم‌سایه یا آفتاب فیلترشده و خاک همیشه مرطوب می‌خواهد. از باد شدید محافظتش کن. در تابستان می‌شود در بالکن گذاشت و قبل از سرما به داخل آورد.",
+   "problems": [
+    {
+     "symptomFa": "پاره شدن لبه‌ی برگ‌ها",
+     "causeFa": "باد",
+     "fixFa": "در جای بی‌باد بگذار"
+    },
+    {
+     "symptomFa": "لوله شدن برگ‌ها",
+     "causeFa": "رطوبت کم یا تشنگی",
+     "fixFa": "رطوبت را بالا ببر و خاک را یکنواخت نم‌دار نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Colocasia esculenta",
+     "url": "https://plants.ces.ncsu.edu/plants/colocasia-esculenta/"
+    },
+    {
+     "title": "ASPCA – Colocasia esculenta",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/elephant-ears-colocasia-esculenta"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "caladium-bicolor",
+   "scientificName": "Caladium bicolor",
+   "nameFa": "کالادیوم",
+   "aliasesFa": [
+    "کالادیوم رنگی",
+    "بال فرشته"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "در فصل رشد خاک را مرطوب نگه دار؛ در خواب زمستانه تقریباً آب نده.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک اسیدی غنی از مواد آلی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "غده",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است.",
+   "difficulty": 2,
+   "art": "MONSTERA",
+   "tags": [],
+   "descriptionFa": "برای برگ‌های رنگی صورتی، سفید و قرمزش نگهداری می‌شود. در فصل رشد آب زیادی می‌خواهد. در پاییز برگ‌ها می‌خوابند و غده باید در جای خشک و گرم نگه داشته شود تا بهار دوباره سبز شود.",
+   "problems": [
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    },
+    {
+     "symptomFa": "زرد شدن و خوابیدن همه‌ی برگ‌ها در پاییز",
+     "causeFa": "خواب طبیعی زمستانه",
+     "fixFa": "آب را قطع کن و غده را تا بهار در جای گرم نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Caladium bicolor",
+     "url": "https://plants.ces.ncsu.edu/plants/caladium-bicolor/"
+    },
+    {
+     "title": "ASPCA – Caladium hortulanum",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/caladium"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "aphelandra-squarrosa",
+   "scientificName": "Aphelandra squarrosa",
+   "nameFa": "آفلاندرا",
+   "aliasesFa": [
+    "گورخری",
+    "گیاه گورخری"
+   ],
+   "family": "Acanthaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "نگذار خاک کامل خشک شود؛ در زمستان کمتر ولی منظم آب بده.",
+   "tempMinC": 18,
+   "tempNoteFa": "بالای ۱۸ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی اسیدی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کود بده؛ بعد از گلدهی هر چند هفته کود رقیق.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "برگ‌های سبز تیره با رگبرگ‌های سفید و گل‌آذین زرد دارد. گرما، نور روشن غیرمستقیم و رطوبت بالا می‌خواهد. عمر کوتاهی دارد ولی با قلمه‌ی ساقه به‌راحتی تکثیر می‌شود.",
+   "problems": [
+    {
+     "symptomFa": "افتادن و پلاسیدن برگ‌ها",
+     "causeFa": "خشک شدن کامل خاک",
+     "fixFa": "منظم آب بده و نگذار خاک خشک شود"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Aphelandra squarrosa",
+     "url": "https://plants.ces.ncsu.edu/plants/aphelandra-squarrosa/"
+    },
+    {
+     "title": "ASPCA – Aphelandra squarrosa",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/saffron-spike-zebra"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "ardisia-crenata",
+   "scientificName": "Ardisia crenata",
+   "nameFa": "آردیسیا",
+   "aliasesFa": [
+    "مرجان آردیسیا"
+   ],
+   "family": "Primulaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک را نم‌دار نگه دار ولی بگذار سطحش کمی خشک شود.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۵ تا ۲۲ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک اسیدی غنی از مواد آلی.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "بذر، قلمه‌ی ساقه",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 3,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "درختچه‌ای همیشه‌سبز با دانه‌های قرمز براق که ماه‌ها روی گیاه می‌مانند. آفتاب زیاد برگ‌ها را می‌سوزاند و گرمای زیاد مانع میوه‌دهی می‌شود.",
+   "problems": [
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    },
+    {
+     "symptomFa": "میوه نمی‌دهد",
+     "causeFa": "گرمای زیاد",
+     "fixFa": "در جای خنک‌تر نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Ardisia crenata",
+     "url": "https://plants.ces.ncsu.edu/plants/ardisia-crenata/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "asparagus-setaceus",
+   "scientificName": "Asparagus setaceus",
+   "nameFa": "مارچوبه سرخسی",
+   "aliasesFa": [
+    "پر طاووسی",
+    "مارچوبه پر"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "از بهار تا پاییز منظم آب بده؛ در زمستان کم.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۳ تا ۲۱ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک پیت‌دار نم‌نگه‌دار با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "تقسیم بوته، بذر",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Asparagus densiflorus cv sprengeri؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "شاخه‌های ظریف پرمانند دارد و سرخس واقعی نیست. نور روشن غیرمستقیم و رطوبت بالا می‌خواهد. سوزن‌های زردشده سبز نمی‌شوند ولی با درست شدن شرایط، شاخه‌ی تازه از پای گیاه می‌روید.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن و ریختن سوزن‌ها",
+     "causeFa": "نور یا آب ناکافی",
+     "fixFa": "به جای روشن‌تر ببر و منظم آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Asparagus setaceus",
+     "url": "https://plants.ces.ncsu.edu/plants/asparagus-setaceus/"
+    },
+    {
+     "title": "ASPCA – Asparagus densiflorus cv sprengeri",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/asparagus-fern"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "haworthiopsis-attenuata",
+   "scientificName": "Haworthiopsis attenuata",
+   "nameFa": "هاورتیا گورخری",
+   "aliasesFa": [
+    "هاورتیا راه‌راه",
+    "گیاه گورخری ساکولنت"
+   ],
+   "family": "Asphodelaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک کامل خشک شود، بعد آب بده.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۷ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "تقسیم بوته، قلمه‌ی برگ، بذر",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Haworthia fasciata؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "ساکولنت کوچک با برگ‌های نوک‌تیز و خال‌های سفید برجسته. نور کم را تا حدی تحمل می‌کند ولی بهترین رنگش در نور روشن غیرمستقیم است. از جریان هوای سرد دور باشد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Haworthiopsis attenuata",
+     "url": "https://plants.ces.ncsu.edu/plants/haworthiopsis-attenuata/"
+    },
+    {
+     "title": "ASPCA – Haworthia fasciata",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zebra-haworthia"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "haworthia-cooperi",
+   "scientificName": "Haworthia cooperi",
+   "nameFa": "هاورتیا کوپری",
+   "aliasesFa": [
+    "هاورتیا شیشه‌ای"
+   ],
+   "family": "Asphodelaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک کامل خشک شود، بعد آب بده.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Haworthia species؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های گوشتی شفاف و پنجره‌دار دارد. نور روشن یا کمی آفتاب ملایم بهترین رنگ را می‌دهد. دما و رطوبت معمول خانه برایش کافی است.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "برگ‌ها کدر و کشیده می‌شوند",
+     "causeFa": "نور کم",
+     "fixFa": "نور روشن‌تر بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Haworthia",
+     "url": "https://plants.ces.ncsu.edu/plants/haworthia/"
+    },
+    {
+     "title": "ASPCA – Haworthia species",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/haworthia"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "gasteria",
+   "scientificName": "Gasteria",
+   "nameFa": "گاستریا",
+   "aliasesFa": [
+    "زبان گاوی"
+   ],
+   "family": "Asphodelaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک بین دو آبیاری خشک شود.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "ساکولنتی با برگ‌های زبانی ضخیم. برخلاف بیشتر ساکولنت‌ها کمی سایه را تحمل می‌کند. در خانه نور روشن بده و تابستان در بالکن از آفتاب تند بعدازظهر دورش کن.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "کرک‌های سفید پنبه‌ای روی ساقه و برگ",
+     "causeFa": "شپشک آردی",
+     "fixFa": "با گوش‌پاک‌کن آغشته به الکل پاک کن"
+    },
+    {
+     "symptomFa": "نقطه‌های ریز زرد و تار نازک زیر برگ",
+     "causeFa": "کنه‌ی تارتن در هوای خشک",
+     "fixFa": "برگ‌ها را بشوی و رطوبت را بالا ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Gasteria",
+     "url": "https://plants.ces.ncsu.edu/plants/gasteria-gracilis/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "dracaena-angolensis",
+   "scientificName": "Dracaena angolensis",
+   "nameFa": "سانسوریا استوانه‌ای",
+   "aliasesFa": [
+    "سانسوریا سیلندری",
+    "سانسوریا نیزه‌ای"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "تابستان حدود هر ۲ هفته، زمستان ماهی یک‌بار؛ فقط وقتی خاک خشک است.",
+   "tempMinC": 13,
+   "tempNoteFa": "بالای ۱۳ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی برگ",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Dracaena fragrans؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های استوانه‌ای سخت و ایستاده دارد و اغلب بافته فروخته می‌شود. کم‌آبی را خوب تحمل می‌کند. اگر بیرون می‌گذاری، فقط آفتاب صبح بخورد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Dracaena angolensis",
+     "url": "https://plants.ces.ncsu.edu/plants/dracaena-angolensis/"
+    },
+    {
+     "title": "ASPCA – Dracaena fragrans",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/corn-plant"
+    }
+   ],
+   "synonyms": [
+    "Sansevieria cylindrica"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "dracaena-reflexa",
+   "scientificName": "Dracaena reflexa var. reflexa",
+   "nameFa": "دراسنا رفلکسا",
+   "aliasesFa": [
+    "سانگ آو ایندیا",
+    "پلئومله"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک نم‌دار بماند ولی آب زیادی نده.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی غنی از مواد آلی با زهکش خوب (همراه پرلیت).",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های باریک با حاشیه‌ی زرد یا کرم روی ساقه‌های بلند. نور روشن غیرمستقیم می‌خواهد. به فلوراید و کلر آب شهری حساس است؛ آب تصفیه‌شده با دمای اتاق بهتر است.",
+   "problems": [
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Dracaena reflexa var. reflexa",
+     "url": "https://plants.ces.ncsu.edu/plants/dracaena-reflexa-var-reflexa/"
+    },
+    {
+     "title": "ASPCA – Dracaena reflexa",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/malaysian-dracaena"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "ficus-pumila",
+   "scientificName": "Ficus pumila",
+   "nameFa": "فیکوس پومیلا",
+   "aliasesFa": [
+    "فیکوس خزنده",
+    "عشقه‌ی فیکوسی"
+   ],
+   "family": "Moraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "در فصل رشد منظم آب بده؛ از پاییز تا آخر زمستان کمتر.",
+   "tempMinC": 5,
+   "tempNoteFa": "سرمای شدید را تحمل نمی‌کند",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی غنی از مواد آلی.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Ficus benjamina؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "گیاه خزنده با برگ‌های ریز قلبی که با ریشه‌های هوایی به دیوار می‌چسبد. نور روشن غیرمستقیم یا نیم‌سایه، دور از آفتاب بعدازظهر، و رطوبت بالا می‌خواهد.",
+   "problems": [
+    {
+     "symptomFa": "خشک شدن و ریختن برگ‌های ریز",
+     "causeFa": "خاک خشک یا هوای خشک",
+     "fixFa": "منظم آب بده و رطوبت را بالا ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Ficus pumila",
+     "url": "https://plants.ces.ncsu.edu/plants/ficus-pumila/"
+    },
+    {
+     "title": "ASPCA – Ficus benjamina",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/fig"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "ficus-microcarpa",
+   "scientificName": "Ficus microcarpa",
+   "nameFa": "فیکوس جینسینگ",
+   "aliasesFa": [
+    "فیکوس جینسنگ",
+    "بونسای فیکوس"
+   ],
+   "family": "Moraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده؛ آب زیاد ریشه را می‌پوساند.",
+   "tempMinC": 16,
+   "tempNoteFa": "بالای ۲۰ درجه بهترین است",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی غنی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Ficus benjamina؛ نیاز به تأیید متخصص).",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "معمولاً با ریشه‌ی ضخیم برجسته به شکل بونسای فروخته می‌شود. گرما و هوای مرطوب می‌خواهد و رطوبت بالا ریشه‌های هوایی را بیشتر می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "لکه‌ی برگ و کپک خاکستری",
+     "causeFa": "رطوبت ماندگار روی برگ",
+     "fixFa": "تهویه را بهتر کن"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Ficus microcarpa",
+     "url": "https://plants.ces.ncsu.edu/plants/ficus-microcarpa/"
+    },
+    {
+     "title": "ASPCA – Ficus benjamina",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/fig"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "ficus-benghalensis",
+   "scientificName": "Ficus benghalensis",
+   "nameFa": "فیکوس بنگالنسیس",
+   "aliasesFa": [
+    "اودری",
+    "فیکوس اودری",
+    "انجیر بنگالی"
+   ],
+   "family": "Moraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی ۵ تا ۷ سانتی‌متر بالای خاک خشک شد کامل آب بده و آب زیرگلدانی را خالی کن.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۷ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی با پرلیت و pH خنثی.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "خوابانیدن، بذر، قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Ficus benjamina؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های بیضی چرمی با رگبرگ روشن و تنه‌ی روشن دارد. نور روشن غیرمستقیم و دمای ثابت می‌خواهد و از جریان هوای سرد آسیب می‌بیند. رطوبت ۵۰ تا ۸۰ درصد بهترین است.",
+   "problems": [
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    },
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Ficus benghalensis",
+     "url": "https://plants.ces.ncsu.edu/plants/ficus-benghalensis/"
+    },
+    {
+     "title": "ASPCA – Ficus benjamina",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/fig"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "thaumatophyllum-xanadu",
+   "scientificName": "Thaumatophyllum xanadu",
+   "nameFa": "فیلودندرون زانادو",
+   "aliasesFa": [
+    "زانادو"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار سطح خاک کمی خشک شود؛ آب زیاد برگ‌ها را زرد می‌کند.",
+   "tempMinC": 13,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی غنی از مواد آلی با زهکش خوب (همراه پرلیت).",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق NC State سمی است (شدت کم). در فهرست ASPCA نیست.",
+   "difficulty": 1,
+   "art": "MONSTERA",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های بریده‌بریده‌ی پرپشت و فرم جمع‌وجور دارد و بالارونده نیست. در خانه نور روشن غیرمستقیم و کمی رطوبت می‌خواهد. نگهداری آسانی دارد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها",
+     "causeFa": "آب زیاد",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Thaumatophyllum xanadu",
+     "url": "https://plants.ces.ncsu.edu/plants/thaumatophyllum-xanadu/"
+    }
+   ],
+   "synonyms": [
+    "Philodendron xanadu"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "philodendron-erubescens",
+   "scientificName": "Philodendron erubescens",
+   "nameFa": "فیلودندرون قرمز",
+   "aliasesFa": [
+    "فیلودندرون صورتی",
+    "فیلودندرون سرخ"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده؛ خیس نماند.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۹ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی غنی از مواد آلی با زهکش خوب (همراه پرلیت).",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Philodendron oxycardium؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "MONSTERA",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "فیلودندرون بالارونده با برگ‌ها و دمبرگ‌های مایل به قرمز. گرما، رطوبت و نور غیرمستقیم می‌خواهد؛ آفتاب مستقیم برگ‌ها را می‌سوزاند. پایه‌ی خزه‌ای به بالارفتنش کمک می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Philodendron erubescens",
+     "url": "https://plants.ces.ncsu.edu/plants/philodendron-erubescens/"
+    },
+    {
+     "title": "ASPCA – Philodendron oxycardium",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cordatum"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "philodendron-birkin",
+   "scientificName": "Philodendron 'Birkin'",
+   "nameFa": "فیلودندرون برکین",
+   "aliasesFa": [
+    "برکین"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۹ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی غنی از مواد آلی با زهکش خوب (همراه پرلیت).",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "خوابانیدن، قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Philodendron oxycardium؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "MONSTERA",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "رقم هیبرید ایستاده با برگ‌های سبز تیره و خط‌های سفید ظریف. نور روشن غیرمستقیم بهترین نقش را می‌دهد. به سرما حساس است ولی با رطوبت معمول خانه کنار می‌آید.",
+   "problems": [
+    {
+     "symptomFa": "کم‌رنگ شدن رنگ یا نقش برگ",
+     "causeFa": "نور کم",
+     "fixFa": "نور روشن غیرمستقیم بیشتری بده"
+    },
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Philodendron",
+     "url": "https://plants.ces.ncsu.edu/plants/philodendron/"
+    },
+    {
+     "title": "ASPCA – Philodendron oxycardium",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cordatum"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "monstera-adansonii",
+   "scientificName": "Monstera adansonii",
+   "nameFa": "مونسترا آدانسونی",
+   "aliasesFa": [
+    "مونسترا سوراخ‌دار",
+    "مونسترا آدانسونیا"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی کمی اسیدی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Monstera deliciosa؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "MONSTERA",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "بالارونده با برگ‌های پر از سوراخ. در طبیعت با ریشه‌های هوایی از درخت بالا می‌رود. نور روشن غیرمستقیم و هوای گرم و مرطوب می‌خواهد؛ آفتاب مستقیم برگ را می‌سوزاند.",
+   "problems": [
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    },
+    {
+     "symptomFa": "لوله شدن برگ‌ها",
+     "causeFa": "رطوبت کم یا تشنگی",
+     "fixFa": "رطوبت را بالا ببر و خاک را یکنواخت نم‌دار نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Monstera adansonii",
+     "url": "https://plants.ces.ncsu.edu/plants/monstera-adansonii/"
+    },
+    {
+     "title": "ASPCA – Monstera deliciosa",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/ceriman"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "rhaphidophora-tetrasperma",
+   "scientificName": "Rhaphidophora tetrasperma",
+   "nameFa": "مینی مونسترا",
+   "aliasesFa": [
+    "مونسترا کوچک",
+    "مینی مونستر"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی ۲ تا ۳ سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی غنی از مواد آلی با زهکش خوب (همراه پرلیت).",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق NC State سمی است (شدت کم). در فهرست ASPCA نیست.",
+   "difficulty": 1,
+   "art": "MONSTERA",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "بالارونده‌ی سریع‌رشد با برگ‌های بریده که شبیه مونستراست ولی کوچک‌تر. نور روشن غیرمستقیم و رطوبت حدود ۶۰ درصد بهترین است. کمی آفتاب ملایم را تحمل می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Rhaphidophora tetrasperma",
+     "url": "https://plants.ces.ncsu.edu/plants/rhaphidophora-tetrasperma/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "scindapsus-pictus",
+   "scientificName": "Scindapsus pictus",
+   "nameFa": "اسکیندپسوس",
+   "aliasesFa": [
+    "پتوس نقره‌ای",
+    "پتوس ساتنی"
+   ],
+   "family": "Araceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۹ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی غنی از مواد آلی با زهکش خوب (همراه پرلیت).",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است.",
+   "difficulty": 2,
+   "art": "MONSTERA",
+   "tags": [],
+   "descriptionFa": "آویز یا بالارونده با برگ‌های قلبی سبز تیره و لکه‌های نقره‌ای. نور روشن غیرمستقیم می‌خواهد و هوای سرد و آفتاب مستقیم را تحمل نمی‌کند.",
+   "problems": [
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Scindapsus pictus",
+     "url": "https://plants.ces.ncsu.edu/plants/scindapsus-pictus/"
+    },
+    {
+     "title": "ASPCA – Scindapsus pictus",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/satin-pothos"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "peperomia-caperata",
+   "scientificName": "Peperomia caperata",
+   "nameFa": "پپرومیا کاپراتا",
+   "aliasesFa": [
+    "پپرومیا موج‌دار"
+   ],
+   "family": "Piperaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار خاک بین دو آبیاری خشک شود؛ نه خیس، نه خیلی خشک.",
+   "tempMinC": 13,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک سبک با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی برگ، قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های قلبی چین‌خورده و کوچک دارد. نور متوسط مثل آفتاب پشت پرده‌ی نازک بهترین است و چند ماه نور کم را هم تحمل می‌کند. برای میز کار زیر نور مهتابی هم مناسب است.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Peperomia caperata",
+     "url": "https://plants.ces.ncsu.edu/plants/peperomia-caperata/"
+    },
+    {
+     "title": "ASPCA – Peperomia caperata",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/emerald-ripple-peperomia"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "peperomia-argyraea",
+   "scientificName": "Peperomia argyraea",
+   "nameFa": "پپرومیا هندوانه‌ای",
+   "aliasesFa": [
+    "پپرومیا هندوانه"
+   ],
+   "family": "Piperaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده؛ در زمستان کمتر.",
+   "tempMinC": 13,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک سبک با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "تقسیم بوته، قلمه‌ی برگ",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Peperomia obtusifolia؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های گرد گوشتی با نوار نقره‌ای شبیه پوست هندوانه و دمبرگ قرمز. نور روشن غیرمستقیم می‌خواهد. آب زیاد ریشه را می‌پوساند و آب کم گیاه را پلاسیده می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "پلاسیدن",
+     "causeFa": "کم‌آبی",
+     "fixFa": "آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Peperomia argyraea",
+     "url": "https://plants.ces.ncsu.edu/plants/peperomia-argyraea/"
+    },
+    {
+     "title": "ASPCA – Peperomia obtusifolia",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/american-rubber-plant"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "peperomia-prostrata",
+   "scientificName": "Peperomia prostrata",
+   "nameFa": "پپرومیا لاک‌پشتی",
+   "aliasesFa": [
+    "رشته‌ی لاک‌پشت",
+    "پپرومیا آویز"
+   ],
+   "family": "Piperaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک را یکنواخت کمی نم‌دار نگه دار ولی خیس نکن.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۲۴ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک سبک با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی برگ",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Peperomia obtusifolia؛ نیاز به تأیید متخصص).",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "آویز کوچک با برگ‌های گرد ریز که نقشی شبیه لاک لاک‌پشت دارند. نور کم را تحمل می‌کند ولی رنگ برگ‌ها در نور روشن بهتر است.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "کم‌رنگ شدن رنگ یا نقش برگ",
+     "causeFa": "نور کم",
+     "fixFa": "نور روشن غیرمستقیم بیشتری بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Peperomia prostrata",
+     "url": "https://plants.ces.ncsu.edu/plants/peperomia-prostrata/"
+    },
+    {
+     "title": "ASPCA – Peperomia obtusifolia",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/american-rubber-plant"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "pilea-cadierei",
+   "scientificName": "Pilea cadierei",
+   "nameFa": "پیلیا آلومینیومی",
+   "aliasesFa": [
+    "پیلیا نقره‌ای",
+    "پیلیا هندوانه‌ای"
+   ],
+   "family": "Urticaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "در فصل رشد متوسط آب بده؛ از پاییز تا آخر زمستان کمتر.",
+   "tempMinC": 13,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "HIGH",
+   "soilFa": "خاک پیت‌دار با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های سبز با لکه‌های نقره‌ای برجسته دارد. نور روشن غیرمستقیم، دور از آفتاب، و رطوبت بالا می‌خواهد. گیاه‌های جوان زیباترند؛ برای همین هر بهار قلمه گرفتن رایج است.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "لایه‌ی سفید پودری روی برگ",
+     "causeFa": "سفیدک در رطوبت بالا و تهویه‌ی کم",
+     "fixFa": "تهویه را بهتر کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Pilea cadierei",
+     "url": "https://plants.ces.ncsu.edu/plants/pilea-cadierei/"
+    },
+    {
+     "title": "ASPCA – Pilea cadieri",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/aluminum-plant"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "tradescantia-zebrina",
+   "scientificName": "Tradescantia zebrina",
+   "nameFa": "ترادسکانتیا زبرینا",
+   "aliasesFa": [
+    "ترادسکانتیا گورخری",
+    "ابری"
+   ],
+   "family": "Commelinaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "منظم آب بده ولی بگذار خاک بین دو آبیاری خشک شود؛ در زمستان کمتر.",
+   "tempMinC": 13,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Tradescantia flumeninsis؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "آویز سریع‌رشد با برگ‌های بنفش و نقره‌ای. در نور روشن رنگش پررنگ‌تر است و در نور کم برگ‌های پایینی می‌ریزند. شیره‌اش ممکن است پوست را تحریک کند.",
+   "problems": [
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    },
+    {
+     "symptomFa": "کم‌رنگ شدن رنگ یا نقش برگ",
+     "causeFa": "نور کم",
+     "fixFa": "نور روشن غیرمستقیم بیشتری بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Tradescantia zebrina",
+     "url": "https://plants.ces.ncsu.edu/plants/tradescantia-zebrina/"
+    },
+    {
+     "title": "ASPCA – Tradescantia flumeninsis",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/inch-plant"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "tradescantia-fluminensis",
+   "scientificName": "Tradescantia fluminensis",
+   "nameFa": "ترادسکانتیا سبز",
+   "aliasesFa": [
+    "ترادسکانتیا سبز سفید"
+   ],
+   "family": "Commelinaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک را نم‌دار نگه دار؛ آب زیاد ریشه را می‌پوساند.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "آویز با برگ‌های کوچک سبز یا ابلق. نور روشن غیرمستقیم بهترین است و اگر آفتاب بخورد باید از آفتاب بعدازظهر دور باشد. با قلمه‌ی ساقه خیلی راحت تکثیر می‌شود.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Tradescantia fluminensis",
+     "url": "https://plants.ces.ncsu.edu/plants/tradescantia-fluminensis/"
+    },
+    {
+     "title": "ASPCA – Tradescantia flumeninsis",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/inch-plant"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "tradescantia-pallida",
+   "scientificName": "Tradescantia pallida",
+   "nameFa": "ترادسکانتیا ارغوانی",
+   "aliasesFa": [
+    "ارغوانی",
+    "قلب بنفش"
+   ],
+   "family": "Commelinaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار سطح خاک خشک شود؛ خشکی را تحمل می‌کند.",
+   "tempMinC": 10,
+   "tempNoteFa": "زیر ۱۰ درجه آسیب می‌بیند",
+   "humidity": "LOW",
+   "soilFa": "خاک غنی از مواد آلی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Tradescantia flumeninsis؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های کشیده‌ی بنفش تیره دارد و در آفتاب بهترین رنگ را می‌گیرد. خشکی، گرما و هوای خشک را تحمل می‌کند و برای بالکن هم مناسب است.",
+   "problems": [
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    },
+    {
+     "symptomFa": "کم‌رنگ شدن رنگ یا نقش برگ",
+     "causeFa": "نور کم",
+     "fixFa": "نور روشن غیرمستقیم بیشتری بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Tradescantia pallida",
+     "url": "https://plants.ces.ncsu.edu/plants/tradescantia-pallida/"
+    },
+    {
+     "title": "ASPCA – Tradescantia flumeninsis",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/inch-plant"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "callisia-repens",
+   "scientificName": "Callisia repens",
+   "nameFa": "کالیسیا",
+   "aliasesFa": [
+    "کالیسیا خزنده",
+    "شیرینی لاک‌پشت"
+   ],
+   "family": "Commelinaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک نم‌دار بماند ولی خیس نه.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۷ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک شنی سبک با پرلیت.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق NC State سمی است (شدت متوسط). در فهرست ASPCA نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "خزنده با برگ‌های خیلی ریز که فرشی پرپشت درست می‌کند. نور روشن غیرمستقیم می‌خواهد و سرما را تحمل نمی‌کند. با قلمه‌ی ساقه تکثیر می‌شود.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Callisia repens",
+     "url": "https://plants.ces.ncsu.edu/plants/callisia-repens/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "ctenanthe-burle-marxii",
+   "scientificName": "Ctenanthe burle-marxii",
+   "nameFa": "کتنانته",
+   "aliasesFa": [
+    "کتنانته استخوان ماهی",
+    "گیاه استخوان ماهی"
+   ],
+   "family": "Marantaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را نم‌دار نگه دار؛ در زمستان هم نگذار کامل خشک شود.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای ثابت بدون جریان هوای سرد",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی سبک و نم‌نگه‌دار.",
+   "fertilizerFa": "از بهار تا تابستان ماهی یک‌بار کود مایع بده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "برگ‌های بیضی سبز روشن با نقش استخوان ماهی سبز تیره. نور روشن غیرمستقیم، رطوبت بالا و دمای ثابت می‌خواهد. سینی سنگ‌ریزه‌ی خیس کمک می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    },
+    {
+     "symptomFa": "لوله شدن برگ‌ها",
+     "causeFa": "رطوبت کم یا تشنگی",
+     "fixFa": "رطوبت را بالا ببر و خاک را یکنواخت نم‌دار نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "RHS – Ctenanthe burle-marxii",
+     "url": "https://www.rhs.org.uk/plants/5026/ctenanthe-burle-marxii/details"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "stromanthe-thalia",
+   "scientificName": "Stromanthe thalia",
+   "nameFa": "استرومانته",
+   "aliasesFa": [
+    "استرومانته تریوستار"
+   ],
+   "family": "Marantaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "نگذار خاک خشک شود؛ نم‌دار ولی نه خیس.",
+   "tempMinC": 16,
+   "tempNoteFa": "گرما را دوست دارد",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی غنی از مواد آلی با زهکش خوب (همراه پرلیت).",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "برگ‌های ابلق سبز، کرم و صورتی با پشت برگ ارغوانی. نیم‌سایه یا نور غیرمستقیم می‌خواهد؛ آفتاب مستقیم برگ را می‌سوزاند و خاک خشک را تحمل نمی‌کند.",
+   "problems": [
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    },
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    },
+    {
+     "symptomFa": "لوله شدن برگ‌ها",
+     "causeFa": "رطوبت کم یا تشنگی",
+     "fixFa": "رطوبت را بالا ببر و خاک را یکنواخت نم‌دار نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Stromanthe thalia",
+     "url": "https://plants.ces.ncsu.edu/plants/stromanthe-thalia/"
+    }
+   ],
+   "synonyms": [
+    "Stromanthe sanguinea"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "goeppertia-orbifolia",
+   "scientificName": "Goeppertia orbifolia",
+   "nameFa": "کالاتئا اوربیفولیا",
+   "aliasesFa": [
+    "کالاتئا اوربی‌فولیا"
+   ],
+   "family": "Marantaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک همیشه کمی نم‌دار باشد ولی خیس نه؛ با آب تصفیه یا باران.",
+   "tempMinC": 18,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک کمی اسیدی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد ماهی یک‌بار کود بده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Calathea spp.؛ نیاز به تأیید متخصص).",
+   "difficulty": 3,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "برگ‌های گرد بزرگ با نوارهای نقره‌ای. حداقل ۶۰ درصد رطوبت، دمای ثابت و نور روشن غیرمستقیم می‌خواهد. فلوراید آب شهری نوک برگ را قهوه‌ای می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    },
+    {
+     "symptomFa": "لوله شدن برگ‌ها",
+     "causeFa": "رطوبت کم یا تشنگی",
+     "fixFa": "رطوبت را بالا ببر و خاک را یکنواخت نم‌دار نگه دار"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Goeppertia orbifolia",
+     "url": "https://plants.ces.ncsu.edu/plants/goeppertia-orbifolia/"
+    },
+    {
+     "title": "ASPCA – Calathea spp.",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calathea"
+    }
+   ],
+   "synonyms": [
+    "Calathea orbifolia"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "goeppertia-makoyana",
+   "scientificName": "Goeppertia makoyana",
+   "nameFa": "کالاتئا مکویانا",
+   "aliasesFa": [
+    "طاووسی",
+    "کالاتئا طاووسی"
+   ],
+   "family": "Marantaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک نم‌دار بماند ولی خیس نه؛ در زمستان کمتر آب بده.",
+   "tempMinC": 18,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک غنی از مواد آلی با پرلیت.",
+   "fertilizerFa": "هر ۴ هفته در فصل رشد؛ زمستان کود نده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Calathea spp.؛ نیاز به تأیید متخصص).",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "برگ‌های نازک با نقش پر طاووس. نور غیرمستقیم یا نیم‌سایه، رطوبت حدود ۶۰ درصد و آب تصفیه یا باران می‌خواهد.",
+   "problems": [
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    },
+    {
+     "symptomFa": "لوله شدن برگ‌ها",
+     "causeFa": "رطوبت کم یا تشنگی",
+     "fixFa": "رطوبت را بالا ببر و خاک را یکنواخت نم‌دار نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Goeppertia makoyana",
+     "url": "https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/"
+    },
+    {
+     "title": "ASPCA – Calathea spp.",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calathea"
+    }
+   ],
+   "synonyms": [
+    "Calathea makoyana"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "goeppertia-lancifolia",
+   "scientificName": "Goeppertia lancifolia",
+   "nameFa": "کالاتئا لانسیفولیا",
+   "aliasesFa": [
+    "کالاتئا مار زنگی"
+   ],
+   "family": "Marantaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "در فصل رشد خاک را نم‌دار نگه دار؛ در زمستان کمتر.",
+   "tempMinC": 18,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک پیت‌دار با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار؛ زمستان کمتر.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Calathea spp.؛ نیاز به تأیید متخصص).",
+   "difficulty": 3,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "برگ‌های باریک و بلند موج‌دار با لکه‌های سبز تیره و پشت برگ ارغوانی. آفتاب کامل، جریان هوا و تغییر ناگهانی دما را تحمل نمی‌کند؛ آفتاب ملایم صبح اشکالی ندارد.",
+   "problems": [
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Goeppertia lancifolia",
+     "url": "https://plants.ces.ncsu.edu/plants/goeppertia-insignis/"
+    },
+    {
+     "title": "ASPCA – Calathea spp.",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calathea"
+    }
+   ],
+   "synonyms": [
+    "Calathea lancifolia",
+    "Goeppertia insignis"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "goeppertia-crocata",
+   "scientificName": "Goeppertia crocata",
+   "nameFa": "کالاتئا کروکاتا",
+   "aliasesFa": [
+    "کالاتئا شعله‌ی ابدی"
+   ],
+   "family": "Marantaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک یکنواخت نم‌دار باشد ولی خیس نه.",
+   "tempMinC": 18,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک گلدانی همه‌منظوره با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Calathea spp.؛ نیاز به تأیید متخصص).",
+   "difficulty": 3,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "برگ‌های تیره‌ی موج‌دار با پشت ارغوانی و گل‌های نارنجی. برگ‌ها شب جمع و صبح باز می‌شوند. رطوبت حدود ۶۰ درصد و دمای ثابت می‌خواهد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "لوله شدن برگ‌ها",
+     "causeFa": "رطوبت کم یا تشنگی",
+     "fixFa": "رطوبت را بالا ببر و خاک را یکنواخت نم‌دار نگه دار"
+    },
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Goeppertia crocata",
+     "url": "https://plants.ces.ncsu.edu/plants/goeppertia-crocata/"
+    },
+    {
+     "title": "ASPCA – Calathea spp.",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/calathea"
+    }
+   ],
+   "synonyms": [
+    "Calathea crocata"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "hypoestes-phyllostachya",
+   "scientificName": "Hypoestes phyllostachya",
+   "nameFa": "هیپواستس",
+   "aliasesFa": [
+    "پوست پلنگی",
+    "گیاه خال‌خالی"
+   ],
+   "family": "Acanthaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک را کمی نم‌دار نگه دار.",
+   "tempMinC": 13,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک غنی از مواد آلی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "بذر، قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "برگ‌های خال‌خالی صورتی، سفید یا قرمز. بهترین رنگ در نور روشن فیلترشده است. گل‌هایش را بچین تا انرژی گیاه صرف برگ شود.",
+   "problems": [
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    },
+    {
+     "symptomFa": "چروک و لوله شدن برگ",
+     "causeFa": "آفتاب مستقیم زیاد",
+     "fixFa": "به نور فیلترشده ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Hypoestes phyllostachya",
+     "url": "https://plants.ces.ncsu.edu/plants/hypoestes-phyllostachya/"
+    },
+    {
+     "title": "ASPCA – Hypoestes phyllostachya",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/babys-tears"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "soleirolia-soleirolii",
+   "scientificName": "Soleirolia soleirolii",
+   "nameFa": "اشک کودک",
+   "aliasesFa": [
+    "اشک فرشته"
+   ],
+   "family": "Urticaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک نباید خشک شود؛ همیشه نم‌دار بماند.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای ملایم",
+   "humidity": "HIGH",
+   "soilFa": "خاک حاصلخیز نم‌نگه‌دار با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 3,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "فرش کوتاه و متراکم از برگ‌های خیلی ریز. دمای ملایم، رطوبت بالا و نور روشن غیرمستقیم می‌خواهد؛ آفتاب مستقیم برگ‌ها را می‌سوزاند و خشکی خاک را تحمل نمی‌کند.",
+   "problems": [
+    {
+     "symptomFa": "خشک و قهوه‌ای شدن بخشی از فرش",
+     "causeFa": "خشک شدن خاک",
+     "fixFa": "منظم آب بده"
+    },
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Soleirolia soleirolii",
+     "url": "https://plants.ces.ncsu.edu/plants/soleirolia-soleirolii/"
+    },
+    {
+     "title": "ASPCA – Soleirolia soleirolii",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/paddys-wig"
+    }
+   ],
+   "synonyms": [
+    "Baby tears"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "asplenium-nidus",
+   "scientificName": "Asplenium nidus",
+   "nameFa": "سرخس آشیانه‌ای",
+   "aliasesFa": [
+    "سرخس لانه‌ی پرنده",
+    "سرخس آشیانه"
+   ],
+   "family": "Aspleniaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را نم‌دار نگه دار؛ آب را مستقیم در مرکز گیاه نریز.",
+   "tempMinC": 5,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۱ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک مخصوص سرخس، غنی و متخلخل.",
+   "fertilizerFa": "در فصل رشد ماهی یک‌بار کود مایع رقیق.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Asplenium bulbiferum؛ نیاز به تأیید متخصص).",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "برگ‌های پهن موج‌دار که از یک مرکز مثل لانه بیرون می‌آیند. نور روشن یا سایه‌ی ملایم مثل پنجره‌ی شمالی کافی است؛ آفتاب زیاد برگ را زرد می‌کند. خشکی و یخبندان را تحمل نمی‌کند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها",
+     "causeFa": "آفتاب زیاد",
+     "fixFa": "به نور ملایم‌تر ببر"
+    },
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Asplenium nidus",
+     "url": "https://plants.ces.ncsu.edu/plants/asplenium-nidus/"
+    },
+    {
+     "title": "ASPCA – Asplenium bulbiferum",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/hen-and-chickens-fern"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "pteris-cretica",
+   "scientificName": "Pteris cretica",
+   "nameFa": "سرخس پتریس",
+   "aliasesFa": [
+    "سرخس پتریس کرتیکا",
+    "سرخس روباهی"
+   ],
+   "family": "Pteridaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را نم‌دار نگه دار.",
+   "tempMinC": 12,
+   "tempNoteFa": "دمای مناسب: ۱۲ تا ۲۵ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک پیت‌دار سبک و نم‌نگه‌دار با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "هاگ، تقسیم بوته",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Pteris sp.؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "سرخس کوچک با برگچه‌های باریک، گاهی با نوار نقره‌ای. نور روشن غیرمستقیم و رطوبت متوسط تا زیاد می‌خواهد. قبل از رسیدن دما به زیر ۱۲ درجه به داخل بیاور.",
+   "problems": [
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Pteris",
+     "url": "https://plants.ces.ncsu.edu/plants/pteris/"
+    },
+    {
+     "title": "ASPCA – Pteris sp.",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/silver-table-fern"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "davallia",
+   "scientificName": "Davallia",
+   "nameFa": "سرخس پای خرگوشی",
+   "aliasesFa": [
+    "سرخس پنجه‌ی خرگوش"
+   ],
+   "family": "Polypodiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک نم‌دار بماند ولی بگذار نیم سانتی‌متر بالای خاک خشک شود.",
+   "tempMinC": 13,
+   "tempNoteFa": "بالای ۱۳ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک پیت‌دار سبک.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی ریزوم",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Davallia spp.؛ نیاز به تأیید متخصص).",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "ریزوم‌های کرک‌دار شبیه پای خرگوش از لبه‌ی گلدان بیرون می‌زنند. نسبت به بقیه‌ی سرخس‌ها هوای خشک را بهتر تحمل می‌کند ولی در رطوبت بالا زیباتر است. ریزوم‌ها را زیر خاک نکن.",
+   "problems": [
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Davallia",
+     "url": "https://plants.ces.ncsu.edu/plants/davallia-fejeensis/"
+    },
+    {
+     "title": "ASPCA – Davallia spp.",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/ball-fern"
+    }
+   ],
+   "synonyms": [
+    "Davallia fejeensis"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "phlebodium-aureum",
+   "scientificName": "Phlebodium aureum",
+   "nameFa": "سرخس آبی",
+   "aliasesFa": [
+    "سرخس آبی ستاره‌ای",
+    "سرخس پای خرگوشی آبی"
+   ],
+   "family": "Polypodiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک نم‌دار ولی نه خیس؛ کمی خشک شدن بین دو آبیاری را تحمل می‌کند.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک پیت‌دار سبک و نم‌نگه‌دار با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "تقسیم بوته",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های بزرگ بریده به رنگ سبز آبی و ریزوم‌های کرک‌دار طلایی. رطوبت متوسط تا زیاد و جریان هوای خوب می‌خواهد.",
+   "problems": [
+    {
+     "symptomFa": "قهوه‌ای شدن برگ‌ها",
+     "causeFa": "رطوبت کم",
+     "fixFa": "رطوبت را بالا ببر"
+    },
+    {
+     "symptomFa": "پوسیدگی طوقه",
+     "causeFa": "خاک خیس دائمی",
+     "fixFa": "کمتر آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Phlebodium aureum",
+     "url": "https://plants.ces.ncsu.edu/plants/phlebodium-aureum/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "cyrtomium-falcatum",
+   "scientificName": "Cyrtomium falcatum",
+   "nameFa": "سرخس هالی",
+   "aliasesFa": [
+    "سرخس خاردار",
+    "سرخس هالی ژاپنی"
+   ],
+   "family": "Polypodiaceae",
+   "lightLevel": "LOW",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 540,
+   "luxTargetMin": 540,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک را نم‌دار نگه دار.",
+   "tempMinC": -5,
+   "tempNoteFa": "سرمای ملایم را تحمل می‌کند",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک غنی از هوموس با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "تقسیم بوته، بذر",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "LOW_LIGHT",
+    "BEGINNER"
+   ],
+   "descriptionFa": "سرخس محکم با برگچه‌های براق شبیه برگ خاس. سایه و خاک نم‌دار و خنک دوست دارد و نگهداری آسانی دارد؛ برای بالکن سایه‌دار هم مناسب است.",
+   "problems": [
+    {
+     "symptomFa": "لکه‌های قارچی و شپشک سپردار",
+     "causeFa": "آفت و قارچ",
+     "fixFa": "برگ آسیب‌دیده را بچین"
+    },
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Cyrtomium falcatum",
+     "url": "https://plants.ces.ncsu.edu/plants/cyrtomium-falcatum/"
+    },
+    {
+     "title": "ASPCA – Cyrtomium falcatum",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/aspidium-falcatum"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "phoenix-roebelenii",
+   "scientificName": "Phoenix roebelenii",
+   "nameFa": "نخل پیگمی",
+   "aliasesFa": [
+    "نخل کوتوله",
+    "نخل خرمای کوتوله"
+   ],
+   "family": "Arecaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "در فصل رشد خاک کمی نم‌دار بماند؛ آب زیاد ریشه را می‌پوساند.",
+   "tempMinC": 5,
+   "tempNoteFa": "از جریان هوای سرد زمستان دور باشد",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Phoenix canariensis؛ نیاز به تأیید متخصص). خارهای پای برگ تیزند.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "نخل کوچک با برگ‌های پرمانند ظریف. نور متوسط تا زیاد می‌خواهد ولی از آفتاب تند بعدازظهر دور باشد. دوست دارد ریشه‌اش کمی در گلدان فشرده باشد. پای برگ‌ها خار تیز دارد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "نقطه‌های ریز زرد و تار نازک زیر برگ",
+     "causeFa": "کنه‌ی تارتن در هوای خشک",
+     "fixFa": "برگ‌ها را بشوی و رطوبت را بالا ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Phoenix roebelenii",
+     "url": "https://plants.ces.ncsu.edu/plants/phoenix-roebelenii/"
+    },
+    {
+     "title": "ASPCA – Phoenix canariensis",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/canary-date-palm"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "caryota-mitis",
+   "scientificName": "Caryota mitis",
+   "nameFa": "نخل دم‌ماهی",
+   "aliasesFa": [
+    "نخل دم ماهی خوشه‌ای"
+   ],
+   "family": "Arecaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "فقط وقتی خاک خشک شد آب بده.",
+   "tempMinC": 5,
+   "tempNoteFa": "سرمای ملایم را تحمل می‌کند ولی مقاوم به سرما نیست",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک غنی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "تقسیم بوته، بذر",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق NC State سمی است (شدت کم). در فهرست ASPCA نیست.",
+   "difficulty": 2,
+   "art": "GRASS",
+   "tags": [],
+   "descriptionFa": "نخل خوشه‌ای با برگچه‌های دندانه‌دار شبیه دم ماهی. در گلدان نور متوسط و رطوبت کم تا متوسط می‌خواهد. ریشه‌های سطحی دارد و باید از باد محافظت شود.",
+   "problems": [
+    {
+     "symptomFa": "نقطه‌های ریز زرد و تار نازک زیر برگ",
+     "causeFa": "کنه‌ی تارتن در هوای خشک",
+     "fixFa": "برگ‌ها را بشوی و رطوبت را بالا ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Caryota mitis",
+     "url": "https://plants.ces.ncsu.edu/plants/caryota-mitis/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "livistona-chinensis",
+   "scientificName": "Livistona chinensis",
+   "nameFa": "نخل چینی",
+   "aliasesFa": [
+    "نخل فواره‌ای",
+    "نخل بادبزن چینی"
+   ],
+   "family": "Arecaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بگذار سطح خاک خشک شود؛ خشکی را تحمل می‌کند.",
+   "tempMinC": -6,
+   "tempNoteFa": "تا حدود ۶- درجه را تحمل می‌کند",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی با زهکش خوب.",
+   "fertilizerFa": "کود مخصوص نخل در فصل رشد.",
+   "propagationFa": "بذر",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "نخل کندرشد با برگ‌های بادبزنی بزرگ که نوکشان آویزان است. در آفتاب کامل یا سایه‌ی کم رشد می‌کند و خاک‌های مختلف و خشکی را تحمل می‌کند. دمبرگ‌های گیاه جوان خار دارد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌های پایینی",
+     "causeFa": "کمبود پتاسیم",
+     "fixFa": "کود مخصوص نخل بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UF/IFAS EDIS ST365 – Livistona chinensis",
+     "url": "https://ask.ifas.ufl.edu/st365"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "chamaerops-humilis",
+   "scientificName": "Chamaerops humilis",
+   "nameFa": "نخل بادبزنی",
+   "aliasesFa": [
+    "نخل بادبزن اروپایی",
+    "نخل مدیترانه‌ای"
+   ],
+   "family": "Arecaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک خشک شود؛ آب زیاد ریشه و ساقه را می‌پوساند.",
+   "tempMinC": -10,
+   "tempNoteFa": "از مقاوم‌ترین نخل‌ها به سرما",
+   "humidity": "LOW",
+   "soilFa": "هر خاکی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "تقسیم بوته، بذر",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "نخل کوتاه و چندتنه با برگ‌های بادبزنی. آفتاب کامل را دوست دارد و در سایه‌ی زیاد فرمش را از دست می‌دهد. برای بالکن و حیاط آفتابی مناسب است. دمبرگ‌ها خار دارند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Chamaerops humilis",
+     "url": "https://plants.ces.ncsu.edu/plants/chamaerops-humilis/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "trachycarpus-fortunei",
+   "scientificName": "Trachycarpus fortunei",
+   "nameFa": "نخل بادبزنی چینی",
+   "aliasesFa": [
+    "نخل آسیاب بادی",
+    "نخل چوسان"
+   ],
+   "family": "Arecaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک نم‌دار با زهکش خوب؛ خیس نماند.",
+   "tempMinC": -12,
+   "tempNoteFa": "از مقاوم‌ترین نخل‌ها به سرما",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک لومی یا شنی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "بذر",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 2,
+   "art": "GRASS",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "نخل با تنه‌ی پوشیده از الیاف قهوه‌ای و برگ‌های بادبزنی. در آفتاب کامل رشد می‌کند ولی کمی سایه و پناه از باد بهتر است؛ باد شدید برگ‌ها را پاره می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "پاره شدن برگ‌ها",
+     "causeFa": "باد شدید",
+     "fixFa": "در جای پناه‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Trachycarpus fortunei",
+     "url": "https://plants.ces.ncsu.edu/plants/trachycarpus-fortunei/"
+    },
+    {
+     "title": "ASPCA – Trachycarpus fortunei",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/fortunes-palm"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "washingtonia-filifera",
+   "scientificName": "Washingtonia filifera",
+   "nameFa": "نخل واشنگتونیا",
+   "aliasesFa": [
+    "نخل صحرایی",
+    "نخل بادبزن کالیفرنیایی"
+   ],
+   "family": "Arecaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک خشک شود؛ آب زیاد باعث پوسیدگی تنه و ریشه می‌شود.",
+   "tempMinC": -7,
+   "tempNoteFa": "مناسب آب‌وهوای خشک",
+   "humidity": "LOW",
+   "soilFa": "خاک با زهکش خوب.",
+   "fertilizerFa": "کود مخصوص نخل در فصل رشد.",
+   "propagationFa": "بذر",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "نخل بادبزنی با تنه‌ی کلفت و رشته‌های سفید نخ‌مانند لای برگ‌ها. آفتاب کامل و هوای خشک را دوست دارد و خشکی را خوب تحمل می‌کند. برای حیاط و بالکن آفتابی است.",
+   "problems": [
+    {
+     "symptomFa": "پوسیدگی تنه یا ریشه",
+     "causeFa": "آب زیاد",
+     "fixFa": "کمتر آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UF/IFAS EDIS ST669 – Washingtonia filifera",
+     "url": "https://ask.ifas.ufl.edu/st669"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "phoenix-dactylifera",
+   "scientificName": "Phoenix dactylifera",
+   "nameFa": "نخل خرما",
+   "aliasesFa": [
+    "خرما",
+    "نخل"
+   ],
+   "family": "Arecaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "عمیق آب بده و بگذار خاک خشک شود.",
+   "tempMinC": -9,
+   "tempNoteFa": "هوای گرم و خشک را دوست دارد",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی با زهکش خوب.",
+   "fertilizerFa": "کود مخصوص نخل در فصل رشد.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Phoenix canariensis؛ نیاز به تأیید متخصص). خارهای دمبرگ تیزند.",
+   "difficulty": 1,
+   "art": "GRASS",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "نخل کندرشد که آفتاب کامل برای رشد خوب لازم دارد. آب‌وهوای خشک را ترجیح می‌دهد. دمبرگ‌هایش خارهای بلند و تیز دارند؛ از مسیر رفت‌وآمد دور باشد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UF/IFAS EDIS FR314 – Phoenix dactylifera",
+     "url": "https://ask.ifas.ufl.edu/fr314"
+    },
+    {
+     "title": "ASPCA – Phoenix canariensis",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/canary-date-palm"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "zamia-furfuracea",
+   "scientificName": "Zamia furfuracea",
+   "nameFa": "زامیا",
+   "aliasesFa": [
+    "زامیا کاغذی",
+    "سیکاس مقوایی"
+   ],
+   "family": "Zamiaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک بین دو آبیاری خشک شود.",
+   "tempMinC": 5,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی-لومی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "تقسیم بوته، بذر",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است. همه‌ی اعضا، به‌ویژه دانه‌ها، به‌شدت سمی‌اند؛ علائم: استفراغ، اسهال خونی، آسیب کبد.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "سیکاس کندرشد با برگچه‌های ضخیم و زبر مثل مقوا. آفتاب کامل یا نیم‌سایه را تحمل می‌کند. همه‌ی اعضای گیاه، به‌ویژه دانه‌ها، به‌شدت سمی‌اند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Zamia furfuracea",
+     "url": "https://plants.ces.ncsu.edu/plants/zamia-furfuracea/"
+    },
+    {
+     "title": "ASPCA – Zamia furfuracea",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cardboard-cycad"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "polyscias-scutellaria",
+   "scientificName": "Polyscias scutellaria",
+   "nameFa": "آرالیا فابیان",
+   "aliasesFa": [
+    "آرالیا بشقابی",
+    "فابیان"
+   ],
+   "family": "Araliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بین دو آبیاری عمیق بگذار خاک کمی خشک شود؛ نه خیس، نه خیلی خشک.",
+   "tempMinC": 16,
+   "tempNoteFa": "بالای ۱۶ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک اسیدی غنی از مواد آلی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Polyscias guilfoylei؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های گرد بشقابی سبز تیره یا ارغوانی روی ساقه‌های چوبی. در خانه نور روشن غیرمستقیم می‌خواهد. گیاهی گرمسیری است و رطوبت بالا برایش خوب است.",
+   "problems": [
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    },
+    {
+     "symptomFa": "نقطه‌های ریز زرد و تار نازک زیر برگ",
+     "causeFa": "کنه‌ی تارتن در هوای خشک",
+     "fixFa": "برگ‌ها را بشوی و رطوبت را بالا ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Polyscias",
+     "url": "https://plants.ces.ncsu.edu/plants/polyscias/"
+    },
+    {
+     "title": "ASPCA – Polyscias guilfoylei",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coffee-tree"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "polyscias-fruticosa",
+   "scientificName": "Polyscias fruticosa",
+   "nameFa": "آرالیا مینگ",
+   "aliasesFa": [
+    "آرالیا جعفری",
+    "مینگ"
+   ],
+   "family": "Araliaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی ۵ سانتی‌متر بالای خاک خشک شد آب بده.",
+   "tempMinC": 16,
+   "tempNoteFa": "هوای گرم",
+   "humidity": "HIGH",
+   "soilFa": "خاک با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی برگ، بذر، قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Polyscias guilfoylei؛ نیاز به تأیید متخصص).",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "درختچه‌ای با برگ‌های بریده‌ی ظریف شبیه جعفری. نور روشن غیرمستقیم، گرما و رطوبت متوسط تا زیاد می‌خواهد. در جابه‌جایی و سرما برگ می‌ریزد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "نقطه‌های ریز زرد و تار نازک زیر برگ",
+     "causeFa": "کنه‌ی تارتن در هوای خشک",
+     "fixFa": "برگ‌ها را بشوی و رطوبت را بالا ببر"
+    },
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Polyscias fruticosa",
+     "url": "https://plants.ces.ncsu.edu/plants/polyscias-fruticosa/"
+    },
+    {
+     "title": "ASPCA – Polyscias guilfoylei",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/coffee-tree"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "schefflera-actinophylla",
+   "scientificName": "Schefflera actinophylla",
+   "nameFa": "شفلرا درختی",
+   "aliasesFa": [
+    "شفلرا چتری",
+    "درخت چتری"
+   ],
+   "family": "Araliaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "منظم آب بده؛ ترجیحاً با آب باران یا تصفیه.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۳۲ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک غنی و نم‌نگه‌دار با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "خوابانیدن، بذر، قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های بزرگ پنجه‌ای مثل چتر. در خانه جای روشن و آفتابی، دور از آفتاب تند بعدازظهر، و رطوبت بالا می‌خواهد. تابستان می‌تواند بیرون باشد ولی زمستان باید به داخل بیاید.",
+   "problems": [
+    {
+     "symptomFa": "نقطه‌های ریز زرد و تار نازک زیر برگ",
+     "causeFa": "کنه‌ی تارتن در هوای خشک",
+     "fixFa": "برگ‌ها را بشوی و رطوبت را بالا ببر"
+    },
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Schefflera actinophylla",
+     "url": "https://plants.ces.ncsu.edu/plants/heptapleurum-actinophyllum/"
+    },
+    {
+     "title": "ASPCA – Schefflera or Brassia actinoplylla",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/octopus-tree"
+    }
+   ],
+   "synonyms": [
+    "Heptapleurum actinophyllum"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "radermachera-sinica",
+   "scientificName": "Radermachera sinica",
+   "nameFa": "رادرماخرا",
+   "aliasesFa": [
+    "درخت زمرد",
+    "چاینا دال"
+   ],
+   "family": "Bignoniaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک را نم‌دار نگه دار ولی نگذار خیس بماند.",
+   "tempMinC": 13,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "درختچه‌ای با برگچه‌های براق و ظریف. نور زیاد غیرمستقیم و رطوبت کافی می‌خواهد. بعد از جابه‌جایی یا تغییر شرایط ممکن است برگ بریزد که معمولاً موقتی است.",
+   "problems": [
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    },
+    {
+     "symptomFa": "پشه‌ی ریز روی خاک",
+     "causeFa": "خاک همیشه خیس",
+     "fixFa": "کمتر آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "UF/IFAS MREC – China Doll production guide",
+     "url": "https://mrec.ifas.ufl.edu/foliage/folnotes/chinadol.htm"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "crassula-perforata",
+   "scientificName": "Crassula perforata",
+   "nameFa": "کراسولا تسبیحی",
+   "aliasesFa": [
+    "رشته‌ی دکمه",
+    "کراسولا دکمه‌ای"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "کامل آب بده، بعد تا خشک شدن کامل خاک صبر کن.",
+   "tempMinC": 2,
+   "tempNoteFa": "یخبندان را تحمل نمی‌کند",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی-لومی با زهکش خوب.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "تقسیم بوته، قلمه‌ی برگ، قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Crassula arborescens؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های مثلثی که دور ساقه مثل دانه‌های تسبیح روی هم چیده شده‌اند. آفتاب کامل یا نیم‌سایه را دوست دارد ولی در گرمای شدید از آفتاب ظهر دور باشد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Crassula perforata",
+     "url": "https://plants.ces.ncsu.edu/plants/crassula-perforata/"
+    },
+    {
+     "title": "ASPCA – Crassula arborescens",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chinese-jade"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "kalanchoe-tomentosa",
+   "scientificName": "Kalanchoe tomentosa",
+   "nameFa": "کالانکوئه پاندا",
+   "aliasesFa": [
+    "گوش گربه‌ای",
+    "گوش گربه",
+    "گیاه پاندا"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک بین دو آبیاری خشک شود.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۴ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "قلمه‌ی برگ، قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Kalanchoe tubiflora؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های گوشتی پوشیده از کرک نقره‌ای با لبه‌ی قهوه‌ای. نور روشن را دوست دارد ولی در گرمای شدید باید از آفتاب محافظت شود. هوای خشک را ترجیح می‌دهد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "چروک و پلاسیده شدن برگ‌های گوشتی",
+     "causeFa": "تشنگی",
+     "fixFa": "یک بار کامل آب بده و بگذار آب اضافه خارج شود"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Kalanchoe tomentosa",
+     "url": "https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/"
+    },
+    {
+     "title": "ASPCA – Kalanchoe tubiflora",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chandelier-plant"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "kalanchoe-daigremontiana",
+   "scientificName": "Kalanchoe daigremontiana",
+   "nameFa": "کالانکوئه مادر هزاران",
+   "aliasesFa": [
+    "مادر هزاران",
+    "کالانکوئه دایگرمونتیانا"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "کم آب بده و بگذار خاک خشک شود؛ در خواب زمستانه کمتر.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۴ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی با زهکش خوب.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "گیاهچه‌های لبه‌ی برگ",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Kalanchoe tubiflora؛ نیاز به تأیید متخصص). همه‌ی اعضا سمی‌اند (بوفادینولید).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "روی لبه‌ی برگ‌ها گیاهچه‌های ریز درست می‌کند که می‌افتند و ریشه می‌زنند. نور روشن یا نیم‌سایه می‌خواهد. همه‌ی اعضای گیاه سمی‌اند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Kalanchoe daigremontiana",
+     "url": "https://plants.ces.ncsu.edu/plants/kalanchoe-daigremontiana/"
+    },
+    {
+     "title": "ASPCA – Kalanchoe tubiflora",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chandelier-plant"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "kalanchoe-thyrsiflora",
+   "scientificName": "Kalanchoe thyrsiflora",
+   "nameFa": "کالانکوئه پارویی",
+   "aliasesFa": [
+    "کالانکوئه بشقابی",
+    "کلوچه‌ی صحرا"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "کامل آب بده و بگذار خاک خشک شود.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۹ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی با زهکش خوب.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "تقسیم بوته، قلمه‌ی ساقه، قلمه‌ی برگ",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Kalanchoe tubiflora؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های گرد پارویی سبز مایل به خاکستری که در نور زیاد لبه‌ی قرمز می‌گیرند. خاک خشک و هوای کم‌رطوبت را ترجیح می‌دهد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Kalanchoe",
+     "url": "https://plants.ces.ncsu.edu/plants/kalanchoe/"
+    },
+    {
+     "title": "ASPCA – Kalanchoe tubiflora",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chandelier-plant"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "graptopetalum-paraguayense",
+   "scientificName": "Graptopetalum paraguayense",
+   "nameFa": "گراپتوپتالوم",
+   "aliasesFa": [
+    "گیاه شبح"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک کامل خشک شود؛ خشکی را خوب تحمل می‌کند.",
+   "tempMinC": -9,
+   "tempNoteFa": "با کمی پناه، سرمای کوتاه را تحمل می‌کند",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی و سنگلاخی با زهکش عالی.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "تقسیم بوته، قلمه‌ی برگ، قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "رزت‌های سفید مایل به سبز که در گرما و آفتاب صورتی و در سایه آبی می‌شوند. با برگ به‌راحتی تکثیر می‌شود و برای گلدان آویز هم مناسب است.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Graptopetalum paraguayense",
+     "url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/"
+    },
+    {
+     "title": "ASPCA – Sedum weinbergii",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/ghost-plant"
+    }
+   ],
+   "synonyms": [
+    "Sedum weinbergii"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "curio-rowleyanus",
+   "scientificName": "Curio rowleyanus",
+   "nameFa": "سنکیو تسبیحی",
+   "aliasesFa": [
+    "رشته‌ی مروارید"
+   ],
+   "family": "Asteraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "کم آب بده ولی نگذار خاک کامل و طولانی خشک بماند.",
+   "tempMinC": 5,
+   "tempNoteFa": "یخبندان را تحمل نمی‌کند",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "بذر، قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق NC State سمی است (شدت کم). در فهرست ASPCA نیست.",
+   "difficulty": 3,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "ساقه‌های آویز با برگ‌های کروی شبیه نخود. در خانه نور روشن غیرمستقیم می‌خواهد. آب زیاد مهم‌ترین علت از بین رفتنش است.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "چروک و پلاسیده شدن برگ‌های گوشتی",
+     "causeFa": "تشنگی",
+     "fixFa": "یک بار کامل آب بده و بگذار آب اضافه خارج شود"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Curio rowleyanus",
+     "url": "https://plants.ces.ncsu.edu/plants/curio-rowleyanus/"
+    }
+   ],
+   "synonyms": [
+    "Senecio rowleyanus"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "ceropegia-woodii",
+   "scientificName": "Ceropegia woodii",
+   "nameFa": "سروپژیا",
+   "aliasesFa": [
+    "قلب‌های زنجیری",
+    "قلب‌های درهم",
+    "رشته‌ی قلب",
+    "تسبیح قلبی"
+   ],
+   "family": "Apocynaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک کامل خشک شود؛ در زمستان کمتر آب بده.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "خوابانیدن، بذر، قلمه‌ی ساقه",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "ساقه‌های آویز باریک با برگ‌های قلبی کوچک نقره‌ای. غده‌های ریز روی ساقه اگر با خاک تماس پیدا کنند ریشه می‌زنند. نور روشن غیرمستقیم بهترین است.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Ceropegia woodii",
+     "url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "euphorbia-tirucalli",
+   "scientificName": "Euphorbia tirucalli",
+   "nameFa": "افوربیا مدادی",
+   "aliasesFa": [
+    "درخت مدادی",
+    "کاکتوس مدادی",
+    "شاخه‌ی آتش"
+   ],
+   "family": "Euphorbiaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "هر ۱ تا ۲ هفته، وقتی خاک خشک شد آب بده.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۰ تا ۲۴ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک لومی درشت با شن.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "بذر، قلمه‌ی ساقه",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی است. شیره‌ی سفیدش پوست و چشم را تحریک می‌کند.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "شاخه‌های سبز مدادی بی‌برگ. نور روشن یا آفتاب مستقیم را دوست دارد. شیره‌ی سفیدش برای پوست و چشم محرک است؛ با دستکش کار کن و دور از کودک و حیوان نگه دار.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "کرک‌های سفید پنبه‌ای روی ساقه و برگ",
+     "causeFa": "شپشک آردی",
+     "fixFa": "با گوش‌پاک‌کن آغشته به الکل پاک کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Euphorbia tirucalli",
+     "url": "https://plants.ces.ncsu.edu/plants/euphorbia-tirucalli/"
+    },
+    {
+     "title": "ASPCA – Euphorbia tirucalli",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/pencil-cactus"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "opuntia-microdasys",
+   "scientificName": "Opuntia microdasys",
+   "nameFa": "کاکتوس گوش خرگوشی",
+   "aliasesFa": [
+    "گوش خرگوش",
+    "کاکتوس خال‌دار"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 30,
+   "waterRuleFa": "بگذار خاک کامل خشک شود؛ زمستان خیلی کم آب بده.",
+   "tempMinC": 10,
+   "tempNoteFa": "زمستان در جای خنک ۱۰ تا ۱۸ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "بذر، قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Opuntia species؛ نیاز به تأیید متخصص). کرک‌های ریزش به پوست و دهان می‌چسبد.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "پدهای پهن با خال‌های سفید یا زرد که خار ندارند ولی پر از کرک‌های ریز (گلوکید) هستند و به پوست می‌چسبند. آفتاب کامل یا نیم‌سایه و هوای خشک می‌خواهد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "کرک‌های ریز در پوست",
+     "causeFa": "تماس با پدها",
+     "fixFa": "با چسب نواری از پوست جدا کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Opuntia microdasys",
+     "url": "https://plants.ces.ncsu.edu/plants/opuntia-microdasys/"
+    },
+    {
+     "title": "ASPCA – Opuntia species",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tree-cactus"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "mammillaria",
+   "scientificName": "Mammillaria",
+   "nameFa": "کاکتوس مامیلاریا",
+   "aliasesFa": [
+    "مامیلاریا",
+    "کاکتوس انگشتانه"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 30,
+   "waterRuleFa": "بگذار خاک کامل خشک شود؛ در خواب زمستانه آب نده.",
+   "tempMinC": 7,
+   "tempNoteFa": "زمستان در جای خنک ۷ تا ۱۳ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "تقسیم بوته، بذر",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Mammillaria fragilis؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "کاکتوس‌های کوچک کروی که اغلب تاجی از گل‌های کوچک دارند. آفتاب کامل یا نور مستقیم روشن، با کمی سایه در بعدازظهرهای گرم، بهترین است. زمستان خنک و خشک گلدهی را بیشتر می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "کرک‌های سفید پنبه‌ای روی ساقه و برگ",
+     "causeFa": "شپشک آردی",
+     "fixFa": "با گوش‌پاک‌کن آغشته به الکل پاک کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Mammillaria",
+     "url": "https://plants.ces.ncsu.edu/plants/mammillaria/"
+    },
+    {
+     "title": "ASPCA – Mammillaria fragilis",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/thimble-cactus"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "gymnocalycium-mihanovichii",
+   "scientificName": "Gymnocalycium mihanovichii",
+   "nameFa": "کاکتوس ژیمنو",
+   "aliasesFa": [
+    "کلاهک رنگی",
+    "کاکتوس ماه",
+    "کاکتوس پیوندی رنگی"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 30,
+   "waterRuleFa": "کم آب بده و بگذار خاک کامل خشک شود؛ زمستان کمتر.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۲۰ تا ۳۰ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "پیوند، بذر",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "کلاهک رنگی قرمز، نارنجی یا زرد کلروفیل ندارد و روی پایه‌ی سبز کاکتوس دیگری پیوند خورده است. نور روشن غیرمستقیم می‌خواهد و پایه نباید در آفتاب تند بسوزد.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Gymnocalycium mihanovichii",
+     "url": "https://plants.ces.ncsu.edu/plants/gymnocalycium-mihanovichii/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "cereus",
+   "scientificName": "Cereus",
+   "nameFa": "کاکتوس سرئوس",
+   "aliasesFa": [
+    "ستونی",
+    "سرئوس",
+    "کاکتوس ستونی"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند",
+   "luxMin": 810,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 30,
+   "waterRuleFa": "بگذار خاک بین دو آبیاری خشک شود.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۰ تا ۲۱ درجه",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت. گلدان سفالی سوراخ‌دار بهتر است.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": null,
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "کاکتوس ستونی. رقم‌های فرم‌دار مثل Ming Thing نور روشن غیرمستقیم می‌خواهند و از آفتاب تند بعدازظهر می‌سوزند. نور کمتر را بهتر از بیشتر کاکتوس‌ها تحمل می‌کند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Cereus",
+     "url": "https://plants.ces.ncsu.edu/plants/cereus-forbesii-ming-thing/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "astrophytum",
+   "scientificName": "Astrophytum",
+   "nameFa": "کاکتوس آستروفیتوم",
+   "aliasesFa": [
+    "کلاه اسقف",
+    "کاکتوس ستاره‌ای"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 30,
+   "waterRuleFa": "بگذار خاک کامل خشک شود؛ در هوای سرد خشک نگه دار.",
+   "tempMinC": 5,
+   "tempNoteFa": "زمستان در جای خنک و خشک",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی اسیدی مخصوص کاکتوس.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "بذر",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "طبق NC State برای سگ و گربه سمی نیست. در فهرست ASPCA نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "کاکتوس بی‌خار یا کم‌خار با تیغه‌های منظم ستاره‌ای و خال‌های سفید. آفتاب کامل می‌خواهد و آب ایستاده را اصلاً تحمل نمی‌کند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Astrophytum",
+     "url": "https://plants.ces.ncsu.edu/plants/astrophytum/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "echinopsis",
+   "scientificName": "Echinopsis",
+   "nameFa": "کاکتوس اکینوپسیس",
+   "aliasesFa": [
+    "کاکتوس سوسن عید پاک",
+    "اکینوپسیس"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 30,
+   "waterRuleFa": "بگذار خاک کامل خشک شود؛ زمستان کم آب بده.",
+   "tempMinC": 5,
+   "tempNoteFa": "زمستان خنک گلدهی را بیشتر می‌کند",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "بذر، قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Echinopsis multiplex؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "کاکتوس کروی که گل‌های بزرگ قیفی‌شکل می‌دهد. آفتاب کامل را دوست دارد و در گرمای خیلی زیاد کمی سایه‌ی بعدازظهر بهتر است. با بذر یا پاجوش تکثیر می‌شود.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Echinopsis",
+     "url": "https://plants.ces.ncsu.edu/plants/echinopsis/"
+    },
+    {
+     "title": "ASPCA – Echinopsis multiplex",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/easter-lily-cactus"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "cephalocereus-senilis",
+   "scientificName": "Cephalocereus senilis",
+   "nameFa": "کاکتوس پیرمرد",
+   "aliasesFa": [
+    "کاکتوس ریش‌سفید"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 30,
+   "waterRuleFa": "کامل آب بده و تا خشک شدن کامل صبر کن؛ زمستان آب و کود نده.",
+   "tempMinC": 10,
+   "tempNoteFa": "زمستان خنک و خشک",
+   "humidity": "LOW",
+   "soilFa": "خاک حاصلخیز با زهکش خوب؛ گلدان سفالی لعاب‌نخورده.",
+   "fertilizerFa": "در فصل رشد ماهی یک‌بار کود متعادل.",
+   "propagationFa": "بذر، قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "کاکتوس ستونی پوشیده از موهای سفید بلند. نور روشن و کمی آفتاب مستقیم رشد موها را بیشتر می‌کند. کندرشد است.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Cephalocereus senilis",
+     "url": "https://plants.ces.ncsu.edu/plants/cephalocereus-senilis/"
+    },
+    {
+     "title": "ASPCA – Cephalocereus senilis",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/old-man-cactus"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "epiphyllum",
+   "scientificName": "Epiphyllum",
+   "nameFa": "اپی‌فیلوم",
+   "aliasesFa": [
+    "ملکه‌ی شب",
+    "کاکتوس ارکیده"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "بهار و تابستان کامل و منظم آب بده و بگذار سطح خاک خشک شود؛ پاییز و زمستان کمتر.",
+   "tempMinC": 10,
+   "tempNoteFa": "دمای مناسب: ۱۰ تا ۲۷ درجه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک کاکتوس با شن یا پرلیت اضافه.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "کاکتوس جنگلی با ساقه‌های پهن برگ‌مانند. گل‌های سفید بزرگ و معطرش شب باز می‌شوند. برخلاف کاکتوس‌های بیابانی نور غیرمستقیم و آب منظم‌تر می‌خواهد.",
+   "problems": [
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    },
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Epiphyllum",
+     "url": "https://plants.ces.ncsu.edu/plants/epiphyllum-oxypetalum/"
+    }
+   ],
+   "synonyms": [
+    "Epiphyllum oxypetalum"
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "rhipsalis",
+   "scientificName": "Rhipsalis",
+   "nameFa": "ریپسالیس",
+   "aliasesFa": [
+    "کاکتوس دارواش",
+    "کاکتوس مدادی آویز"
+   ],
+   "family": "Cactaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی خاک خشک شد آب بده؛ در زمستان کمتر.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۶ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک کاکتوس شنی و کمی اسیدی.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": null,
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Rhipsalis cassutha؛ نیاز به تأیید متخصص).",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "کاکتوس جنگلی آویز با ساقه‌های باریک. نور روشن غیرمستقیم، رطوبت بالا و آب منظم‌تر از کاکتوس‌های بیابانی می‌خواهد. وقتی تشنه شود ساقه‌ها چروک و شل می‌شوند.",
+   "problems": [
+    {
+     "symptomFa": "چروک و شل شدن ساقه‌ها",
+     "causeFa": "تشنگی",
+     "fixFa": "آب بده"
+    },
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Rhipsalis",
+     "url": "https://plants.ces.ncsu.edu/plants/rhipsalis-baccifera/"
+    },
+    {
+     "title": "ASPCA – Rhipsalis cassutha",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mistletoe-cactus"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "lithops",
+   "scientificName": "Lithops",
+   "nameFa": "لیتوپس",
+   "aliasesFa": [
+    "سنگ زنده"
+   ],
+   "family": "Aizoaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "CUSTOM",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 60,
+   "waterRuleFa": "فقط آخر بهار تا اوایل تابستان و آخر تابستان تا پاییز آب بده؛ وسط تابستان و زمستان آب نده.",
+   "tempMinC": 5,
+   "tempNoteFa": "یخبندان را تحمل نمی‌کند",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی و سنگلاخی خیلی زهکش‌دار.",
+   "fertilizerFa": null,
+   "propagationFa": "تقسیم بوته، بذر",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست (بر اساس صفحه‌ی ASPCA برای هم‌جنسش، Lithops naureeniae؛ نیاز به تأیید متخصص).",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "جفت برگ‌های گوشتی شبیه سنگ. ۴ تا ۵ ساعت آفتاب صبح و سایه‌ی بعدازظهر بهترین است. آبیاری باید با چرخه‌ی رشدش هماهنگ باشد؛ آب در زمان خواب گیاه را می‌پوساند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "ترکیدن برگ‌ها",
+     "causeFa": "آب در زمان نامناسب",
+     "fixFa": "فقط در فصل رشد آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Lithops",
+     "url": "https://plants.ces.ncsu.edu/plants/lithops/"
+    },
+    {
+     "title": "ASPCA – Lithops naureeniae",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/living-stones"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "sempervivum",
+   "scientificName": "Sempervivum",
+   "nameFa": "همیشه‌زنده",
+   "aliasesFa": [
+    "همیشه‌بهار سنگی",
+    "مرغ و جوجه"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک کامل خشک شود.",
+   "tempMinC": -20,
+   "tempNoteFa": "سرما و یخبندان را تحمل می‌کند",
+   "humidity": "LOW",
+   "soilFa": "خاک با تا ۵۰ درصد شن یا سنگ‌ریزه.",
+   "fertilizerFa": null,
+   "propagationFa": "تقسیم بوته، بذر",
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق NC State سمی است (شدت کم). در فهرست ASPCA نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "رزت‌های کوچک که دورشان پاجوش‌های فراوان درست می‌شود. آفتاب کامل تا نیم‌آفتاب با کمی سایه‌ی بعدازظهر می‌خواهد. شب‌های خنک و زمستان سرد را دوست دارد؛ برای بالکن مناسب است.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Sempervivum",
+     "url": "https://plants.ces.ncsu.edu/plants/sempervivum/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "aeonium",
+   "scientificName": "Aeonium",
+   "nameFa": "آئونیوم",
+   "aliasesFa": [
+    "رز سنگی"
+   ],
+   "family": "Crassulaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک خشک شود؛ زمستان فقط در حد جلوگیری از چروک شدن آب بده.",
+   "tempMinC": 4,
+   "tempNoteFa": "قبل از رسیدن دمای شب به ۴ درجه داخل بیاور",
+   "humidity": "LOW",
+   "soilFa": "خاک مخصوص کاکتوس و ساکولنت با شن درشت یا پرلیت.",
+   "fertilizerFa": "فقط در فصل رشد، کود مخصوص کاکتوس رقیق بده.",
+   "propagationFa": "تقسیم بوته، قلمه‌ی برگ، بذر، قلمه‌ی ساقه",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "رزت‌های گوشتی روی ساقه‌های کوتاه، سبز، ابلق یا ارغوانی تیره. آفتاب کامل تا نیم‌سایه را دوست دارد؛ قبل از بیرون بردن در بهار کم‌کم به آفتاب عادتش بده.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    },
+    {
+     "symptomFa": "لکه‌های سفید یا قهوه‌ای خشک روی برگ",
+     "causeFa": "آفتاب مستقیم و تند",
+     "fixFa": "به نور غیرمستقیم ببر"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Aeonium",
+     "url": "https://plants.ces.ncsu.edu/plants/aeonium/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "agave-attenuata",
+   "scientificName": "Agave attenuata",
+   "nameFa": "آگاو بی‌خار",
+   "aliasesFa": [
+    "آگاو گردن قو",
+    "آگاو نرم"
+   ],
+   "family": "Asparagaceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک کامل خشک شود.",
+   "tempMinC": -2,
+   "tempNoteFa": "یخبندان را تحمل نمی‌کند",
+   "humidity": "LOW",
+   "soilFa": "خاک شنی کاملاً زهکش‌دار.",
+   "fertilizerFa": null,
+   "propagationFa": null,
+   "petToxicity": "TOXIC",
+   "petToxicityNoteFa": "طبق NC State (صفحه‌ی جنس) سمی است. در فهرست ASPCA نیست؛ نیاز به تأیید متخصص.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "BEGINNER"
+   ],
+   "descriptionFa": "آگاو بی‌خار با برگ‌های نرم سبز خاکستری که رزت بزرگی درست می‌کند. آفتاب کامل و خاک خیلی زهکش‌دار می‌خواهد. خاک خیس ریشه را می‌پوساند.",
+   "problems": [
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Agave attenuata",
+     "url": "https://plants.ces.ncsu.edu/plants/agave-attenuata/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "hoya-kerrii",
+   "scientificName": "Hoya kerrii",
+   "nameFa": "هویا قلبی",
+   "aliasesFa": [
+    "هویا ولنتاین",
+    "هویا قلب"
+   ],
+   "family": "Apocynaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOSTLY_DRY",
+   "waterDaysSummer": 14,
+   "waterDaysWinter": 28,
+   "waterRuleFa": "بگذار خاک بین دو آبیاری کمی خشک شود؛ با آب هم‌دمای اتاق.",
+   "tempMinC": 16,
+   "tempNoteFa": "دمای مناسب: ۱۸ تا ۲۷ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک سبک و شنی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی برگ، قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های گوشتی قلبی‌شکل. اغلب به شکل یک برگ ریشه‌دار فروخته می‌شود که اگر تکه‌ای از ساقه نداشته باشد معمولاً رشد نمی‌کند. گرما و رطوبت را دوست دارد؛ آشپزخانه یا حمام روشن جای خوبی است.",
+   "problems": [
+    {
+     "symptomFa": "برگ تکی سال‌ها رشد نمی‌کند",
+     "causeFa": "قلمه بدون گره‌ی ساقه",
+     "fixFa": "قلمه‌ای با تکه‌ی ساقه بگیر"
+    },
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Hoya kerrii",
+     "url": "https://plants.ces.ncsu.edu/plants/hoya-kerrii/"
+    },
+    {
+     "title": "ASPCA – Hoya kerrii",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sweetheart-hoya"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "gynura-aurantiaca",
+   "scientificName": "Gynura aurantiaca",
+   "nameFa": "ژینورا",
+   "aliasesFa": [
+    "مخملی",
+    "گیاه مخملی",
+    "شور بنفش"
+   ],
+   "family": "Asteraceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "خاک را نم‌دار نگه دار؛ در زمستان کمتر آب بده.",
+   "tempMinC": 13,
+   "tempNoteFa": "دمای معمول خانه",
+   "humidity": "MEDIUM",
+   "soilFa": "خاک گلدانی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "قلمه‌ی ساقه",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 1,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE",
+    "BEGINNER"
+   ],
+   "descriptionFa": "برگ‌های پوشیده از کرک بنفش مخملی. نور روشن غیرمستقیم، دور از آفتاب بعدازظهر، بهترین رنگ را می‌دهد. گل‌های نارنجی‌اش بوی ناخوشایند دارند و معمولاً چیده می‌شوند.",
+   "problems": [
+    {
+     "symptomFa": "سبز شدن برگ‌ها به جای بنفش",
+     "causeFa": "نور کم",
+     "fixFa": "نور روشن‌تر بده"
+    },
+    {
+     "symptomFa": "زرد شدن برگ‌ها و نرم شدن ساقه",
+     "causeFa": "آب زیاد و زهکش ضعیف (پوسیدگی ریشه)",
+     "fixFa": "فاصله‌ی آبیاری را بیشتر کن و گلدان سوراخ‌دار بگذار"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Gynura aurantiaca",
+     "url": "https://plants.ces.ncsu.edu/plants/gynura-aurantiaca/"
+    },
+    {
+     "title": "ASPCA – Gynura aurantica",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/purple-passion-vine"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "coffea-arabica",
+   "scientificName": "Coffea arabica",
+   "nameFa": "درخت قهوه",
+   "aliasesFa": [
+    "قهوه‌ی عربی",
+    "گیاه قهوه"
+   ],
+   "family": "Rubiaceae",
+   "lightLevel": "MEDIUM",
+   "directSun": "NONE",
+   "directSunFa": "بدون آفتاب مستقیم",
+   "luxMin": 2690,
+   "luxTargetMin": 2690,
+   "luxTargetMax": 10760,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک همیشه نم‌دار باشد ولی خیس نه.",
+   "tempMinC": 13,
+   "tempNoteFa": "روز ۲۱ تا ۲۷ و شب ۱۶ تا ۱۸ درجه",
+   "humidity": "HIGH",
+   "soilFa": "خاک غنی از مواد آلی با زهکش خوب.",
+   "fertilizerFa": "در بهار و تابستان ماهی یک‌بار کود مایع رقیق بده؛ زمستان کود نده.",
+   "propagationFa": "بذر",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد. دانه‌ها کافئین دارند و نباید خورده شوند.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "درختچه‌ای با برگ‌های براق موج‌دار. در خانه نور روشن و رطوبت بالا می‌خواهد. زیر حدود ۱۳ درجه برگ می‌ریزد. دانه‌ها کافئین دارند.",
+   "problems": [
+    {
+     "symptomFa": "ریزش ناگهانی برگ",
+     "causeFa": "سرما، جریان هوای سرد یا تغییر ناگهانی جا",
+     "fixFa": "از پنجره‌ی سرد و کولر دور کن و جایش را ثابت نگه دار"
+    },
+    {
+     "symptomFa": "قهوه‌ای شدن نوک و لبه‌ی برگ",
+     "causeFa": "هوای خشک یا فلوراید و کلر آب شهری",
+     "fixFa": "رطوبت را بالا ببر و با آب تصفیه یا باران آب بده"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Coffea arabica",
+     "url": "https://plants.ces.ncsu.edu/plants/coffea-arabica/"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "mimosa-pudica",
+   "scientificName": "Mimosa pudica",
+   "nameFa": "گل حسرت",
+   "aliasesFa": [
+    "گیاه حساس",
+    "شرمگین",
+    "میموزا"
+   ],
+   "family": "Fabaceae",
+   "lightLevel": "HIGH",
+   "directSun": "SOME",
+   "directSunFa": "کمی آفتاب مستقیم را تحمل می‌کند؛ از آفتاب تند ظهر دور باشد",
+   "luxMin": 2690,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 21530,
+   "waterClass": "TOP_DRY",
+   "waterDaysSummer": 7,
+   "waterDaysWinter": 14,
+   "waterRuleFa": "وقتی سطح خاک خشک شد آب بده؛ خاک نم‌دار ولی زهکش‌دار.",
+   "tempMinC": 16,
+   "tempNoteFa": "جای گرم",
+   "humidity": "HIGH",
+   "soilFa": "خاک لومی با زهکش خوب.",
+   "fertilizerFa": "در فصل رشد کم و رقیق کود بده.",
+   "propagationFa": "بذر",
+   "petToxicity": "UNKNOWN",
+   "petToxicityNoteFa": "در ASPCA و منابع دانشگاهی بررسی‌شده اطلاعاتی درباره‌ی سمیتش پیدا نشد.",
+   "difficulty": 2,
+   "art": "ROUND",
+   "tags": [],
+   "descriptionFa": "برگچه‌هایش با لمس، باد یا تاریکی جمع می‌شوند و بعد از مدتی باز می‌شوند. آفتاب کامل یا نیم‌آفتاب و جای گرم و پناه‌دار می‌خواهد. یک‌ساله یا کم‌عمر است و هر سال با بذر تازه می‌شود. ساقه‌ها خار ریز دارند.",
+   "problems": [
+    {
+     "symptomFa": "ساقه‌های دراز و کم‌برگ",
+     "causeFa": "نور کم",
+     "fixFa": "گیاه را به جای روشن‌تر ببر و سرشاخه‌ها را هرس کن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "RHS – Mimosa pudica",
+     "url": "https://www.rhs.org.uk/plants/21000/Mimosa-pudica/Details"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
+  },
+  {
+   "id": "dionaea-muscipula",
+   "scientificName": "Dionaea muscipula",
+   "nameFa": "گیاه گوشتخوار ونوس",
+   "aliasesFa": [
+    "ونوس مگس‌گیر",
+    "تله‌ی ونوس"
+   ],
+   "family": "Droseraceae",
+   "lightLevel": "HIGH",
+   "directSun": "FULL",
+   "directSunFa": "آفتاب مستقیم را دوست دارد",
+   "luxMin": 10760,
+   "luxTargetMin": 10760,
+   "luxTargetMax": 53820,
+   "waterClass": "MOIST",
+   "waterDaysSummer": 4,
+   "waterDaysWinter": 7,
+   "waterRuleFa": "خاک هرگز خشک نشود؛ فقط با آب باران یا آب مقطر.",
+   "tempMinC": -5,
+   "tempNoteFa": "به خواب زمستانه‌ی خنک نیاز دارد",
+   "humidity": "HIGH",
+   "soilFa": "پیت‌ماس و شن بدون کود و مواد معدنی.",
+   "fertilizerFa": "کود نده.",
+   "propagationFa": "تقسیم بوته، بذر",
+   "petToxicity": "NON_TOXIC",
+   "petToxicityNoteFa": "برای سگ و گربه سمی نیست.",
+   "difficulty": 3,
+   "art": "ROUND",
+   "tags": [
+    "PET_SAFE"
+   ],
+   "descriptionFa": "گیاه گوشتخوار با برگ‌های تله‌مانند. آفتاب کامل یا نیم‌آفتاب، رطوبت بالا و خاک خیس و شنی می‌خواهد. آب شهری و آب سخت آن را از بین می‌برد. برای خوراک دادن تله‌ها را دستی تحریک نکن.",
+   "problems": [
+    {
+     "symptomFa": "سیاه شدن تله‌ها",
+     "causeFa": "تحریک زیاد تله‌ها یا آب نامناسب",
+     "fixFa": "فقط با آب مقطر آب بده و تله‌ها را دست نزن"
+    }
+   ],
+   "sources": [
+    {
+     "title": "NC State Extension Plant Toolbox – Dionaea muscipula",
+     "url": "https://plants.ces.ncsu.edu/plants/dionaea-muscipula/"
+    },
+    {
+     "title": "ASPCA – Dionaea muscipula",
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/venus-fly-trap"
+    }
+   ],
+   "synonyms": [],
+   "reviewed": false
   }
  ]
 }

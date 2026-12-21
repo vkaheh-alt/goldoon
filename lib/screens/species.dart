@@ -151,6 +151,11 @@ class _SpeciesBody extends StatelessWidget {
                         style: KT.s.copyWith(color: K.mutedFg, fontStyle: FontStyle.italic)),
                   ]),
                 ),
+                if (p.pendingReview) ...[
+                  const SizedBox(height: 12),
+                  const KNote('این گیاه تازه به دانشنامه اضافه شده و اطلاعاتش از منابع دانشگاهی جمع شده، ولی هنوز در انتظار تأیید متخصص است.',
+                      icon: Ph.flask, tone: Tone.sun),
+                ],
                 if (hasPets && p.petToxicity != 'NON_TOXIC') ...[
                   const SizedBox(height: 12),
                   BannerBox(p.petToxicityNoteFa, Ph.pawPrintFill, p.toxicPets ? BannerKind.danger : BannerKind.warning),
