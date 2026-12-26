@@ -9691,7 +9691,8 @@
    "zoneSource": {
     "title": "NC State Plant Toolbox — cereus-forbesii-ming-thing",
     "url": "https://plants.ces.ncsu.edu/plants/cereus-forbesii-ming-thing/"
-   }
+   },
+   "zoneApprox": true
   },
   {
    "id": "astrophytum",
@@ -13423,7 +13424,8 @@
    "zoneSource": {
     "title": "NC State Plant Toolbox — gazania-krebsiana-tanager",
     "url": "https://plants.ces.ncsu.edu/plants/gazania-krebsiana-tanager/"
-   }
+   },
+   "zoneApprox": true
   },
   {
    "id": "lavandula-angustifolia",
@@ -13674,7 +13676,8 @@
    "zoneSource": {
     "title": "NC State Plant Toolbox — mentha-spicata",
     "url": "https://plants.ces.ncsu.edu/plants/mentha-spicata/"
-   }
+   },
+   "zoneApprox": true
   },
   {
    "id": "thymus-vulgaris",
@@ -14099,7 +14102,8 @@
    "zoneSource": {
     "title": "NC State Plant Toolbox — ligustrum-golden-ticket-nclx1",
     "url": "https://plants.ces.ncsu.edu/plants/ligustrum-golden-ticket-nclx1/"
-   }
+   },
+   "zoneApprox": true
   },
   {
    "id": "photinia-fraseri",

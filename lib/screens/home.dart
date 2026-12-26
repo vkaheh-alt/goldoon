@@ -77,6 +77,15 @@ class HomeScreen extends StatelessWidget {
             ),
             const ProfileButton(),
           ]),
+          // ابزارهای پرکاربرد بالای صفحه، تا بدون اسکرول در دسترس باشند
+          const SizedBox(height: 16),
+          Row(children: [
+            Expanded(child: _Shortcut(Ph.bandaids, Tone.clay, 'گیاهم چشه؟', 'تشخیص بیماری', () => openDiagnose(context))),
+            const SizedBox(width: 10),
+            Expanded(child: _Shortcut(Ph.giftFill, Tone.sun, 'چی بخرم؟', 'مشاور گیاه', () => openAdvisor(context))),
+            const SizedBox(width: 10),
+            Expanded(child: _Shortcut(Ph.suitcaseRolling, Tone.water, 'می‌رم سفر', 'برنامه‌ی سفر', () => openTrip(context))),
+          ]),
           if (app.extras.onTrip) ...[
             const SizedBox(height: 16),
             KCard(
@@ -158,16 +167,6 @@ class HomeScreen extends StatelessWidget {
               ]),
             ],
           ],
-          const SizedBox(height: 22),
-          const KSection('ابزارها'),
-          const SizedBox(height: 8),
-          Row(children: [
-            Expanded(child: _Shortcut(Ph.bandaids, Tone.clay, 'گیاهم چشه؟', 'تشخیص بیماری', () => openDiagnose(context))),
-            const SizedBox(width: 10),
-            Expanded(child: _Shortcut(Ph.giftFill, Tone.sun, 'چی بخرم؟', 'مشاور گیاه', () => openAdvisor(context))),
-            const SizedBox(width: 10),
-            Expanded(child: _Shortcut(Ph.suitcaseRolling, Tone.water, 'می‌رم سفر', 'برنامه‌ی سفر', () => openTrip(context))),
-          ]),
         ];
 
         return ListView(

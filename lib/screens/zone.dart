@@ -4,6 +4,8 @@ import '../data/app.dart';
 import '../data/plant.dart';
 import '../data/extras.dart' show normalizeFa;
 import '../data/zones.dart';
+import '../ui/feature_intro.dart';
+import '../ui/intros.dart';
 import '../ui/kit.dart';
 import '../ui/ph.dart';
 import '../ui/widgets.dart';
@@ -27,6 +29,9 @@ class _ZoneScreenState extends State<ZoneScreen> {
   void initState() {
     super.initState();
     pickCity = App.I.prefs.zone == null;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) FeatureIntro.once(context, 'zone', zoneIntro(), doneLabel: 'انتخاب شهر');
+    });
   }
 
   @override
@@ -74,7 +79,10 @@ class _ZoneScreenState extends State<ZoneScreen> {
   Widget build(BuildContext context) {
     final prefs = App.I.prefs;
     final zone = prefs.zone;
-    return KPage(title: 'زون سرمایی', children: [
+    return KPage(
+        title: 'زون سرمایی',
+        action: KIconButton(Ph.question, 'راهنمای زون', () => FeatureIntro.show(context, zoneIntro(), doneLabel: 'فهمیدم')),
+        children: [
       Text(
         'زون سرمایی نشون می‌ده زمستان شهرت معمولاً تا چه دمایی سرد می‌شه. با زون شهرت می‌فهمی کدوم گیاه می‌تونه کل سال توی حیاط یا بالکن باز بمونه و کدوم باید زمستون بیاد داخل.',
         style: KT.s.copyWith(color: K.mutedFg),

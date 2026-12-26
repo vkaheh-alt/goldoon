@@ -26,7 +26,7 @@ const freeDailyQuestions = 10;
 /// خالی = ورود غیرفعال؛ اپ فقط روی گوشی کار می‌کند.
 const accountServerUrl = '';
 
-const appVersion = '0.24.0';
+const appVersion = '0.25.0';
 
 /// قیمت پلن‌های اشتراک (تومان). تا وقتی پرداخت کافه‌بازار وصل نشده null می‌مانند و اپ قیمتی نشان نمی‌دهد.
 const int? planYearPrice = null;

@@ -9,6 +9,8 @@ import '../data/app.dart';
 import '../data/plant.dart';
 import '../native.dart';
 import '../routes.dart';
+import '../ui/feature_intro.dart';
+import '../ui/intros.dart';
 import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/visuals.dart';
@@ -61,8 +63,16 @@ class _LuxScreenState extends State<LuxScreen> {
     super.initState();
     subject = _initialSubject();
     useCamera = !sensor;
-    if (widget.active) _start();
+    if (widget.active) {
+      _start();
+      _intro();
+    }
   }
+
+  /// آشنایی با نورسنج، فقط بار اولی که باز می‌شود
+  void _intro() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) FeatureIntro.once(context, 'lux', luxIntro());
+      });
 
   LuxSubject _initialSubject() {
     final app = App.I;
@@ -81,7 +91,10 @@ class _LuxScreenState extends State<LuxScreen> {
   @override
   void didUpdateWidget(covariant LuxScreen old) {
     super.didUpdateWidget(old);
-    if (widget.active && !old.active) _start();
+    if (widget.active && !old.active) {
+      _start();
+      _intro();
+    }
     if (!widget.active && old.active) _stop();
   }
 
