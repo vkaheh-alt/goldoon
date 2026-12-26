@@ -165,21 +165,67 @@ const iranCities = [
 class ZoneResult {
   final double zone;
 
-  /// میانگین سردترین دمای سال (سانتی‌گراد)
+  /// میانگین سردترین دمای سال (سانتی‌گراد)، بعد از اصلاح با ایستگاه هواشناسی
   final double avgMinC;
 
-  /// سردترین دمای کل دوره
+  /// سردترین دمای کل دوره (داده‌ی خام ERA5)
   final double recordMinC;
   final int years;
-  const ZoneResult(this.zone, this.avgMinC, this.recordMinC, this.years);
+
+  /// میانگین کمینه‌ی روزانه‌ی ژانویه در داده‌ی خام؛ برای اصلاح خطای ERA5 با ایستگاه
+  final double janMeanMinC;
+
+  /// ایستگاهی که اصلاح با آن انجام شد، و اندازه‌ی اصلاح (درجه)
+  final String? station;
+  final double correctionC;
+  const ZoneResult(this.zone, this.avgMinC, this.recordMinC, this.years,
+      {this.janMeanMinC = 0, this.station, this.correctionC = 0});
 }
 
-/// محاسبه‌ی زون از داده‌ی روزانه‌ی بازتحلیل اقلیمی ERA5 (کوپرنیکوس) از طریق Open-Meteo، دوره‌ی ۱۹۹۱ تا ۲۰۲۰
-/// (همان دوره‌ای که نقشه‌ی ۲۰۲۳ وزارت کشاورزی آمریکا استفاده کرده).
-class ZoneService {
-  static const source = 'داده‌ی روزانه‌ی ERA5 (کوپرنیکوس) از Open-Meteo، سال‌های ۱۹۹۱ تا ۲۰۲۰';
+/// ایستگاه هواشناسی با میانگین کمینه‌ی روزانه‌ی ژانویه (نرمال‌های سازمان هواشناسی، بیشترشان ۱۹۹۱–۲۰۲۰، از جدول‌های اقلیم ویکی‌پدیا)
+class WeatherStation {
+  final String name;
+  final double lat, lon, janMinC;
+  const WeatherStation(this.name, this.lat, this.lon, this.janMinC);
+}
 
-  static Future<ZoneResult> compute(double lat, double lon) async {
+/// ERA5 شب‌های صاف زمستان در دشت‌های خشک ایران را چند درجه سردتر از ایستگاه نشان می‌دهد؛
+/// اختلاف میانگین کمینه‌ی ژانویه‌ی نزدیک‌ترین ایستگاه با ERA5 به عدد اضافه می‌شود.
+const weatherStations = [
+  WeatherStation('تهران', 35.69, 51.31, 1.3),
+  WeatherStation('کرج', 35.84, 50.94, -2.5),
+  WeatherStation('ورامین', 35.32, 51.65, 1.0),
+  WeatherStation('مشهد', 36.30, 59.61, -1.8),
+  WeatherStation('تبریز', 38.08, 46.29, -5.7),
+  WeatherStation('ارومیه', 37.55, 45.08, -6.4),
+  WeatherStation('رشت', 37.28, 49.58, 3.8),
+  WeatherStation('کرمانشاه', 34.31, 47.07, -2.9),
+  WeatherStation('شهرکرد', 32.33, 50.86, -9.4),
+  WeatherStation('نجف‌آباد', 32.63, 51.37, -5.5),
+  WeatherStation('یزد', 31.90, 54.37, 1.3),
+  WeatherStation('کرمان', 30.28, 57.08, -2.6),
+  WeatherStation('زاهدان', 29.50, 60.86, 0.8),
+  WeatherStation('اهواز', 31.32, 48.67, 8.0),
+  WeatherStation('چابهار', 25.29, 60.64, 16.6),
+];
+
+double distanceKm(double la1, double lo1, double la2, double lo2) {
+  const r = 6371.0;
+  final dLa = (la2 - la1) * math.pi / 180, dLo = (lo2 - lo1) * math.pi / 180;
+  final a = math.pow(math.sin(dLa / 2), 2) +
+      math.cos(la1 * math.pi / 180) * math.cos(la2 * math.pi / 180) * math.pow(math.sin(dLo / 2), 2);
+  return 2 * r * math.asin(math.sqrt(a));
+}
+
+WeatherStation nearestStation(double lat, double lon) => weatherStations
+    .reduce((a, b) => distanceKm(lat, lon, a.lat, a.lon) <= distanceKm(lat, lon, b.lat, b.lon) ? a : b);
+
+/// زون از داده‌ی روزانه‌ی بازتحلیل اقلیمی ERA5 (کوپرنیکوس) از طریق Open-Meteo، دوره‌ی ۱۹۹۱ تا ۲۰۲۰
+/// (همان دوره‌ی نقشه‌ی ۲۰۲۳ وزارت کشاورزی آمریکا)، اصلاح‌شده با نزدیک‌ترین ایستگاه هواشناسی.
+class ZoneService {
+  static const source = 'داده‌ی روزانه‌ی ERA5 کوپرنیکوس (Open-Meteo) در سال‌های ۱۹۹۱ تا ۲۰۲۰، اصلاح‌شده با نرمال ایستگاه‌های سازمان هواشناسی';
+
+  static Future<ZoneResult> _raw(double lat, double lon) async {
     final uri = Uri.https('archive-api.open-meteo.com', '/v1/archive', {
       'latitude': lat.toStringAsFixed(3),
       'longitude': lon.toStringAsFixed(3),
@@ -192,15 +238,29 @@ class ZoneService {
     if (res.statusCode != 200) throw ZoneError('سرور داده‌ی اقلیمی جواب نداد (${res.statusCode})');
     final j = jsonDecode(res.body) as Map<String, dynamic>;
     final d = j['daily'] as Map<String, dynamic>;
-    final times = (d['time'] as List).cast<String>();
-    final mins = (d['temperature_2m_min'] as List);
-    return fromDaily(times, mins);
+    return fromDaily((d['time'] as List).cast<String>(), d['temperature_2m_min'] as List);
+  }
+
+  static Future<ZoneResult> compute(double lat, double lon) async {
+    final city = await _raw(lat, lon);
+    final st = nearestStation(lat, lon);
+    final atStation = distanceKm(lat, lon, st.lat, st.lon) < 15 ? city : await _raw(st.lat, st.lon);
+    return corrected(city, st, atStation.janMeanMinC);
+  }
+
+  static ZoneResult corrected(ZoneResult city, WeatherStation st, double era5JanAtStation) {
+    final delta = (st.janMinC - era5JanAtStation).clamp(-3.0, 8.0).toDouble();
+    final avg = city.avgMinC + delta;
+    return ZoneResult(Zones.fromMinC(avg), avg, city.recordMinC, city.years,
+        janMeanMinC: city.janMeanMinC, station: st.name, correctionC: delta);
   }
 
   /// کمینه‌ی هر «سال زمستانی» (تیر تا خرداد) و میانگینشان. سال‌هایی که بیش از ۱۰٪ داده کم دارند حساب نمی‌شوند.
   static ZoneResult fromDaily(List<String> times, List mins) {
     final byYear = <int, double>{};
     final count = <int, int>{};
+    var janSum = 0.0;
+    var janN = 0;
     for (var i = 0; i < times.length; i++) {
       final v = mins[i];
       if (v == null) continue;
@@ -210,11 +270,15 @@ class ZoneService {
       final t = (v as num).toDouble();
       byYear[season] = math.min(byYear[season] ?? t, t);
       count[season] = (count[season] ?? 0) + 1;
+      if (m == 1) {
+        janSum += t;
+        janN++;
+      }
     }
     final good = [for (final e in byYear.entries) if ((count[e.key] ?? 0) >= 329) e.value];
     if (good.length < 10) throw ZoneError('داده‌ی کافی برای این نقطه نبود');
     final avg = good.reduce((a, b) => a + b) / good.length;
-    return ZoneResult(Zones.fromMinC(avg), avg, good.reduce(math.min), good.length);
+    return ZoneResult(Zones.fromMinC(avg), avg, good.reduce(math.min), good.length, janMeanMinC: janN == 0 ? 0 : janSum / janN);
   }
 }
 

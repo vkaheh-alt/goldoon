@@ -46,6 +46,18 @@ void main() {
     expect(r.avgMinC, closeTo(-9.0, 0.001));
     expect(r.recordMinC, -10.0);
     expect(r.zone, 8.5); // ‎-9°C = 15.8°F → 8b
+    expect(r.janMeanMinC, lessThan(2.0));
+  });
+
+  test('اصلاح ERA5 با ایستگاه: اختلاف کمینه‌ی ژانویه به زون اضافه می‌شود', () {
+    // ERA5 تهران ‎-۱۵ میانگین سردترین شب و ‎-۳٫۷ میانگین کمینه‌ی ژانویه؛ ایستگاه ‎+۱٫۳
+    const raw = ZoneResult(7.5, -15, -20, 30, janMeanMinC: -3.7);
+    final st = nearestStation(35.69, 51.39);
+    expect(st.name, 'تهران');
+    final c = ZoneService.corrected(raw, st, -3.7);
+    expect(c.correctionC, closeTo(5.0, 0.001));
+    expect(c.avgMinC, closeTo(-10.0, 0.001));
+    expect(c.zone, 8.0);
   });
 
   test('تطبیق زون گیاه با زون شهر', () {

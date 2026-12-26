@@ -2,16 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/app.dart';
-import '../util/fa.dart';
 import 'kit.dart';
-import 'ph.dart';
 import 'theme.dart';
 
-/// آشنایی کوتاه با یک امکان (نورسنج، زون سرمایی): چند صفحه‌ی تصویر + متن، بار اول خودکار، بعد از دکمه‌ی راهنما.
+/// آشنایی کوتاه با یک امکان (نورسنج، زون سرمایی): بار اول خودکار، بعد از دکمه‌ی راهنما.
+/// بالای صفحه یک صحنه‌ی تیره با پیش‌نمایش واقعی از همان امکان، پایین یک تیتر و یک جمله.
 class IntroPage {
   final Widget visual;
   final String title, body;
-  const IntroPage(this.visual, this.title, this.body);
+
+  /// اسم امکان، بالای تیتر (مثلاً «نورسنج»)
+  final String tag;
+  const IntroPage(this.visual, this.title, this.body, {this.tag = ''});
 }
 
 class FeatureIntro extends StatefulWidget {
@@ -31,12 +33,12 @@ class FeatureIntro extends StatefulWidget {
   static Future<void> show(BuildContext context, List<IntroPage> pages, {String doneLabel = 'شروع'}) =>
       Navigator.of(context).push(PageRouteBuilder(
         opaque: true,
-        transitionDuration: Motion.d(context, const Duration(milliseconds: 380)),
+        transitionDuration: Motion.d(context, const Duration(milliseconds: 420)),
         pageBuilder: (_, __, ___) => FeatureIntro(pages: pages, doneLabel: doneLabel),
         transitionsBuilder: (_, a, __, child) => FadeTransition(
           opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
-          child: SlideTransition(
-            position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)),
+          child: ScaleTransition(
+            scale: Tween(begin: 0.97, end: 1.0).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)),
             child: child,
           ),
         ),
@@ -48,16 +50,23 @@ class FeatureIntro extends StatefulWidget {
 
 class _FeatureIntroState extends State<FeatureIntro> {
   final _pc = PageController();
-  int page = 0;
+  double pos = 0;
 
+  int get page => pos.round();
   bool get last => page == widget.pages.length - 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _pc.addListener(() => setState(() => pos = _pc.page ?? 0));
+  }
 
   void _next() {
     HapticFeedback.lightImpact();
     if (last) {
       Navigator.of(context).pop();
     } else {
-      _pc.nextPage(duration: Motion.d(context, const Duration(milliseconds: 420)), curve: Curves.easeInOutCubic);
+      _pc.nextPage(duration: Motion.d(context, const Duration(milliseconds: 460)), curve: Curves.easeInOutCubic);
     }
   }
 
@@ -70,124 +79,107 @@ class _FeatureIntroState extends State<FeatureIntro> {
   @override
   Widget build(BuildContext context) {
     final pad = MediaQuery.of(context).padding;
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: K.bg,
-        body: Padding(
-          padding: EdgeInsets.fromLTRB(20, pad.top + 8, 20, pad.bottom + 16),
-          child: Column(children: [
-            Row(children: [
-              Text('${fa(page + 1)} از ${fa(widget.pages.length)}', style: KT.xm.copyWith(color: K.mutedFg)),
-              const Spacer(),
-              if (!last)
-                TextButton(onPressed: () => Navigator.of(context).pop(), child: Text('رد شدن', style: KT.sb.copyWith(color: K.mutedFg))),
-            ]),
+    final n = widget.pages.length;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          backgroundColor: K.bg,
+          body: Stack(children: [
+            Column(children: [
             Expanded(
               child: PageView.builder(
                 controller: _pc,
-                itemCount: widget.pages.length,
-                onPageChanged: (i) => setState(() => page = i),
+                itemCount: n,
                 itemBuilder: (_, i) {
                   final p = widget.pages[i];
+                  // فاصله‌ی این صفحه از وسط؛ برای حرکت ملایم تصویر و متن
+                  final d = (pos - i).clamp(-1.0, 1.0);
+                  final fade = 1 - d.abs();
                   return Column(children: [
-                    Expanded(child: Center(child: p.visual)),
-                    const SizedBox(height: 20),
-                    Text(p.title, style: KT.h1, textAlign: TextAlign.center),
-                    const SizedBox(height: 10),
-                    Text(p.body, style: KT.s.copyWith(color: K.mutedFg, height: 1.8), textAlign: TextAlign.center),
-                    const SizedBox(height: 18),
+                    Expanded(
+                      flex: 11,
+                      child: Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.fromLTRB(8, 0, 8, 0),
+                        padding: EdgeInsets.only(top: pad.top + 56),
+                        decoration: const BoxDecoration(
+                          borderRadius: BorderRadius.vertical(bottom: Radius.circular(36)),
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color(0xFF1B4330), K.night],
+                          ),
+                        ),
+                        child: Opacity(
+                          opacity: fade,
+                          child: Transform.translate(
+                            offset: Offset(d * 40, 0),
+                            child: Center(child: Padding(padding: const EdgeInsets.fromLTRB(24, 0, 24, 28), child: p.visual)),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 6,
+                      child: Opacity(
+                        opacity: fade,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(28, 26, 28, 0),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            if (p.tag.isNotEmpty) Text(p.tag, style: KT.xb.copyWith(color: K.primaryStrong, letterSpacing: 0.2)),
+                            const SizedBox(height: 6),
+                            Text(p.title, style: KT.h2),
+                            const SizedBox(height: 8),
+                            Text(p.body, style: KT.p.copyWith(color: K.mutedFg, fontSize: 15)),
+                          ]),
+                        ),
+                      ),
+                    ),
                   ]);
                 },
               ),
             ),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              for (var i = 0; i < widget.pages.length; i++)
-                AnimatedContainer(
-                  duration: Motion.d(context, Motion.medium),
-                  margin: const EdgeInsets.symmetric(horizontal: 3),
-                  width: i == page ? 22 : 8,
-                  height: 8,
-                  decoration: ShapeDecoration(color: i == page ? K.primary : K.border, shape: const StadiumBorder()),
-                ),
+            Padding(
+              padding: EdgeInsets.fromLTRB(24, 8, 24, pad.bottom + 18),
+              child: KButton(last ? widget.doneLabel : 'بعدی', _next),
+            ),
             ]),
-            const SizedBox(height: 18),
-            KButton(last ? widget.doneLabel : 'بعدی', _next, icon: last ? null : Ph.arrowLeft),
+            // نوار پیشرفت به سبک استوری + رد شدن
+            Positioned(
+              top: pad.top + 12,
+              left: 24,
+              right: 24,
+              child: Row(children: [
+                for (var i = 0; i < n; i++) ...[
+                  if (i > 0) const SizedBox(width: 6),
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(2),
+                      child: LinearProgressIndicator(
+                        value: (pos - i + 1).clamp(0.0, 1.0),
+                        minHeight: 3,
+                        backgroundColor: K.cream.withOpacity(0.18),
+                        valueColor: const AlwaysStoppedAnimation(K.cream),
+                      ),
+                    ),
+                  ),
+                ],
+                const SizedBox(width: 14),
+                KTap(
+                  label: 'بستن',
+                  onTap: () => Navigator.of(context).pop(),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
+                    child: Text(last ? 'بستن' : 'رد شدن', style: KT.sm.copyWith(color: K.cream.withOpacity(0.8), height: 1.2)),
+                  ),
+                ),
+              ]),
+            ),
           ]),
         ),
       ),
     );
   }
-}
-
-// ───────────── تصویرها ─────────────
-
-/// قاب گرد تصویر هر صفحه
-class IntroStage extends StatelessWidget {
-  final Color color;
-  final Widget child;
-  const IntroStage({super.key, required this.color, required this.child});
-
-  @override
-  Widget build(BuildContext context) => ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 300, maxHeight: 300),
-        child: AspectRatio(
-          aspectRatio: 1,
-          child: Container(
-            decoration: ShapeDecoration(color: color, shape: kShape(40)),
-            alignment: Alignment.center,
-            padding: const EdgeInsets.all(24),
-            child: child,
-          ),
-        ),
-      );
-}
-
-/// نوار سه‌بخشی «کم / مناسب / زیاد» با نشانگر
-class IntroRangeBar extends StatelessWidget {
-  final double at; // ۰ تا ۱
-  final List<(String, Color)> parts;
-  const IntroRangeBar({super.key, required this.at, required this.parts});
-
-  @override
-  Widget build(BuildContext context) => LayoutBuilder(builder: (_, c) {
-        return SizedBox(
-          height: 70,
-          child: Stack(clipBehavior: Clip.none, children: [
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 24,
-              height: 16,
-              child: Row(children: [
-                for (var i = 0; i < parts.length; i++)
-                  Expanded(
-                    child: Container(
-                      margin: EdgeInsets.only(left: i == parts.length - 1 ? 0 : 3),
-                      decoration: ShapeDecoration(color: parts[i].$2, shape: const StadiumBorder()),
-                    ),
-                  ),
-              ]),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 46,
-              child: Row(children: [
-                for (final p in parts) Expanded(child: Text(p.$1, textAlign: TextAlign.center, style: KT.x.copyWith(color: K.mutedFg))),
-              ]),
-            ),
-            // در راست‌به‌چپ، «at» از راست اندازه گرفته می‌شود
-            Positioned(
-              right: (c.maxWidth - 26) * at,
-              top: 14,
-              child: Container(
-                width: 26,
-                height: 36,
-                decoration: ShapeDecoration(color: K.card, shape: kShape(10, side: K.fg, width: 2)),
-              ),
-            ),
-          ]),
-        );
-      });
 }

@@ -58,9 +58,14 @@ class Prefs {
   /// میانگین سردترین دمای سال که زون از آن حساب شده (فقط وقتی از شهر حساب شده)
   double? get zoneAvgMinC => sp.getDouble('zone_avg_min');
 
+  /// نسخه‌ی روش محاسبه؛ ۲ = اصلاح‌شده با ایستگاه هواشناسی (از ۰٫۲۶)
+  static const zoneMethod = 2;
+  bool get zoneStale => zoneCity.isNotEmpty && (sp.getInt('zone_method') ?? 1) < zoneMethod;
+
   void setZone(double z, {String city = '', double? avgMinC}) {
     sp.setDouble('zone', z);
     sp.setString('zone_city', city);
+    sp.setInt('zone_method', zoneMethod);
     if (avgMinC == null) {
       sp.remove('zone_avg_min');
     } else {
@@ -72,6 +77,7 @@ class Prefs {
     sp.remove('zone');
     sp.remove('zone_city');
     sp.remove('zone_avg_min');
+    sp.remove('zone_method');
   }
 
   /// «حیاط تهران» یا «حیاط شما» برای جمله‌ها
