@@ -1,0 +1,222 @@
+00:00 +0: loading /home/runner/work/goldoon/goldoon/test_screens/screens_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: 03_today
+[03_today] setup
+[03_today] pumped
+[03_today] images
+[03_today] capture
+00:01 +1: 04_garden
+[04_garden] setup
+[04_garden] pumped
+[04_garden] images
+[04_garden] capture
+00:02 +2: 05_plant
+[05_plant] setup
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following LateError was thrown running a test:
+LateInitializationError: Field '_db@27199431' has not been initialized.
+
+When the exception was thrown, this was the stack:
+#0      Db._db (package:goldoon/data/db.dart)
+#1      Db.logs (package:goldoon/data/db.dart:267:77)
+#2      _MyPlantScreenState._loadLogs (package:goldoon/screens/my_plant.dart:43:30)
+#3      _MyPlantScreenState.initState (package:goldoon/screens/my_plant.dart:32:5)
+#4      StatefulElement._firstBuild (package:flutter/src/widgets/framework.dart:5968:55)
+#5      ComponentElement.mount (package:flutter/src/widgets/framework.dart:5811:5)
+...     Normal element mounting (24 frames)
+#29     Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#30     MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7288:36)
+#31     MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7303:32)
+...     Normal element mounting (194 frames)
+#225    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#226    MultiChildRenderObjectElement.inflateWidget (package:flutter/src/widgets/framework.dart:7288:36)
+#227    MultiChildRenderObjectElement.mount (package:flutter/src/widgets/framework.dart:7303:32)
+...     Normal element mounting (462 frames)
+#689    Element.inflateWidget (package:flutter/src/widgets/framework.dart:4605:20)
+#690    Element.updateChild (package:flutter/src/widgets/framework.dart:4071:20)
+#691    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#692    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#693    ProxyElement.update (package:flutter/src/widgets/framework.dart:6167:5)
+#694    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#695    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#696    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#697    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:6000:11)
+#698    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#699    StatefulElement.update (package:flutter/src/widgets/framework.dart:6025:5)
+#700    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#701    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#702    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#703    ProxyElement.update (package:flutter/src/widgets/framework.dart:6167:5)
+#704    _InheritedNotifierElement.update (package:flutter/src/widgets/inherited_notifier.dart:108:11)
+#705    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#706    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#707    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:6000:11)
+#708    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#709    StatefulElement.update (package:flutter/src/widgets/framework.dart:6025:5)
+#710    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#711    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#712    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:6000:11)
+#713    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#714    StatefulElement.update (package:flutter/src/widgets/framework.dart:6025:5)
+#715    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#716    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#717    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#718    ProxyElement.update (package:flutter/src/widgets/framework.dart:6167:5)
+#719    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#720    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#721    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:6000:11)
+#722    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#723    StatefulElement.update (package:flutter/src/widgets/framework.dart:6025:5)
+#724    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#725    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#726    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#727    ProxyElement.update (package:flutter/src/widgets/framework.dart:6167:5)
+#728    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#729    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#730    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#731    ProxyElement.update (package:flutter/src/widgets/framework.dart:6167:5)
+#732    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#733    _RawViewElement._updateChild (package:flutter/src/widgets/view.dart:488:16)
+#734    _RawViewElement.update (package:flutter/src/widgets/view.dart:575:5)
+#735    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#736    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#737    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#738    StatelessElement.update (package:flutter/src/widgets/framework.dart:5913:5)
+#739    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#740    ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5859:16)
+#741    StatefulElement.performRebuild (package:flutter/src/widgets/framework.dart:6000:11)
+#742    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#743    StatefulElement.update (package:flutter/src/widgets/framework.dart:6025:5)
+#744    Element.updateChild (package:flutter/src/widgets/framework.dart:4055:15)
+#745    RootElement._rebuild (package:flutter/src/widgets/binding.dart:2105:16)
+#746    RootElement.update (package:flutter/src/widgets/binding.dart:2083:5)
+#747    RootElement.performRebuild (package:flutter/src/widgets/binding.dart:2097:7)
+#748    Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+#749    BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+#750    BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+#751    BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+#752    AutomatedTestWidgetsFlutterBinding.drawFrame (package:flutter_test/src/binding.dart:2540:19)
+#753    RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+#754    SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+#755    SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+#756    AutomatedTestWidgetsFlutterBinding.pump.<anonymous closure> (package:flutter_test/src/binding.dart:2369:9)
+#758    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#759    AutomatedTestWidgetsFlutterBinding.pump (package:flutter_test/src/binding.dart:2358:27)
+#760    WidgetTester.pumpWidget.<anonymous closure> (package:flutter_test/src/widget_tester.dart:598:22)
+#762    TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+#763    WidgetTester.pumpWidget (package:flutter_test/src/widget_tester.dart:595:27)
+#764    shoot (file:///home/runner/work/goldoon/goldoon/test_screens/harness.dart:55:16)
+#765    main.<anonymous closure> (file:///home/runner/work/goldoon/goldoon/test_screens/screens_test.dart:55:13)
+<asynchronous suspension>
+#766    testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#767    TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The test description was:
+  05_plant
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +2 -1: 05_plant [E]
+  Test failed. See exception logs above.
+  The test description was: 05_plant
+  
+[05_plant] pumped
+[05_plant] images
+[05_plant] capture
+00:03 +2 -1: 12_library
+[12_library] setup
+[12_library] pumped
+[12_library] images
+[12_library] capture
+00:04 +3 -1: 12_species
+[12_species] setup
+[12_species] pumped
+[12_species] images
+[12_species] capture
+00:05 +4 -1: 13_settings
+[13_settings] setup
+[13_settings] pumped
+[13_settings] images
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following MissingPluginException was thrown running a test:
+MissingPluginException(No implementation found for method checkPermissionStatus on channel
+flutter.baseflow.com/permissions/methods)
+
+When the exception was thrown, this was the stack:
+#0      MethodChannel._invokeMethod (package:flutter/src/services/platform_channel.dart:363:7)
+<asynchronous suspension>
+#1      MethodChannelPermissionHandler.checkPermissionStatus (package:permission_handler_platform_interface/src/method_channel/method_channel_permission_handler.dart:18:20)
+<asynchronous suspension>
+#2      _SettingsScreenState.initState.<anonymous closure> (package:goldoon/screens/settings.dart:28:41)
+<asynchronous suspension>
+
+The test description was:
+  13_settings
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +4 -2: 13_settings [E]
+  Test failed. See exception logs above.
+  The test description was: 13_settings
+  
+[13_settings] capture
+00:06 +4 -2: 09_community
+[09_community] setup
+[09_community] pumped
+[09_community] images
+[09_community] capture
+00:07 +5 -2: 10_advisor
+[10_advisor] setup
+[10_advisor] pumped
+[10_advisor] images
+[10_advisor] capture
+00:08 +6 -2: 11_trip
+[11_trip] setup
+[11_trip] pumped
+[11_trip] images
+[11_trip] capture
+00:08 +7 -2: 02_login
+[02_login] setup
+[02_login] pumped
+[02_login] images
+[02_login] capture
+00:09 +8 -2: 08_diagnose
+[08_diagnose] setup
+[08_diagnose] pumped
+[08_diagnose] images
+[08_diagnose] capture
+00:10 +9 -2: 14_paywall
+[14_paywall] setup
+[14_paywall] pumped
+[14_paywall] images
+[14_paywall] capture
+00:11 +10 -2: 01_onboarding
+[01_onboarding] setup
+[01_onboarding] pumped
+[01_onboarding] images
+[01_onboarding] capture
+00:12 +11 -2: 15_plus_done
+[15_plus_done] setup
+[15_plus_done] pumped
+[15_plus_done] images
+[15_plus_done] capture
+00:13 +12 -2: 16_error_offline
+[16_error_offline] setup
+[16_error_offline] pumped
+[16_error_offline] images
+[16_error_offline] capture
+00:14 +13 -2: 16_error_general
+[16_error_general] setup
+[16_error_general] pumped
+[16_error_general] images
+[16_error_general] capture
+00:15 +14 -2: 03_today_empty
+[03_today_empty] pumped
+[03_today_empty] images
+[03_today_empty] capture
+00:15 +15 -2: (tearDownAll)
+00:15 +15 -2: Some tests failed.
+
+Failing tests:
+  /home/runner/work/goldoon/goldoon/test_screens/screens_test.dart: 05_plant
+  /home/runner/work/goldoon/goldoon/test_screens/screens_test.dart: 13_settings
