@@ -16,6 +16,7 @@ import 'screens/problem.dart';
 import 'screens/scan.dart';
 import 'screens/settings.dart';
 import 'screens/species.dart';
+import 'screens/zone.dart';
 
 /// مسیرهای اپ (Navigator ساده؛ بدون وابستگی اضافه)
 Future<T?> _go<T>(BuildContext c, Widget page) => Navigator.of(c).push<T>(MaterialPageRoute(builder: (_) => page));
@@ -29,6 +30,7 @@ Future<void> openScan(BuildContext c) => _go(c, const ScanScreen());
 Future<void> openFinder(BuildContext c) => _go(c, const FinderScreen());
 Future<void> openSettings(BuildContext c) => _go(c, const SettingsScreen());
 Future<void> openCalibration(BuildContext c) => _go(c, const CalibrationScreen());
+Future<void> openZone(BuildContext c) => _go(c, const ZoneScreen());
 Future<void> openPaywall(BuildContext c, String reason) => _go(c, PaywallScreen(reason: reason));
 Future<void> openDoctor(BuildContext c, {String? speciesId, int? myPlantId}) =>
     _go(c, DoctorScreen(speciesId: speciesId, myPlantId: myPlantId));

@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "reviewed": false,
  "method": {
   "lightFa": "دسته‌های نور طبق UMN و MU Extension: کم ۵۰ تا ۲۵۰ فوت‌کندل، متوسط ۲۵۰ تا ۱۰۰۰، زیاد بیش از ۱۰۰۰ (هر فوت‌کندل ≈ ۱۰٫۷۶ لوکس). سقف بازه‌ی مناسب بر اساس تحمل آفتاب مستقیم قرارداد اپ است.",
@@ -8,7 +8,8 @@
   "v3": "گیاه‌های جدید از جدول نگهداری باغ گل رضوان (rezvangol.ir)؛ نور با همان قرارداد فوت‌کندل UMN به لوکس تبدیل شده؛ سمیت گیاه‌های جدید بررسی نشده.",
   "v4": "متن گیاه‌های رضوان‌گل به جمله‌ی کامل بازنویسی شد؛ سمیت ۴۰ گیاه از صفحه‌های ASPCA (در صورت نبودن گونه، با احتیاط از روی همان جنس)؛ مترادف‌های علمی برای تطبیق شناسایی.",
   "v5": "۸۰ گیاه تازه (دسته‌ی ۱ و ۲) از NC State Extension Plant Toolbox، ASPCA و برای چند گیاه UF/IFAS و RHS؛ نور با همان قرارداد فوت‌کندل UMN. این گیاه‌ها reviewed=false دارند و در اپ «در انتظار تأیید متخصص» نشان داده می‌شوند. سمیتِ هم‌جنس یا فقط-NC State در یادداشت سمیت مشخص شده.",
-  "v6": "۱۱۳ گیاه باقی‌مانده (دسته‌ی ۳ تا ۵) به همان روش v5؛ به‌لیمو از RHS. همه reviewed=false. ۲۵ گیاه بالکن/حیاط هنوز تصویر استودیویی ندارند."
+  "v6": "۱۱۳ گیاه باقی‌مانده (دسته‌ی ۳ تا ۵) به همان روش v5؛ به‌لیمو از RHS. همه reviewed=false. ۲۵ گیاه بالکن/حیاط هنوز تصویر استودیویی ندارند.",
+  "v7": "زون سرمایی USDA هر گیاه از NC State Plant Toolbox و Missouri Botanical Garden Plant Finder برداشته شد. zoneMin/zoneMax نیم‌زون است (۹٫۰ = 9a، ۹٫۵ = 9b). zoneApprox یعنی منبع فقط جنس یا گونه‌ی نزدیک را داشت. برای ۱۴ گیاه منبع معتبری پیدا نشد و زون ندارند."
  },
  "plants": [
   {
@@ -50,7 +51,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-adenium-flowers/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — adenium-obesum",
+    "url": "https://plants.ces.ncsu.edu/plants/adenium-obesum/"
+   }
   },
   {
    "id": "fatsia-japonica",
@@ -93,7 +100,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-aralia-flowers/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 7.5,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — fatsia-japonica",
+    "url": "https://plants.ces.ncsu.edu/plants/fatsia-japonica/"
+   }
   },
   {
    "id": "dypsis-lutescens",
@@ -153,7 +166,13 @@
    ],
    "synonyms": [
     "Chrysalidocarpus lutescens"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — chrysalidocarpus-lutescens",
+    "url": "https://plants.ces.ncsu.edu/plants/chrysalidocarpus-lutescens/"
+   }
   },
   {
    "id": "rhododendron-simsii",
@@ -256,7 +275,13 @@
      "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-عبایی/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 7,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — aspidistra-elatior",
+    "url": "https://plants.ces.ncsu.edu/plants/aspidistra-elatior/"
+   }
   },
   {
    "id": "aloe-vera",
@@ -305,7 +330,13 @@
      "url": "https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/true-aloe"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — aloe-vera",
+    "url": "https://plants.ces.ncsu.edu/plants/aloe-vera/"
+   }
   },
   {
    "id": "ficus-maclellandii",
@@ -346,7 +377,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-amstel-plants/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 11,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ficus-maclellandii",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-maclellandii/"
+   }
   },
   {
    "id": "anthurium-andraeanum",
@@ -389,7 +426,13 @@
    ],
    "synonyms": [
     "Anthurium × andraeanum"
-   ]
+   ],
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — anthurium-andraeanum",
+    "url": "https://plants.ces.ncsu.edu/plants/anthurium-andraeanum/"
+   }
   },
   {
    "id": "acalypha-hispida",
@@ -430,7 +473,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-acalifa-plants/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — acalypha-hispida",
+    "url": "https://plants.ces.ncsu.edu/plants/acalypha-hispida/"
+   }
   },
   {
    "id": "agave-americana",
@@ -467,7 +516,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-an-agave-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — agave-americana",
+    "url": "https://plants.ces.ncsu.edu/plants/agave-americana/"
+   }
   },
   {
    "id": "aglaonema",
@@ -529,7 +584,14 @@
      "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-آگلونما/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10.5,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — aglaonema",
+    "url": "https://plants.ces.ncsu.edu/plants/aglaonema/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "phalaenopsis",
@@ -600,7 +662,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-orchids/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — phalaenopsis",
+    "url": "https://plants.ces.ncsu.edu/plants/phalaenopsis/"
+   }
   },
   {
    "id": "strelitzia-reginae",
@@ -641,7 +709,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-strelitzia-plants-new/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — strelitzia-reginae",
+    "url": "https://plants.ces.ncsu.edu/plants/strelitzia-reginae/"
+   }
   },
   {
    "id": "spathiphyllum-wallisii",
@@ -707,7 +781,14 @@
    ],
    "synonyms": [
     "Spathiphyllum"
-   ]
+   ],
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — spathiphyllum",
+    "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "aeschynanthus-radicans",
@@ -750,7 +831,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-skinanthus-flower/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — aeschynanthus-radicans",
+    "url": "https://plants.ces.ncsu.edu/plants/aeschynanthus-radicans/"
+   }
   },
   {
    "id": "euphorbia-tithymaloides",
@@ -793,7 +880,13 @@
    ],
    "synonyms": [
     "Pedilanthus tithymaloides"
-   ]
+   ],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — euphorbia-tithymaloides",
+    "url": "https://plants.ces.ncsu.edu/plants/euphorbia-tithymaloides/"
+   }
   },
   {
    "id": "euphorbia-trigona-rubra",
@@ -836,7 +929,13 @@
    ],
    "synonyms": [
     "Euphorbia trigona"
-   ]
+   ],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — euphorbia-trigona",
+    "url": "https://plants.ces.ncsu.edu/plants/euphorbia-trigona/"
+   }
   },
   {
    "id": "impatiens-walleriana",
@@ -875,7 +974,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-the-empission-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — impatiens-walleriana",
+    "url": "https://plants.ces.ncsu.edu/plants/impatiens-walleriana/"
+   }
   },
   {
    "id": "punica-granatum-nana",
@@ -914,7 +1019,13 @@
    ],
    "synonyms": [
     "Punica granatum"
-   ]
+   ],
+   "zoneMin": 8,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — punica-granatum",
+    "url": "https://plants.ces.ncsu.edu/plants/punica-granatum/"
+   }
   },
   {
    "id": "echeveria",
@@ -964,7 +1075,14 @@
      "url": "https://www.mass.gov/doc/pet-safe-plants-brochure-2021/download"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — echeveria-elegans",
+    "url": "https://plants.ces.ncsu.edu/plants/echeveria-elegans/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "oxalis-triangularis",
@@ -1005,7 +1123,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-an-oxalis-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — oxalis-triangularis",
+    "url": "https://plants.ces.ncsu.edu/plants/oxalis-triangularis/"
+   }
   },
   {
    "id": "aechmea-fasciata",
@@ -1044,7 +1168,13 @@
    ],
    "synonyms": [
     "Billbergia rhodocyanea"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — aechmea-fasciata",
+    "url": "https://plants.ces.ncsu.edu/plants/aechmea-fasciata/"
+   }
   },
   {
    "id": "alocasia-macrorrhizos",
@@ -1087,7 +1217,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-baba-adam-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9.0,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Alocasia macrorrhizos",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=276573"
+   }
   },
   {
    "id": "dracaena-sanderiana",
@@ -1128,7 +1264,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-a-bamboo-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dracaena-sanderiana",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-sanderiana/"
+   }
   },
   {
    "id": "philodendron-bipinnatifidum",
@@ -1172,7 +1314,13 @@
    "synonyms": [
     "Philodendron selloum",
     "Thaumatophyllum bipinnatifidum"
-   ]
+   ],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — philodendron-bipinnatifidum",
+    "url": "https://plants.ces.ncsu.edu/plants/philodendron-bipinnatifidum/"
+   }
   },
   {
    "id": "ficus-binnendijkii-alii",
@@ -1257,7 +1405,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-the-bent-qansoul-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — euphorbia-pulcherrima",
+    "url": "https://plants.ces.ncsu.edu/plants/euphorbia-pulcherrima/"
+   }
   },
   {
    "id": "exacum-affine",
@@ -1300,7 +1454,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-violet-flowers/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — exacum-affine",
+    "url": "https://plants.ces.ncsu.edu/plants/exacum-affine/"
+   }
   },
   {
    "id": "saintpaulia",
@@ -1360,7 +1520,13 @@
    "synonyms": [
     "Streptocarpus ionanthus",
     "Saintpaulia ionantha"
-   ]
+   ],
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — streptocarpus-ionanthus",
+    "url": "https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/"
+   }
   },
   {
    "id": "begonia",
@@ -1420,7 +1586,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-begonia-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — begonia",
+    "url": "https://plants.ces.ncsu.edu/plants/begonia/"
+   }
   },
   {
    "id": "billbergia-nutans",
@@ -1494,7 +1666,14 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-tillandsia-plants/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 8.0,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Tillandsia usneoides",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f427"
+   },
+   "zoneApprox": true
   },
   {
    "id": "coleus-scutellarioides",
@@ -1538,7 +1717,13 @@
    "synonyms": [
     "Plectranthus scutellarioides",
     "Solenostemon scutellarioides"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — coleus-scutellarioides",
+    "url": "https://plants.ces.ncsu.edu/plants/coleus-scutellarioides/"
+   }
   },
   {
    "id": "hibiscus-rosa-sinensis",
@@ -1581,7 +1766,13 @@
      "url": "https://www.rezvangol.ir/معرفی-گیاه-ختمی-ژاپنی/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — hibiscus-rosa-sinensis",
+    "url": "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/"
+   }
   },
   {
    "id": "chrysanthemum-morifolium",
@@ -1622,7 +1813,13 @@
      "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-داوودی/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 5,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — chrysanthemum-x-morifolium",
+    "url": "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/"
+   }
   },
   {
    "id": "dracaena-marginata",
@@ -1684,7 +1881,13 @@
    "synonyms": [
     "Dracaena reflexa",
     "Dracaena cincta"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dracaena-reflexa-var-angustifolia",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-reflexa-var-angustifolia/"
+   }
   },
   {
    "id": "dracaena-fragrans",
@@ -1751,7 +1954,13 @@
    ],
    "synonyms": [
     "Dracaena deremensis"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dracaena-fragrans",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+   }
   },
   {
    "id": "dracaena-fragrans-compacta",
@@ -1792,7 +2001,13 @@
      "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-دراسینا-کامپکت/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dracaena-fragrans",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/"
+   }
   },
   {
    "id": "citrus-japonica",
@@ -1837,7 +2052,13 @@
     "Fortunella japonica",
     "Fortunella margarita",
     "Citrus margarita"
-   ]
+   ],
+   "zoneMin": 9.0,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Citrus japonica",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=273471"
+   }
   },
   {
    "id": "dieffenbachia",
@@ -1903,7 +2124,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-daphne-camellia-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dieffenbachia-seguine",
+    "url": "https://plants.ces.ncsu.edu/plants/dieffenbachia-seguine/"
+   }
   },
   {
    "id": "zamioculcas-zamiifolia",
@@ -1959,7 +2186,13 @@
      "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-زامیفولیا/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — zamioculcas-zamiifolia",
+    "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+   }
   },
   {
    "id": "tradescantia-spathacea",
@@ -1999,7 +2232,13 @@
    "synonyms": [
     "Rhoeo spathacea",
     "Rhoeo discolor"
-   ]
+   ],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — tradescantia-spathacea",
+    "url": "https://plants.ces.ncsu.edu/plants/tradescantia-spathacea/"
+   }
   },
   {
    "id": "dracaena-trifasciata",
@@ -2060,7 +2299,13 @@
    ],
    "synonyms": [
     "Sansevieria trifasciata"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dracaena-trifasciata",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/"
+   }
   },
   {
    "id": "sedum-rubrotinctum",
@@ -2136,7 +2381,13 @@
    ],
    "synonyms": [
     "Sedum burrito"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — sedum-morganianum",
+    "url": "https://plants.ces.ncsu.edu/plants/sedum-morganianum/"
+   }
   },
   {
    "id": "nephrolepis-exaltata",
@@ -2194,7 +2445,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-boston-ferns/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 13.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — nephrolepis-exaltata",
+    "url": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/"
+   }
   },
   {
    "id": "platycerium-bifurcatum",
@@ -2237,7 +2494,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-staghorn-fern/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 13.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — platycerium-bifurcatum",
+    "url": "https://plants.ces.ncsu.edu/plants/platycerium-bifurcatum/"
+   }
   },
   {
    "id": "senecio-candicans-angel-wings",
@@ -2276,7 +2539,13 @@
    ],
    "synonyms": [
     "Senecio candicans"
-   ]
+   ],
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — senecio-candicans-angel-wings-senaw",
+    "url": "https://plants.ces.ncsu.edu/plants/senecio-candicans-angel-wings-senaw/"
+   }
   },
   {
    "id": "cissus-rhombifolia",
@@ -2319,7 +2588,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-cissus-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cissus-alata",
+    "url": "https://plants.ces.ncsu.edu/plants/cissus-alata/"
+   }
   },
   {
    "id": "syngonium-podophyllum",
@@ -2372,7 +2647,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-syngonium-flowers/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — syngonium-podophyllum",
+    "url": "https://plants.ces.ncsu.edu/plants/syngonium-podophyllum/"
+   }
   },
   {
    "id": "cycas-revoluta",
@@ -2413,7 +2694,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-a-cycad-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cycas-revoluta",
+    "url": "https://plants.ces.ncsu.edu/plants/cycas-revoluta/"
+   }
   },
   {
    "id": "cyclamen-persicum",
@@ -2476,7 +2763,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-the-cyclamen-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cyclamen-persicum",
+    "url": "https://plants.ces.ncsu.edu/plants/cyclamen-persicum/"
+   }
   },
   {
    "id": "chamaedorea-elegans",
@@ -2538,7 +2831,13 @@
    ],
    "synonyms": [
     "Neanthe bella"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — chamaedorea-elegans",
+    "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/"
+   }
   },
   {
    "id": "schefflera-arboricola",
@@ -2600,7 +2899,13 @@
    ],
    "synonyms": [
     "Heptapleurum arboricola"
-   ]
+   ],
+   "zoneMin": 9.5,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — heptapleurum-arboricola",
+    "url": "https://plants.ces.ncsu.edu/plants/heptapleurum-arboricola/"
+   }
   },
   {
    "id": "pelargonium",
@@ -2665,7 +2970,13 @@
    ],
    "synonyms": [
     "Pelargonium × hortorum"
-   ]
+   ],
+   "zoneMin": 10.0,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Pelargonium × hortorum",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a537"
+   }
   },
   {
    "id": "hedera-helix",
@@ -2726,7 +3037,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-papital/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 4,
+   "zoneMax": 13.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — hedera-helix",
+    "url": "https://plants.ces.ncsu.edu/plants/hedera-helix/"
+   }
   },
   {
    "id": "synadenium-grantii",
@@ -2769,7 +3086,13 @@
    ],
    "synonyms": [
     "Euphorbia umbellata"
-   ]
+   ],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — euphorbia-umbellata",
+    "url": "https://plants.ces.ncsu.edu/plants/euphorbia-umbellata/"
+   }
   },
   {
    "id": "capsicum-annuum",
@@ -2806,7 +3129,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-an-ornamental-pepper-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 4,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — capsicum-annuum",
+    "url": "https://plants.ces.ncsu.edu/plants/capsicum-annuum/"
+   }
   },
   {
    "id": "fuchsia",
@@ -2849,7 +3178,14 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-fuchsia-flowers/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — fuchsia-triphylla",
+    "url": "https://plants.ces.ncsu.edu/plants/fuchsia-triphylla/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "fittonia",
@@ -2903,7 +3239,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-fitonia-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — fittonia-albivenis",
+    "url": "https://plants.ces.ncsu.edu/plants/fittonia-albivenis/"
+   }
   },
   {
    "id": "philodendron-hederaceum",
@@ -2969,7 +3311,13 @@
    "synonyms": [
     "Philodendron scandens",
     "Philodendron oxycardium"
-   ]
+   ],
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — philodendron-hederaceum",
+    "url": "https://plants.ces.ncsu.edu/plants/philodendron-hederaceum/"
+   }
   },
   {
    "id": "ficus-elastica",
@@ -3021,7 +3369,13 @@
      "url": "https://aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/fig"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ficus-elastica",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-elastica/"
+   }
   },
   {
    "id": "ficus-benjamina",
@@ -3082,7 +3436,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-benjamin/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ficus-benjamina",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-benjamina/"
+   }
   },
   {
    "id": "ficus-lyrata",
@@ -3138,7 +3498,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-ficus-lyrata/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ficus-lyrata",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-lyrata/"
+   }
   },
   {
    "id": "rhapis-excelsa",
@@ -3183,7 +3549,13 @@
    ],
    "synonyms": [
     "Rhapis flabelliformis"
-   ]
+   ],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — rhapis-excelsa",
+    "url": "https://plants.ces.ncsu.edu/plants/rhapis-excelsa/"
+   }
   },
   {
    "id": "maranta-leuconeura",
@@ -3229,7 +3601,13 @@
      "url": "https://homegarden.cahnr.uconn.edu/wp-content/uploads/sites/3479/2022/08/Houseplants-Safe-and-Poisonous-Varieties.pdf"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 11,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — maranta-leuconeura",
+    "url": "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/"
+   }
   },
   {
    "id": "asparagus-densiflorus",
@@ -3287,7 +3665,13 @@
    "synonyms": [
     "Asparagus aethiopicus",
     "Protasparagus densiflorus"
-   ]
+   ],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — asparagus-densiflorus-sprengeri-group",
+    "url": "https://plants.ces.ncsu.edu/plants/asparagus-densiflorus-sprengeri-group/"
+   }
   },
   {
    "id": "euphorbia-milii",
@@ -3328,7 +3712,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-coral-flowers-new/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — euphorbia-milii",
+    "url": "https://plants.ces.ncsu.edu/plants/euphorbia-milii/"
+   }
   },
   {
    "id": "musa-acuminata-dwarf-cavendish",
@@ -3374,7 +3764,13 @@
    "synonyms": [
     "Musa acuminata",
     "Musa × paradisiaca"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — musa-acuminata",
+    "url": "https://plants.ces.ncsu.edu/plants/musa-acuminata/"
+   }
   },
   {
    "id": "monstera-deliciosa",
@@ -3427,7 +3823,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-monstera-fig-leaves/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — monstera-deliciosa",
+    "url": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/"
+   }
   },
   {
    "id": "ficus-natalensis",
@@ -3535,7 +3937,13 @@
    ],
    "synonyms": [
     "Nolina recurvata"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — beaucarnea-recurvata",
+    "url": "https://plants.ces.ncsu.edu/plants/beaucarnea-recurvata/"
+   }
   },
   {
    "id": "pachypodium-lamerei",
@@ -3611,7 +4019,13 @@
    ],
    "synonyms": [
     "Cyperus involucratus"
-   ]
+   ],
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cyperus-alternifolius",
+    "url": "https://plants.ces.ncsu.edu/plants/cyperus-alternifolius/"
+   }
   },
   {
    "id": "ravenala",
@@ -3650,7 +4064,13 @@
    ],
    "synonyms": [
     "Ravenala madagascariensis"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ravenala-madagascariensis",
+    "url": "https://plants.ces.ncsu.edu/plants/ravenala-madagascariensis/"
+   }
   },
   {
    "id": "strelitzia-nicolai",
@@ -3691,7 +4111,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-nikolai-palm/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — strelitzia-nicolai",
+    "url": "https://plants.ces.ncsu.edu/plants/strelitzia-nicolai/"
+   }
   },
   {
    "id": "howea-forsteriana",
@@ -3737,7 +4163,13 @@
    ],
    "synonyms": [
     "Kentia forsteriana"
-   ]
+   ],
+   "zoneMin": 9.5,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — howea-forsteriana",
+    "url": "https://plants.ces.ncsu.edu/plants/howea-forsteriana/"
+   }
   },
   {
    "id": "nematanthus-gregarius",
@@ -3774,7 +4206,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-nematanthus-plants/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10.5,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — nematanthus-gregarius",
+    "url": "https://plants.ces.ncsu.edu/plants/nematanthus-gregarius/"
+   }
   },
   {
    "id": "nepenthes",
@@ -3811,7 +4249,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-nepenthes-plants/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 13.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — nepenthes",
+    "url": "https://plants.ces.ncsu.edu/plants/nepenthes/"
+   }
   },
   {
    "id": "hoya-carnosa",
@@ -3870,7 +4314,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-hoya-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10.0,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Hoya carnosa",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b537"
+   }
   },
   {
    "id": "vriesea-splendens",
@@ -3909,7 +4359,13 @@
    ],
    "synonyms": [
     "Lutheria splendens"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — lutheria-splendens",
+    "url": "https://plants.ces.ncsu.edu/plants/lutheria-splendens/"
+   }
   },
   {
    "id": "primula-vulgaris",
@@ -3950,7 +4406,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-primroses/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 5,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — primula-vulgaris",
+    "url": "https://plants.ces.ncsu.edu/plants/primula-vulgaris/"
+   }
   },
   {
    "id": "pandanus-amaryllifolius",
@@ -4053,7 +4515,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-pachira-plant-new/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — pachira-aquatica",
+    "url": "https://plants.ces.ncsu.edu/plants/pachira-aquatica/"
+   }
   },
   {
    "id": "epipremnum-aureum",
@@ -4120,7 +4588,13 @@
    "synonyms": [
     "Scindapsus aureus",
     "Pothos aureus"
-   ]
+   ],
+   "zoneMin": 10.0,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Epipremnum aureum",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b594"
+   }
   },
   {
    "id": "ipomoea-batatas",
@@ -4157,7 +4631,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-ipomoea-plants/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ipomoea-batatas",
+    "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/"
+   }
   },
   {
    "id": "adiantum-capillus-veneris",
@@ -4194,7 +4674,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-the-persiavshan-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 6,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — adiantum-capillus-veneris",
+    "url": "https://plants.ces.ncsu.edu/plants/adiantum-capillus-veneris/"
+   }
   },
   {
    "id": "catharanthus-roseus",
@@ -4231,7 +4717,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-paryush-flowers/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — catharanthus-roseus",
+    "url": "https://plants.ces.ncsu.edu/plants/catharanthus-roseus/"
+   }
   },
   {
    "id": "pilea-peperomioides",
@@ -4268,7 +4760,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-chinese-money-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — pilea-peperomioides",
+    "url": "https://plants.ces.ncsu.edu/plants/pilea-peperomioides/"
+   }
   },
   {
    "id": "peperomia-obtusifolia",
@@ -4334,7 +4832,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-the-spoon-leaf-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — peperomia-obtusifolia",
+    "url": "https://plants.ces.ncsu.edu/plants/peperomia-obtusifolia/"
+   }
   },
   {
    "id": "araucaria-heterophylla",
@@ -4377,7 +4881,13 @@
      "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-کاج-مطبق/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — araucaria-heterophylla",
+    "url": "https://plants.ces.ncsu.edu/plants/araucaria-heterophylla/"
+   }
   },
   {
    "id": "calathea",
@@ -4430,7 +4940,13 @@
    ],
    "synonyms": [
     "Goeppertia"
-   ]
+   ],
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — goeppertia",
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia/"
+   }
   },
   {
    "id": "kalanchoe-blossfeldiana",
@@ -4481,7 +4997,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-kalanchoe-plants/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — kalanchoe-blossfeldiana",
+    "url": "https://plants.ces.ncsu.edu/plants/kalanchoe-blossfeldiana/"
+   }
   },
   {
    "id": "echinocactus-grusonii",
@@ -4518,7 +5040,14 @@
      "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-کاکتوس/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — echinocactus",
+    "url": "https://plants.ces.ncsu.edu/plants/echinocactus/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "schlumbergera",
@@ -4587,7 +5116,13 @@
    "synonyms": [
     "Schlumbergera × buckleyi",
     "Schlumbergera truncata"
-   ]
+   ],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — schlumbergera",
+    "url": "https://plants.ces.ncsu.edu/plants/schlumbergera/"
+   }
   },
   {
    "id": "crassula-ovata",
@@ -4644,7 +5179,13 @@
    "synonyms": [
     "Crassula argentea",
     "Crassula portulacea"
-   ]
+   ],
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — crassula-ovata",
+    "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/"
+   }
   },
   {
    "id": "portulacaria-afra",
@@ -4724,7 +5265,13 @@
    ],
    "synonyms": [
     "Cordyline terminalis"
-   ]
+   ],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cordyline-fruticosa",
+    "url": "https://plants.ces.ncsu.edu/plants/cordyline-fruticosa/"
+   }
   },
   {
    "id": "codiaeum-variegatum",
@@ -4777,7 +5324,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-croton-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — codiaeum-variegatum",
+    "url": "https://plants.ces.ncsu.edu/plants/codiaeum-variegatum/"
+   }
   },
   {
    "id": "gardenia-jasminoides",
@@ -4818,7 +5371,13 @@
      "url": "https://www.rezvangol.ir/نحوه-نگهداری-از-گیاه-گاردنیا/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 7.5,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — gardenia-jasminoides",
+    "url": "https://plants.ces.ncsu.edu/plants/gardenia-jasminoides/"
+   }
   },
   {
    "id": "guzmania-lingulata",
@@ -4861,7 +5420,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-guzmania-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — guzmania-lingulata",
+    "url": "https://plants.ces.ncsu.edu/plants/guzmania-lingulata/"
+   }
   },
   {
    "id": "chlorophytum-comosum",
@@ -4924,7 +5489,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-a-wheat-plant-new/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — chlorophytum-comosum",
+    "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/"
+   }
   },
   {
    "id": "jasminum-sambac",
@@ -4967,7 +5538,13 @@
      "url": "https://www.rezvangol.ir/how-to-care-for-jasmine-razghi-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 9.0,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Jasminum sambac",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b658"
+   }
   },
   {
    "id": "yucca-gigantea",
@@ -5008,7 +5585,13 @@
      "url": "https://www.rezvangol.ir/how-to-maintain-a-yucca-plant/"
     }
    ],
-   "synonyms": []
+   "synonyms": [],
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — yucca-gigantea",
+    "url": "https://plants.ces.ncsu.edu/plants/yucca-gigantea/"
+   }
   },
   {
    "id": "alocasia-amazonica",
@@ -5069,7 +5652,14 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — alocasia",
+    "url": "https://plants.ces.ncsu.edu/plants/alocasia/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "alocasia-zebrina",
@@ -5124,7 +5714,14 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — alocasia",
+    "url": "https://plants.ces.ncsu.edu/plants/alocasia/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "colocasia-esculenta",
@@ -5181,7 +5778,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — colocasia-esculenta",
+    "url": "https://plants.ces.ncsu.edu/plants/colocasia-esculenta/"
+   }
   },
   {
    "id": "caladium-bicolor",
@@ -5237,7 +5840,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — caladium-bicolor",
+    "url": "https://plants.ces.ncsu.edu/plants/caladium-bicolor/"
+   }
   },
   {
    "id": "aphelandra-squarrosa",
@@ -5295,7 +5904,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — aphelandra-squarrosa",
+    "url": "https://plants.ces.ncsu.edu/plants/aphelandra-squarrosa/"
+   }
   },
   {
    "id": "ardisia-crenata",
@@ -5346,7 +5961,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8.5,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ardisia-crenata",
+    "url": "https://plants.ces.ncsu.edu/plants/ardisia-crenata/"
+   }
   },
   {
    "id": "asparagus-setaceus",
@@ -5399,7 +6020,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — asparagus-setaceus",
+    "url": "https://plants.ces.ncsu.edu/plants/asparagus-setaceus/"
+   }
   },
   {
    "id": "haworthiopsis-attenuata",
@@ -5453,7 +6080,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — haworthiopsis-attenuata",
+    "url": "https://plants.ces.ncsu.edu/plants/haworthiopsis-attenuata/"
+   }
   },
   {
    "id": "haworthia-cooperi",
@@ -5511,7 +6144,14 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — haworthia",
+    "url": "https://plants.ces.ncsu.edu/plants/haworthia/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "gasteria",
@@ -5569,7 +6209,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — gasteria-gracilis",
+    "url": "https://plants.ces.ncsu.edu/plants/gasteria-gracilis/"
+   }
   },
   {
    "id": "dracaena-angolensis",
@@ -5624,7 +6270,14 @@
    "synonyms": [
     "Sansevieria cylindrica"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dracaena",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "dracaena-reflexa",
@@ -5682,7 +6335,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dracaena-reflexa-var-reflexa",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-reflexa-var-reflexa/"
+   }
   },
   {
    "id": "ficus-pumila",
@@ -5735,7 +6394,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ficus-pumila",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-pumila/"
+   }
   },
   {
    "id": "ficus-microcarpa",
@@ -5796,7 +6461,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ficus-microcarpa",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-microcarpa/"
+   }
   },
   {
    "id": "ficus-benghalensis",
@@ -5855,7 +6526,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ficus-benghalensis",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-benghalensis/"
+   }
   },
   {
    "id": "thaumatophyllum-xanadu",
@@ -5905,7 +6582,13 @@
    "synonyms": [
     "Philodendron xanadu"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9.5,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — thaumatophyllum-xanadu",
+    "url": "https://plants.ces.ncsu.edu/plants/thaumatophyllum-xanadu/"
+   }
   },
   {
    "id": "philodendron-erubescens",
@@ -5963,7 +6646,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — philodendron-erubescens",
+    "url": "https://plants.ces.ncsu.edu/plants/philodendron-erubescens/"
+   }
   },
   {
    "id": "philodendron-birkin",
@@ -6025,7 +6714,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — philodendron",
+    "url": "https://plants.ces.ncsu.edu/plants/philodendron/"
+   }
   },
   {
    "id": "monstera-adansonii",
@@ -6083,7 +6778,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — monstera-adansonii",
+    "url": "https://plants.ces.ncsu.edu/plants/monstera-adansonii/"
+   }
   },
   {
    "id": "rhaphidophora-tetrasperma",
@@ -6137,7 +6838,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — rhaphidophora-tetrasperma",
+    "url": "https://plants.ces.ncsu.edu/plants/rhaphidophora-tetrasperma/"
+   }
   },
   {
    "id": "scindapsus-pictus",
@@ -6193,7 +6900,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — scindapsus-pictus",
+    "url": "https://plants.ces.ncsu.edu/plants/scindapsus-pictus/"
+   }
   },
   {
    "id": "peperomia-caperata",
@@ -6251,7 +6964,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — peperomia-caperata",
+    "url": "https://plants.ces.ncsu.edu/plants/peperomia-caperata/"
+   }
   },
   {
    "id": "peperomia-argyraea",
@@ -6309,7 +7028,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — peperomia-argyraea",
+    "url": "https://plants.ces.ncsu.edu/plants/peperomia-argyraea/"
+   }
   },
   {
    "id": "peperomia-prostrata",
@@ -6367,7 +7092,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — peperomia-prostrata",
+    "url": "https://plants.ces.ncsu.edu/plants/peperomia-prostrata/"
+   }
   },
   {
    "id": "pilea-cadierei",
@@ -6426,7 +7157,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — pilea-cadierei",
+    "url": "https://plants.ces.ncsu.edu/plants/pilea-cadierei/"
+   }
   },
   {
    "id": "tradescantia-zebrina",
@@ -6484,7 +7221,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — tradescantia-zebrina",
+    "url": "https://plants.ces.ncsu.edu/plants/tradescantia-zebrina/"
+   }
   },
   {
    "id": "tradescantia-fluminensis",
@@ -6541,7 +7284,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — tradescantia-fluminensis",
+    "url": "https://plants.ces.ncsu.edu/plants/tradescantia-fluminensis/"
+   }
   },
   {
    "id": "tradescantia-pallida",
@@ -6599,7 +7348,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — tradescantia-pallida",
+    "url": "https://plants.ces.ncsu.edu/plants/tradescantia-pallida/"
+   }
   },
   {
    "id": "callisia-repens",
@@ -6653,7 +7408,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — callisia-repens",
+    "url": "https://plants.ces.ncsu.edu/plants/callisia-repens/"
+   }
   },
   {
    "id": "ctenanthe-burle-marxii",
@@ -6763,7 +7524,13 @@
    "synonyms": [
     "Stromanthe sanguinea"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — stromanthe-thalia",
+    "url": "https://plants.ces.ncsu.edu/plants/stromanthe-thalia/"
+   }
   },
   {
    "id": "goeppertia-orbifolia",
@@ -6827,7 +7594,13 @@
    "synonyms": [
     "Calathea orbifolia"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — goeppertia-orbifolia",
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia-orbifolia/"
+   }
   },
   {
    "id": "goeppertia-makoyana",
@@ -6887,7 +7660,13 @@
    "synonyms": [
     "Calathea makoyana"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — goeppertia-makoyana",
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia-makoyana/"
+   }
   },
   {
    "id": "goeppertia-lancifolia",
@@ -6947,7 +7726,13 @@
     "Calathea lancifolia",
     "Goeppertia insignis"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — goeppertia-insignis",
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia-insignis/"
+   }
   },
   {
    "id": "goeppertia-crocata",
@@ -7011,7 +7796,13 @@
    "synonyms": [
     "Calathea crocata"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — goeppertia-crocata",
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia-crocata/"
+   }
   },
   {
    "id": "hypoestes-phyllostachya",
@@ -7069,7 +7860,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — hypoestes-phyllostachya",
+    "url": "https://plants.ces.ncsu.edu/plants/hypoestes-phyllostachya/"
+   }
   },
   {
    "id": "soleirolia-soleirolii",
@@ -7128,7 +7925,13 @@
    "synonyms": [
     "Baby tears"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — soleirolia-soleirolii",
+    "url": "https://plants.ces.ncsu.edu/plants/soleirolia-soleirolii/"
+   }
   },
   {
    "id": "asplenium-nidus",
@@ -7186,7 +7989,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — asplenium-nidus",
+    "url": "https://plants.ces.ncsu.edu/plants/asplenium-nidus/"
+   }
   },
   {
    "id": "pteris-cretica",
@@ -7240,7 +8049,14 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — pteris",
+    "url": "https://plants.ces.ncsu.edu/plants/pteris/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "davallia",
@@ -7294,7 +8110,13 @@
    "synonyms": [
     "Davallia fejeensis"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — davallia-fejeensis",
+    "url": "https://plants.ces.ncsu.edu/plants/davallia-fejeensis/"
+   }
   },
   {
    "id": "phlebodium-aureum",
@@ -7348,7 +8170,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8.5,
+   "zoneMax": 13.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — phlebodium-aureum",
+    "url": "https://plants.ces.ncsu.edu/plants/phlebodium-aureum/"
+   }
   },
   {
    "id": "cyrtomium-falcatum",
@@ -7408,7 +8236,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cyrtomium-falcatum",
+    "url": "https://plants.ces.ncsu.edu/plants/cyrtomium-falcatum/"
+   }
   },
   {
    "id": "phoenix-roebelenii",
@@ -7467,7 +8301,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — phoenix-roebelenii",
+    "url": "https://plants.ces.ncsu.edu/plants/phoenix-roebelenii/"
+   }
   },
   {
    "id": "caryota-mitis",
@@ -7513,7 +8353,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9.5,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — caryota-mitis",
+    "url": "https://plants.ces.ncsu.edu/plants/caryota-mitis/"
+   }
   },
   {
    "id": "livistona-chinensis",
@@ -7611,7 +8457,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — chamaerops-humilis",
+    "url": "https://plants.ces.ncsu.edu/plants/chamaerops-humilis/"
+   }
   },
   {
    "id": "trachycarpus-fortunei",
@@ -7664,7 +8516,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — trachycarpus-fortunei",
+    "url": "https://plants.ces.ncsu.edu/plants/trachycarpus-fortunei/"
+   }
   },
   {
    "id": "washingtonia-filifera",
@@ -7820,7 +8678,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — zamia-furfuracea",
+    "url": "https://plants.ces.ncsu.edu/plants/zamia-furfuracea/"
+   }
   },
   {
    "id": "polyscias-scutellaria",
@@ -7878,7 +8742,14 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — polyscias",
+    "url": "https://plants.ces.ncsu.edu/plants/polyscias/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "polyscias-fruticosa",
@@ -7939,7 +8810,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — polyscias-fruticosa",
+    "url": "https://plants.ces.ncsu.edu/plants/polyscias-fruticosa/"
+   }
   },
   {
    "id": "schefflera-actinophylla",
@@ -7999,7 +8876,13 @@
    "synonyms": [
     "Heptapleurum actinophyllum"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — heptapleurum-actinophyllum",
+    "url": "https://plants.ces.ncsu.edu/plants/heptapleurum-actinophyllum/"
+   }
   },
   {
    "id": "radermachera-sinica",
@@ -8051,7 +8934,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10.0,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Radermachera sinica",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=277931"
+   }
   },
   {
    "id": "crassula-perforata",
@@ -8109,7 +8998,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — crassula-perforata",
+    "url": "https://plants.ces.ncsu.edu/plants/crassula-perforata/"
+   }
   },
   {
    "id": "kalanchoe-tomentosa",
@@ -8168,7 +9063,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — kalanchoe-tomentosa",
+    "url": "https://plants.ces.ncsu.edu/plants/kalanchoe-tomentosa/"
+   }
   },
   {
    "id": "kalanchoe-daigremontiana",
@@ -8226,7 +9127,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — kalanchoe-daigremontiana",
+    "url": "https://plants.ces.ncsu.edu/plants/kalanchoe-daigremontiana/"
+   }
   },
   {
    "id": "kalanchoe-thyrsiflora",
@@ -8279,7 +9186,14 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — kalanchoe",
+    "url": "https://plants.ces.ncsu.edu/plants/kalanchoe/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "graptopetalum-paraguayense",
@@ -8339,7 +9253,13 @@
    "synonyms": [
     "Sedum weinbergii"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — graptopetalum-paraguayense",
+    "url": "https://plants.ces.ncsu.edu/plants/graptopetalum-paraguayense/"
+   }
   },
   {
    "id": "curio-rowleyanus",
@@ -8392,7 +9312,13 @@
    "synonyms": [
     "Senecio rowleyanus"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9.5,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — curio-rowleyanus",
+    "url": "https://plants.ces.ncsu.edu/plants/curio-rowleyanus/"
+   }
   },
   {
    "id": "ceropegia-woodii",
@@ -8448,7 +9374,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ceropegia-woodii",
+    "url": "https://plants.ces.ncsu.edu/plants/ceropegia-woodii/"
+   }
   },
   {
    "id": "euphorbia-tirucalli",
@@ -8507,7 +9439,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — euphorbia-tirucalli",
+    "url": "https://plants.ces.ncsu.edu/plants/euphorbia-tirucalli/"
+   }
   },
   {
    "id": "opuntia-microdasys",
@@ -8565,7 +9503,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — opuntia-microdasys",
+    "url": "https://plants.ces.ncsu.edu/plants/opuntia-microdasys/"
+   }
   },
   {
    "id": "mammillaria",
@@ -8624,7 +9568,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — mammillaria",
+    "url": "https://plants.ces.ncsu.edu/plants/mammillaria/"
+   }
   },
   {
    "id": "gymnocalycium-mihanovichii",
@@ -8674,7 +9624,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — gymnocalycium-mihanovichii",
+    "url": "https://plants.ces.ncsu.edu/plants/gymnocalycium-mihanovichii/"
+   }
   },
   {
    "id": "cereus",
@@ -8729,7 +9685,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cereus-forbesii-ming-thing",
+    "url": "https://plants.ces.ncsu.edu/plants/cereus-forbesii-ming-thing/"
+   }
   },
   {
    "id": "astrophytum",
@@ -8779,7 +9741,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — astrophytum",
+    "url": "https://plants.ces.ncsu.edu/plants/astrophytum/"
+   }
   },
   {
    "id": "echinopsis",
@@ -8833,7 +9801,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8.5,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — echinopsis",
+    "url": "https://plants.ces.ncsu.edu/plants/echinopsis/"
+   }
   },
   {
    "id": "cephalocereus-senilis",
@@ -8886,7 +9860,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cephalocereus-senilis",
+    "url": "https://plants.ces.ncsu.edu/plants/cephalocereus-senilis/"
+   }
   },
   {
    "id": "epiphyllum",
@@ -8940,7 +9920,13 @@
    "synonyms": [
     "Epiphyllum oxypetalum"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — epiphyllum-oxypetalum",
+    "url": "https://plants.ces.ncsu.edu/plants/epiphyllum-oxypetalum/"
+   }
   },
   {
    "id": "rhipsalis",
@@ -8999,7 +9985,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9.5,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — rhipsalis-baccifera",
+    "url": "https://plants.ces.ncsu.edu/plants/rhipsalis-baccifera/"
+   }
   },
   {
    "id": "lithops",
@@ -9056,7 +10048,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — lithops",
+    "url": "https://plants.ces.ncsu.edu/plants/lithops/"
+   }
   },
   {
    "id": "sempervivum",
@@ -9110,7 +10108,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 4,
+   "zoneMax": 8.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — sempervivum",
+    "url": "https://plants.ces.ncsu.edu/plants/sempervivum/"
+   }
   },
   {
    "id": "aeonium",
@@ -9163,7 +10167,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — aeonium",
+    "url": "https://plants.ces.ncsu.edu/plants/aeonium/"
+   }
   },
   {
    "id": "agave-attenuata",
@@ -9212,7 +10222,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — agave-attenuata",
+    "url": "https://plants.ces.ncsu.edu/plants/agave-attenuata/"
+   }
   },
   {
    "id": "hoya-kerrii",
@@ -9331,7 +10347,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — gynura-aurantiaca",
+    "url": "https://plants.ces.ncsu.edu/plants/gynura-aurantiaca/"
+   }
   },
   {
    "id": "coffea-arabica",
@@ -9383,7 +10405,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — coffea-arabica",
+    "url": "https://plants.ces.ncsu.edu/plants/coffea-arabica/"
+   }
   },
   {
    "id": "mimosa-pudica",
@@ -9431,7 +10459,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10.0,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Mimosa pudica",
+    "url": "https://missouribotanicalgarden.org/PlantFinder/PlantFinderProfileResults.aspx?basic=mimosa"
+   }
   },
   {
    "id": "dionaea-muscipula",
@@ -9484,7 +10518,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 6,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dionaea-muscipula",
+    "url": "https://plants.ces.ncsu.edu/plants/dionaea-muscipula/"
+   }
   },
   {
    "id": "neoregelia",
@@ -9542,7 +10582,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — neoregelia",
+    "url": "https://plants.ces.ncsu.edu/plants/neoregelia/"
+   }
   },
   {
    "id": "cryptanthus",
@@ -9603,7 +10649,13 @@
    "synonyms": [
     "Cryptanthus bivittatus"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cryptanthus-bivittatus",
+    "url": "https://plants.ces.ncsu.edu/plants/cryptanthus-bivittatus/"
+   }
   },
   {
    "id": "ananas-comosus",
@@ -9649,7 +10701,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ananas-comosus",
+    "url": "https://plants.ces.ncsu.edu/plants/ananas-comosus/"
+   }
   },
   {
    "id": "clivia-miniata",
@@ -9707,7 +10765,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — clivia-miniata",
+    "url": "https://plants.ces.ncsu.edu/plants/clivia-miniata/"
+   }
   },
   {
    "id": "hippeastrum",
@@ -9763,7 +10827,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — hippeastrum",
+    "url": "https://plants.ces.ncsu.edu/plants/hippeastrum/"
+   }
   },
   {
    "id": "zantedeschia",
@@ -9822,7 +10892,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — zantedeschia",
+    "url": "https://plants.ces.ncsu.edu/plants/zantedeschia/"
+   }
   },
   {
    "id": "streptocarpus",
@@ -9880,7 +10956,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — streptocarpus",
+    "url": "https://plants.ces.ncsu.edu/plants/streptocarpus/"
+   }
   },
   {
    "id": "sinningia-speciosa",
@@ -9937,7 +11019,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — sinningia-speciosa",
+    "url": "https://plants.ces.ncsu.edu/plants/sinningia-speciosa/"
+   }
   },
   {
    "id": "dendrobium",
@@ -9994,7 +11082,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dendrobium",
+    "url": "https://plants.ces.ncsu.edu/plants/dendrobium/"
+   }
   },
   {
    "id": "cymbidium",
@@ -10041,7 +11135,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cymbidium",
+    "url": "https://plants.ces.ncsu.edu/plants/cymbidium/"
+   }
   },
   {
    "id": "pericallis-hybrida",
@@ -10093,7 +11193,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — pericallis-x-hybrida",
+    "url": "https://plants.ces.ncsu.edu/plants/pericallis-x-hybrida/"
+   }
   },
   {
    "id": "gerbera-jamesonii",
@@ -10150,7 +11256,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — gerbera-jamesonii",
+    "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/"
+   }
   },
   {
    "id": "hydrangea-macrophylla",
@@ -10208,7 +11320,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 6,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — hydrangea-macrophylla",
+    "url": "https://plants.ces.ncsu.edu/plants/hydrangea-macrophylla/"
+   }
   },
   {
    "id": "camellia-japonica",
@@ -10265,7 +11383,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — camellia-japonica",
+    "url": "https://plants.ces.ncsu.edu/plants/camellia-japonica/"
+   }
   },
   {
    "id": "pentas-lanceolata",
@@ -10318,7 +11442,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — pentas-lanceolata",
+    "url": "https://plants.ces.ncsu.edu/plants/pentas-lanceolata/"
+   }
   },
   {
    "id": "mandevilla",
@@ -10369,7 +11499,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — mandevilla",
+    "url": "https://plants.ces.ncsu.edu/plants/mandevilla/"
+   }
   },
   {
    "id": "bougainvillea",
@@ -10421,7 +11557,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9.5,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — bougainvillea",
+    "url": "https://plants.ces.ncsu.edu/plants/bougainvillea/"
+   }
   },
   {
    "id": "nerium-oleander",
@@ -10479,7 +11621,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — nerium-oleander",
+    "url": "https://plants.ces.ncsu.edu/plants/nerium-oleander/"
+   }
   },
   {
    "id": "lantana-camara",
@@ -10535,7 +11683,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — lantana-camara",
+    "url": "https://plants.ces.ncsu.edu/plants/lantana-camara/"
+   }
   },
   {
    "id": "plumbago-auriculata",
@@ -10582,7 +11736,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — plumbago-auriculata",
+    "url": "https://plants.ces.ncsu.edu/plants/plumbago-auriculata/"
+   }
   },
   {
    "id": "rosa",
@@ -10645,7 +11805,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — rosa",
+    "url": "https://plants.ces.ncsu.edu/plants/rosa/"
+   }
   },
   {
    "id": "rosa-damascena",
@@ -10703,7 +11869,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 4,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — rosa-x-damascena-kazanlik",
+    "url": "https://plants.ces.ncsu.edu/plants/rosa-x-damascena-kazanlik/"
+   }
   },
   {
    "id": "jasminum-officinale",
@@ -10757,7 +11929,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7.5,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — jasminum-officinale",
+    "url": "https://plants.ces.ncsu.edu/plants/jasminum-officinale/"
+   }
   },
   {
    "id": "jasminum-nudiflorum",
@@ -10811,7 +11989,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 6,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — jasminum-nudiflorum",
+    "url": "https://plants.ces.ncsu.edu/plants/jasminum-nudiflorum/"
+   }
   },
   {
    "id": "lonicera-japonica",
@@ -10858,7 +12042,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 8.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — lonicera-japonica",
+    "url": "https://plants.ces.ncsu.edu/plants/lonicera-japonica/"
+   }
   },
   {
    "id": "wisteria-sinensis",
@@ -10913,7 +12103,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 8.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — wisteria-sinensis",
+    "url": "https://plants.ces.ncsu.edu/plants/wisteria-sinensis/"
+   }
   },
   {
    "id": "parthenocissus-quinquefolia",
@@ -10956,7 +12152,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 3,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — parthenocissus-quinquefolia",
+    "url": "https://plants.ces.ncsu.edu/plants/parthenocissus-quinquefolia/"
+   }
   },
   {
    "id": "campsis-radicans",
@@ -11002,7 +12204,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 4,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — campsis-radicans",
+    "url": "https://plants.ces.ncsu.edu/plants/campsis-radicans/"
+   }
   },
   {
    "id": "passiflora-caerulea",
@@ -11049,7 +12257,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 6,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — passiflora-caerulea",
+    "url": "https://plants.ces.ncsu.edu/plants/passiflora-caerulea/"
+   }
   },
   {
    "id": "ipomoea-purpurea",
@@ -11105,7 +12319,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 2.0,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Ipomoea purpurea",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b754"
+   }
   },
   {
    "id": "tropaeolum-majus",
@@ -11164,7 +12384,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 2,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — tropaeolum-majus",
+    "url": "https://plants.ces.ncsu.edu/plants/tropaeolum-majus/"
+   }
   },
   {
    "id": "mirabilis-jalapa",
@@ -11207,7 +12433,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — mirabilis-jalapa",
+    "url": "https://plants.ces.ncsu.edu/plants/mirabilis-jalapa/"
+   }
   },
   {
    "id": "petunia",
@@ -11270,7 +12502,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — petunia-x-hybrida",
+    "url": "https://plants.ces.ncsu.edu/plants/petunia-x-hybrida/"
+   }
   },
   {
    "id": "viola-wittrockiana",
@@ -11324,7 +12562,14 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 1,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — viola",
+    "url": "https://plants.ces.ncsu.edu/plants/viola/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "calendula-officinalis",
@@ -11387,7 +12632,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 2,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — calendula-officinalis",
+    "url": "https://plants.ces.ncsu.edu/plants/calendula-officinalis/"
+   }
   },
   {
    "id": "tagetes",
@@ -11441,7 +12692,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 2,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — tagetes",
+    "url": "https://plants.ces.ncsu.edu/plants/tagetes/"
+   }
   },
   {
    "id": "zinnia-elegans",
@@ -11494,7 +12751,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 2,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — zinnia-elegans",
+    "url": "https://plants.ces.ncsu.edu/plants/zinnia-elegans/"
+   }
   },
   {
    "id": "celosia-argentea",
@@ -11548,7 +12811,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — celosia-argentea",
+    "url": "https://plants.ces.ncsu.edu/plants/celosia-argentea/"
+   }
   },
   {
    "id": "salvia-splendens",
@@ -11602,7 +12871,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — salvia-splendens",
+    "url": "https://plants.ces.ncsu.edu/plants/salvia-splendens/"
+   }
   },
   {
    "id": "dianthus",
@@ -11657,7 +12932,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 4,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dianthus",
+    "url": "https://plants.ces.ncsu.edu/plants/dianthus/"
+   }
   },
   {
    "id": "antirrhinum-majus",
@@ -11715,7 +12996,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — antirrhinum-majus",
+    "url": "https://plants.ces.ncsu.edu/plants/antirrhinum-majus/"
+   }
   },
   {
    "id": "matthiola-incana",
@@ -11764,7 +13051,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 6,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — matthiola-incana",
+    "url": "https://plants.ces.ncsu.edu/plants/matthiola-incana/"
+   }
   },
   {
    "id": "lobularia-maritima",
@@ -11813,7 +13106,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — lobularia-maritima",
+    "url": "https://plants.ces.ncsu.edu/plants/lobularia-maritima/"
+   }
   },
   {
    "id": "verbena-hybrida",
@@ -11870,7 +13169,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9.0,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Verbena × hybrida",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=263340"
+   }
   },
   {
    "id": "portulaca-grandiflora",
@@ -11928,7 +13233,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 2.0,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Portulaca grandiflora",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=285505"
+   }
   },
   {
    "id": "pelargonium-peltatum",
@@ -11986,7 +13297,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9.5,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — pelargonium-peltatum",
+    "url": "https://plants.ces.ncsu.edu/plants/pelargonium-peltatum/"
+   }
   },
   {
    "id": "pelargonium-graveolens",
@@ -12042,7 +13359,14 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10.0,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Pelargonium (scented-leaved group)",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a534"
+   },
+   "zoneApprox": true
   },
   {
    "id": "gazania",
@@ -12093,7 +13417,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 6,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — gazania-krebsiana-tanager",
+    "url": "https://plants.ces.ncsu.edu/plants/gazania-krebsiana-tanager/"
+   }
   },
   {
    "id": "lavandula-angustifolia",
@@ -12146,7 +13476,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — lavandula-angustifolia",
+    "url": "https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/"
+   }
   },
   {
    "id": "salvia-rosmarinus",
@@ -12205,7 +13541,13 @@
    "synonyms": [
     "Rosmarinus officinalis"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — salvia-rosmarinus",
+    "url": "https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/"
+   }
   },
   {
    "id": "ocimum-basilicum",
@@ -12264,7 +13606,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ocimum-basilicum",
+    "url": "https://plants.ces.ncsu.edu/plants/ocimum-basilicum/"
+   }
   },
   {
    "id": "mentha",
@@ -12320,7 +13668,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 4,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — mentha-spicata",
+    "url": "https://plants.ces.ncsu.edu/plants/mentha-spicata/"
+   }
   },
   {
    "id": "thymus-vulgaris",
@@ -12374,7 +13728,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — thymus-vulgaris",
+    "url": "https://plants.ces.ncsu.edu/plants/thymus-vulgaris/"
+   }
   },
   {
    "id": "aloysia-citrodora",
@@ -12432,7 +13792,13 @@
     "Aloysia triphylla",
     "Lippia citriodora"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8.0,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Aloysia citriodora",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=291522"
+   }
   },
   {
    "id": "laurus-nobilis",
@@ -12488,7 +13854,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8.5,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — laurus-nobilis",
+    "url": "https://plants.ces.ncsu.edu/plants/laurus-nobilis/"
+   }
   },
   {
    "id": "myrtus-communis",
@@ -12547,7 +13919,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — myrtus-communis",
+    "url": "https://plants.ces.ncsu.edu/plants/myrtus-communis/"
+   }
   },
   {
    "id": "buxus-sempervirens",
@@ -12598,7 +13976,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 8.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — buxus-sempervirens",
+    "url": "https://plants.ces.ncsu.edu/plants/buxus-sempervirens/"
+   }
   },
   {
    "id": "euonymus-japonicus",
@@ -12656,7 +14040,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 6,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — euonymus-japonicus",
+    "url": "https://plants.ces.ncsu.edu/plants/euonymus-japonicus/"
+   }
   },
   {
    "id": "ligustrum",
@@ -12703,7 +14093,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ligustrum-golden-ticket-nclx1",
+    "url": "https://plants.ces.ncsu.edu/plants/ligustrum-golden-ticket-nclx1/"
+   }
   },
   {
    "id": "photinia-fraseri",
@@ -12750,7 +14146,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — photinia-x-fraseri",
+    "url": "https://plants.ces.ncsu.edu/plants/photinia-x-fraseri/"
+   }
   },
   {
    "id": "pittosporum-tobira",
@@ -12809,7 +14211,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — pittosporum-tobira",
+    "url": "https://plants.ces.ncsu.edu/plants/pittosporum-tobira/"
+   }
   },
   {
    "id": "platycladus-orientalis",
@@ -12858,7 +14266,13 @@
    "synonyms": [
     "Thuja orientalis"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 6,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — platycladus-orientalis",
+    "url": "https://plants.ces.ncsu.edu/plants/platycladus-orientalis/"
+   }
   },
   {
    "id": "cupressus-sempervirens",
@@ -12907,7 +14321,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cupressus-sempervirens",
+    "url": "https://plants.ces.ncsu.edu/plants/cupressus-sempervirens/"
+   }
   },
   {
    "id": "citrus-limon",
@@ -12965,7 +14385,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — citrus-x-limon",
+    "url": "https://plants.ces.ncsu.edu/plants/citrus-x-limon/"
+   }
   },
   {
    "id": "citrus-aurantium",
@@ -13018,7 +14444,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — citrus-x-aurantium",
+    "url": "https://plants.ces.ncsu.edu/plants/citrus-x-aurantium/"
+   }
   },
   {
    "id": "ficus-carica",
@@ -13068,7 +14500,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ficus-carica",
+    "url": "https://plants.ces.ncsu.edu/plants/ficus-carica/"
+   }
   },
   {
    "id": "olea-europaea",
@@ -13119,7 +14557,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — olea-europaea",
+    "url": "https://plants.ces.ncsu.edu/plants/olea-europaea/"
+   }
   },
   {
    "id": "hibiscus-syriacus",
@@ -13172,7 +14616,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — hibiscus-syriacus",
+    "url": "https://plants.ces.ncsu.edu/plants/hibiscus-syriacus/"
+   }
   },
   {
    "id": "iris-germanica",
@@ -13223,7 +14673,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 3.0,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Iris germanica",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=f471"
+   }
   },
   {
    "id": "narcissus-tazetta",
@@ -13276,7 +14732,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — narcissus-tazetta",
+    "url": "https://plants.ces.ncsu.edu/plants/narcissus-tazetta/"
+   }
   },
   {
    "id": "hyacinthus-orientalis",
@@ -13329,7 +14791,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 4,
+   "zoneMax": 8.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — hyacinthus-orientalis",
+    "url": "https://plants.ces.ncsu.edu/plants/hyacinthus-orientalis/"
+   }
   },
   {
    "id": "tulipa",
@@ -13387,7 +14855,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 3,
+   "zoneMax": 8.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — tulipa",
+    "url": "https://plants.ces.ncsu.edu/plants/tulipa/"
+   }
   },
   {
    "id": "fritillaria-imperialis",
@@ -13434,7 +14908,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 5,
+   "zoneMax": 8.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — fritillaria-imperialis",
+    "url": "https://plants.ces.ncsu.edu/plants/fritillaria-imperialis/"
+   }
   },
   {
    "id": "polianthes-tuberosa",
@@ -13482,7 +14962,13 @@
    "synonyms": [
     "Agave amica"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — agave-amica",
+    "url": "https://plants.ces.ncsu.edu/plants/agave-amica/"
+   }
   },
   {
    "id": "gladiolus",
@@ -13538,7 +15024,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — gladiolus",
+    "url": "https://plants.ces.ncsu.edu/plants/gladiolus/"
+   }
   },
   {
    "id": "dahlia",
@@ -13594,7 +15086,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — dahlia",
+    "url": "https://plants.ces.ncsu.edu/plants/dahlia/"
+   }
   },
   {
    "id": "canna-indica",
@@ -13647,7 +15145,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — canna-indica",
+    "url": "https://plants.ces.ncsu.edu/plants/canna-indica/"
+   }
   },
   {
    "id": "agapanthus",
@@ -13694,7 +15198,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — agapanthus",
+    "url": "https://plants.ces.ncsu.edu/plants/agapanthus/"
+   }
   },
   {
    "id": "hemerocallis",
@@ -13741,7 +15251,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 3,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — hemerocallis",
+    "url": "https://plants.ces.ncsu.edu/plants/hemerocallis/"
+   }
   },
   {
    "id": "lilium",
@@ -13794,7 +15310,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 3,
+   "zoneMax": 8.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — lilium",
+    "url": "https://plants.ces.ncsu.edu/plants/lilium/"
+   }
   },
   {
    "id": "goeppertia-ornata",
@@ -13853,7 +15375,13 @@
    "synonyms": [
     "Calathea ornata"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — goeppertia-ornata",
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia-ornata/"
+   }
   },
   {
    "id": "goeppertia-roseopicta",
@@ -13910,7 +15438,13 @@
    "synonyms": [
     "Calathea roseopicta"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — goeppertia-roseopicta",
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia-roseopicta/"
+   }
   },
   {
    "id": "goeppertia-zebrina",
@@ -13969,7 +15503,13 @@
    "synonyms": [
     "Calathea zebrina"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — goeppertia-zebrina",
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia-zebrina/"
+   }
   },
   {
    "id": "goeppertia-rufibarba",
@@ -14029,7 +15569,13 @@
    "synonyms": [
     "Calathea rufibarba"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 11,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — goeppertia-rufibarba",
+    "url": "https://plants.ces.ncsu.edu/plants/goeppertia-rufibarba/"
+   }
   },
   {
    "id": "ctenanthe-oppenheimiana",
@@ -14086,7 +15632,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10.5,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ctenanthe-oppenheimiana",
+    "url": "https://plants.ces.ncsu.edu/plants/ctenanthe-oppenheimiana/"
+   }
   },
   {
    "id": "begonia-rex",
@@ -14142,7 +15694,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — begonia-rex-types",
+    "url": "https://plants.ces.ncsu.edu/plants/begonia-rex-types/"
+   }
   },
   {
    "id": "begonia-cane",
@@ -14201,7 +15759,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — begonia-cane-types",
+    "url": "https://plants.ces.ncsu.edu/plants/begonia-cane-types/"
+   }
   },
   {
    "id": "peperomia-polybotrya",
@@ -14254,7 +15818,14 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — peperomia",
+    "url": "https://plants.ces.ncsu.edu/plants/peperomia/"
+   },
+   "zoneApprox": true
   },
   {
    "id": "euphorbia-lactea",
@@ -14307,7 +15878,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — euphorbia-lactea",
+    "url": "https://plants.ces.ncsu.edu/plants/euphorbia-lactea/"
+   }
   },
   {
    "id": "curio-radicans",
@@ -14362,7 +15939,13 @@
    "synonyms": [
     "Senecio radicans"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — curio-radicans",
+    "url": "https://plants.ces.ncsu.edu/plants/curio-radicans/"
+   }
   },
   {
    "id": "rhipsalidopsis-gaertneri",
@@ -14418,7 +16001,13 @@
     "Hatiora gaertneri",
     "Schlumbergera gaertneri"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — rhipsalidopsis-gaertneri",
+    "url": "https://plants.ces.ncsu.edu/plants/rhipsalidopsis-gaertneri/"
+   }
   },
   {
    "id": "persea-americana",
@@ -14475,7 +16064,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — persea-americana",
+    "url": "https://plants.ces.ncsu.edu/plants/persea-americana/"
+   }
   },
   {
    "id": "solanum-pseudocapsicum",
@@ -14531,7 +16126,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — solanum-pseudocapsicum",
+    "url": "https://plants.ces.ncsu.edu/plants/solanum-pseudocapsicum/"
+   }
   },
   {
    "id": "brugmansia",
@@ -14584,7 +16185,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7.5,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — brugmansia",
+    "url": "https://plants.ces.ncsu.edu/plants/brugmansia/"
+   }
   },
   {
    "id": "abutilon",
@@ -14643,7 +16250,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — abutilon",
+    "url": "https://plants.ces.ncsu.edu/plants/abutilon/"
+   }
   },
   {
    "id": "allamanda-cathartica",
@@ -14690,7 +16303,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10.0,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Allamanda cathartica",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=a479"
+   }
   },
   {
    "id": "primula-obconica",
@@ -14747,7 +16366,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — primula-obconica",
+    "url": "https://plants.ces.ncsu.edu/plants/primula-obconica/"
+   }
   },
   {
    "id": "calceolaria",
@@ -14800,7 +16425,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — calceolaria-crenatiflora",
+    "url": "https://plants.ces.ncsu.edu/plants/calceolaria-crenatiflora/"
+   }
   },
   {
    "id": "zephyranthes-candida",
@@ -14853,7 +16484,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — zephyranthes-candida",
+    "url": "https://plants.ces.ncsu.edu/plants/zephyranthes-candida/"
+   }
   },
   {
    "id": "thunbergia-alata",
@@ -14905,7 +16542,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — thunbergia-alata",
+    "url": "https://plants.ces.ncsu.edu/plants/thunbergia-alata/"
+   }
   },
   {
    "id": "stephanotis-floribunda",
@@ -14962,7 +16605,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 12.0,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Marsdenia (Stephanotis) floribunda",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=369326"
+   }
   },
   {
    "id": "cattleya",
@@ -15019,7 +16668,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — cattleya",
+    "url": "https://plants.ces.ncsu.edu/plants/cattleya/"
+   }
   },
   {
    "id": "oncidium",
@@ -15072,7 +16727,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — oncidium",
+    "url": "https://plants.ces.ncsu.edu/plants/oncidium/"
+   }
   },
   {
    "id": "paphiopedilum",
@@ -15119,7 +16780,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9.0,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "Missouri Botanical Garden — Paphiopedilum",
+    "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=264606"
+   }
   },
   {
    "id": "vanda",
@@ -15218,7 +16885,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 9,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — phoenix-canariensis",
+    "url": "https://plants.ces.ncsu.edu/plants/phoenix-canariensis/"
+   }
   },
   {
    "id": "podocarpus-macrophyllus",
@@ -15271,7 +16944,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 9.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — podocarpus-macrophyllus",
+    "url": "https://plants.ces.ncsu.edu/plants/podocarpus-macrophyllus/"
+   }
   },
   {
    "id": "ravenea-rivularis",
@@ -15328,7 +17007,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 11.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ravenea-rivularis",
+    "url": "https://plants.ces.ncsu.edu/plants/ravenea-rivularis/"
+   }
   },
   {
    "id": "chamaedorea-seifrizii",
@@ -15388,7 +17073,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 10,
+   "zoneMax": 12.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — chamaedorea-seifrizii",
+    "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-seifrizii/"
+   }
   },
   {
    "id": "ranunculus-asiaticus",
@@ -15444,7 +17135,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 8,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — ranunculus-asiaticus",
+    "url": "https://plants.ces.ncsu.edu/plants/ranunculus-asiaticus/"
+   }
   },
   {
    "id": "anemone-coronaria",
@@ -15498,7 +17195,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — anemone-coronaria",
+    "url": "https://plants.ces.ncsu.edu/plants/anemone-coronaria/"
+   }
   },
   {
    "id": "bellis-perennis",
@@ -15547,7 +17250,13 @@
     }
    ],
    "synonyms": [],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 4,
+   "zoneMax": 8.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — bellis-perennis",
+    "url": "https://plants.ces.ncsu.edu/plants/bellis-perennis/"
+   }
   },
   {
    "id": "jacobaea-maritima",
@@ -15597,7 +17306,13 @@
    "synonyms": [
     "Senecio cineraria"
    ],
-   "reviewed": false
+   "reviewed": false,
+   "zoneMin": 7,
+   "zoneMax": 10.5,
+   "zoneSource": {
+    "title": "NC State Plant Toolbox — jacobaea-maritima",
+    "url": "https://plants.ces.ncsu.edu/plants/jacobaea-maritima/"
+   }
   }
  ]
 }

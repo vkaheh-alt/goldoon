@@ -49,6 +49,34 @@ class Prefs {
   bool get hasPets => sp.getBool('has_pets') ?? false;
   set hasPets(bool v) => sp.setBool('has_pets', v);
 
+  /// زون سرمایی شهر کاربر (نیم‌زون، 9b = ۹٫۵)؛ null یعنی هنوز انتخاب نشده
+  double? get zone => sp.getDouble('zone');
+
+  /// اسم شهر؛ خالی یعنی زون دستی انتخاب شده
+  String get zoneCity => sp.getString('zone_city') ?? '';
+
+  /// میانگین سردترین دمای سال که زون از آن حساب شده (فقط وقتی از شهر حساب شده)
+  double? get zoneAvgMinC => sp.getDouble('zone_avg_min');
+
+  void setZone(double z, {String city = '', double? avgMinC}) {
+    sp.setDouble('zone', z);
+    sp.setString('zone_city', city);
+    if (avgMinC == null) {
+      sp.remove('zone_avg_min');
+    } else {
+      sp.setDouble('zone_avg_min', avgMinC);
+    }
+  }
+
+  void clearZone() {
+    sp.remove('zone');
+    sp.remove('zone_city');
+    sp.remove('zone_avg_min');
+  }
+
+  /// «حیاط تهران» یا «حیاط شما» برای جمله‌ها
+  String get zoneWhereFa => zoneCity.isEmpty ? 'شهر شما' : zoneCity;
+
   /// کلید Pl@ntNet برای تست شناسایی واقعی (از my.plantnet.org، رایگان)
   String get plantNetKey => sp.getString('plantnet_key') ?? '';
   set plantNetKey(String v) => sp.setString('plantnet_key', v.trim());
@@ -152,6 +180,9 @@ class App extends ChangeNotifier {
           'reminderMinute': prefs.reminderMinute,
           'askSoil': prefs.askSoil,
           'calibration': prefs.calibration,
+          if (prefs.zone != null) 'zone': prefs.zone,
+          'zoneCity': prefs.zoneCity,
+          if (prefs.zoneAvgMinC != null) 'zoneAvgMinC': prefs.zoneAvgMinC,
         },
       };
 
@@ -165,6 +196,10 @@ class App extends ChangeNotifier {
     if (p['reminderMinute'] is num) prefs.reminderMinute = (p['reminderMinute'] as num).toInt();
     if (p['askSoil'] is bool) prefs.askSoil = p['askSoil'] as bool;
     if (p['calibration'] is num) prefs.calibration = (p['calibration'] as num).toDouble();
+    if (p['zone'] is num) {
+      prefs.setZone((p['zone'] as num).toDouble(),
+          city: (p['zoneCity'] as String?) ?? '', avgMinC: (p['zoneAvgMinC'] as num?)?.toDouble());
+    }
     myPlants = await db.all();
     await syncSeason();
     await _reload(backup: false);

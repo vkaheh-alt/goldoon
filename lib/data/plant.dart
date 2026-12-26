@@ -42,6 +42,13 @@ class Plant {
   /// گیاه‌های تازه‌ی دانشنامه تا وقتی متخصص تأییدشان نکرده «در انتظار تأیید» نشان داده می‌شوند
   final bool pendingReview;
 
+  /// زون سرمایی USDA به نیم‌زون (9a = ۹٫۰، 9b = ۹٫۵)؛ null یعنی منبع معتبری نبود
+  final double? zoneMin, zoneMax;
+  final PlantSource? zoneSource;
+
+  /// منبع فقط جنس یا گونه‌ی نزدیک را داشت
+  final bool zoneApprox;
+
   Plant.fromJson(Map<String, dynamic> j)
       : id = j['id'] as String,
         scientificName = j['scientificName'] as String,
@@ -71,6 +78,10 @@ class Plant {
         tags = ((j['tags'] as List?) ?? const []).cast<String>(),
         descriptionFa = (j['descriptionFa'] as String?) ?? '',
         pendingReview = j['reviewed'] == false,
+        zoneMin = (j['zoneMin'] as num?)?.toDouble(),
+        zoneMax = (j['zoneMax'] as num?)?.toDouble(),
+        zoneSource = j['zoneSource'] == null ? null : PlantSource(j['zoneSource']['title'] as String, j['zoneSource']['url'] as String),
+        zoneApprox = j['zoneApprox'] == true,
         problems = ((j['problems'] as List?) ?? const [])
             .map((e) => PlantProblem(e['symptomFa'] as String, e['causeFa'] as String, e['fixFa'] as String))
             .toList(),

@@ -10,6 +10,7 @@ import '../ui/kit.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import '../util/fa.dart';
+import '../data/zones.dart';
 import '../ui/ph.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -226,6 +227,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 App.I.touch();
               },
             ),
+          ),
+          ListRow(
+            title: 'زون سرمایی شهرم',
+            subtitle: prefs.zone == null ? 'بفهم کدوم گیاه کل سال توی حیاط می‌مونه' : (prefs.zoneCity.isEmpty ? 'انتخاب دستی' : prefs.zoneCity),
+            leading: const RowIcon(Ph.snowflake, Color(0xFF64D2FF)),
+            value: prefs.zone == null ? 'انتخاب شهر' : 'زون ${Zones.label(prefs.zone!)}',
+            valueColor: prefs.zone == null ? g.tint : null,
+            onTap: () => openZone(context).then((_) => setState(() {})),
           ),
           ListRow(
             title: 'گربه یا سگ دارم',

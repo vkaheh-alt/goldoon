@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/app.dart';
 import '../data/plant.dart';
+import '../data/zones.dart';
 import '../routes.dart';
 import '../ui/kit.dart';
 import '../ui/visuals.dart';
@@ -25,7 +26,8 @@ class SpeciesScreen extends StatelessWidget {
         ),
       );
     }
-    return _SpeciesBody(p);
+    // بعد از انتخاب شهر در صفحه‌ی زون، کارت زون همین‌جا به‌روز می‌شود
+    return ListenableBuilder(listenable: App.I, builder: (_, __) => _SpeciesBody(p));
   }
 }
 
@@ -39,6 +41,9 @@ class _SpeciesBody extends StatelessWidget {
     final credit = App.I.plants.credit(p.id);
     final hasPets = App.I.prefs.hasPets;
     final top = MediaQuery.of(context).padding.top;
+    final userZone = App.I.prefs.zone;
+    final fit = p.fitFor(userZone);
+    final where = App.I.prefs.zoneWhereFa;
 
     final care = <Widget>[
       ListRow(
@@ -51,6 +56,21 @@ class _SpeciesBody extends StatelessWidget {
           leading: const RowIcon(Ph.thermometerSimpleFill, Color(0xFFFF453A)),
           value: p.tempMinC != null ? 'حداقل ${fa(p.tempMinC!)}°' : (p.tempNoteFa.isNotEmpty ? p.tempNoteFa.replaceFirst('دمای مناسب: ', '') : 'دمای معمول خانه')),
       ListRow(title: 'رطوبت', leading: const RowIcon(Ph.wind, Color(0xFF64D2FF)), value: p.humidityFa ?? '—'),
+      ListRow(
+        title: 'زون سرمایی',
+        subtitle: userZone == null
+            ? (p.hasZone ? 'شهرت رو انتخاب کن تا بگیم زمستون بیرون می‌مونه یا نه' : null)
+            : fit.shortFa,
+        leading: const RowIcon(Ph.snowflake, Color(0xFF5AC8FA)),
+        value: p.hasZone ? Zones.rangeLabel(p.zoneMin!, p.zoneMax!) : '—',
+        valueColor: switch (fit) {
+          ZoneFit.outdoor => g.tint,
+          ZoneFit.borderline || ZoneFit.tooWarm => g.warnFg,
+          ZoneFit.indoorWinter => g.dangerFg,
+          ZoneFit.unknown => null,
+        },
+        onTap: userZone == null && p.hasZone ? () => openZone(context) : null,
+      ),
       ListRow(
         title: 'حیوانات خانگی',
         leading: const RowIcon(Ph.pawPrintFill, Color(0xFF8E8E93)),
@@ -82,6 +102,23 @@ class _SpeciesBody extends StatelessWidget {
       if (p.soilFa != null) _Expandable('خاک و گلدان', [Text(p.soilFa!, style: T.callout)]),
       if (p.fertilizerFa != null) _Expandable('کود', [Text(p.fertilizerFa!, style: T.callout)]),
       if (p.propagationFa != null) _Expandable('تکثیر', [Text(p.propagationFa!, style: T.callout)]),
+      _Expandable('زون سرمایی و زمستان بیرون', [
+        if (p.hasZone) ...[
+          Text(
+              'زون ${Zones.rangeLabel(p.zoneMin!, p.zoneMax!)}: یعنی اگه توی خاک باغچه کاشته بشه، سرمای زمستان تا حدود ${Zones.tempFa(Zones.lowC(p.zoneMin!))} درجه رو تحمل می‌کنه.',
+              style: T.callout),
+          if (userZone != null) Text(fit.longFa(p.nameFa, where), style: T.callout),
+          Text('گیاه توی گلدون سرما رو کمتر از گیاه توی زمین تحمل می‌کنه، چون ریشه‌اش زودتر یخ می‌زنه. توی گلدون نیم تا یک زون محتاط‌تر باش.',
+              style: T.footnote.copyWith(color: g.muted)),
+          if (p.zoneApprox)
+            Text('منبع زون فقط برای جنس یا گونه‌ی نزدیک این گیاه داشت؛ عدد تقریبیه.', style: T.footnote.copyWith(color: g.warnFg)),
+          if (p.zoneSource != null) _link(context, 'منبع زون: ${p.zoneSource!.title}', p.zoneSource!.url),
+        ] else
+          Text('منبع معتبری برای زون سرمایی این گیاه پیدا نکردیم. اگه حداقل دمای مناسبش رو بالا می‌بینی، زمستون داخل خونه نگهش دار.',
+              style: T.callout),
+        if (userZone == null && p.hasZone)
+          TextButton(onPressed: () => openZone(context), child: Text('انتخاب شهر من', style: T.footnote.copyWith(color: g.tint, fontWeight: FontWeight.w700))),
+      ]),
       _Expandable('سمیت برای حیوانات', [Text(p.petToxicityNoteFa, style: T.callout)]),
       if (p.problems.isNotEmpty)
         _Expandable('مشکلات رایج', [

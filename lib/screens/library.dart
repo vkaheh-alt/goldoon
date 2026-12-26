@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/app.dart';
 import '../data/plant.dart';
+import '../data/zones.dart';
 import '../routes.dart';
 import '../ui/art.dart';
 import '../ui/kit.dart';
@@ -41,13 +42,19 @@ class _LibraryScreenState extends State<LibraryScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = App.I.plants;
-    final results = repo.search(_q.text, tag);
+    final zone = App.I.prefs.zone;
+    if (tag == 'MY_ZONE' && zone == null) tag = null;
+    // «حیاط شهر من»: گیاه‌هایی که زمستان زون کاربر را بیرون تحمل می‌کنند
+    final results = tag == 'MY_ZONE'
+        ? repo.search(_q.text, null).where((p) => p.fitFor(zone) == ZoneFit.outdoor).toList()
+        : repo.search(_q.text, tag);
     final browsing = _q.text.isEmpty && tag == null;
     const cols = [
       (null, 'همه', 'monstera-deliciosa', K.cream),
       ('PET_SAFE', 'امن برای پت', 'pilea-peperomioides', K.waterSubtle),
       ('LOW_LIGHT', 'کم‌نورپسند', 'zamioculcas-zamiifolia', K.muted),
       ('BEGINNER', 'برای تازه‌کارها', 'crassula-ovata', K.leafSubtle),
+      ('MY_ZONE', 'حیاط شهر من', 'rosa-damascena', K.sunSubtle),
     ];
 
     return CustomScrollView(slivers: [
@@ -89,7 +96,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     child: KTap(
                       label: cols[i].$2,
                       // «همه» فیلتر را برمی‌دارد؛ بقیه با زدن دوباره خاموش می‌شوند
-                      onTap: () => setState(() => tag = (cols[i].$1 == null || on) ? null : cols[i].$1),
+                      onTap: () async {
+                        // بدون زون، اول شهر را بپرس
+                        if (cols[i].$1 == 'MY_ZONE' && zone == null) {
+                          await openZone(context);
+                          if (!mounted || App.I.prefs.zone == null) return;
+                        }
+                        setState(() => tag = (cols[i].$1 == null || on) ? null : cols[i].$1);
+                      },
                       child: AnimatedContainer(
                         duration: Motion.medium,
                         curve: Curves.easeOutCubic,
@@ -124,7 +138,11 @@ class _LibraryScreenState extends State<LibraryScreen> {
               const SizedBox(height: 18),
             ],
             KSection(
-              browsing ? 'همه از الف تا ی' : cols.firstWhere((c) => c.$1 == tag, orElse: () => (tag, _tags[tag] ?? '', '', K.muted)).$2,
+              browsing
+                  ? 'همه از الف تا ی'
+                  : tag == 'MY_ZONE'
+                      ? 'کل سال توی حیاط ${App.I.prefs.zoneWhereFa} (زون ${Zones.label(zone!)})'
+                      : cols.firstWhere((c) => c.$1 == tag, orElse: () => (tag, _tags[tag] ?? '', '', K.muted)).$2,
               meta: '${fa(results.length)} گونه',
             ),
             const SizedBox(height: 10),
